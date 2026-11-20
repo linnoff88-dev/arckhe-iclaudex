@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="dark">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Módulo 3.6 — Exemplos reais | iClaudex</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<script>tailwind.config={darkMode:'class',theme:{extend:{colors:{primary:'#FACC15',dark:{900:'#111827',800:'#1f2937',700:'#374151',600:'#4b5563'}}}}}</script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+body{font-family:'Inter',sans-serif}.dark body{background-color:#111827}
+html:not(.dark) body{background-color:#f8fafc}html:not(.dark) .bg-dark-900{background-color:#fff}html:not(.dark) .bg-dark-800{background-color:#f9fafb}html:not(.dark) .bg-dark-700{background-color:#f3f4f6}html:not(.dark) .bg-dark-600{background-color:#e5e7eb}
+html:not(.dark) .text-neutral-100{color:#111827}html:not(.dark) .text-neutral-300{color:#4b5563}html:not(.dark) .text-neutral-400{color:#6b7280}html:not(.dark) .text-neutral-500{color:#9ca3af}
+html:not(.dark) .border-dark-600{border-color:#d1d5db}html:not(.dark) .border-dark-700{border-color:#e5e7eb}
+html:not(.dark) .text-purple-400{color:#7c3aed}html:not(.dark) .bg-purple-500\/20{background-color:rgba(124,58,237,.12)}html:not(.dark) .bg-purple-500\/10{background-color:rgba(124,58,237,.08)}html:not(.dark) .border-purple-500\/30{border-color:rgba(124,58,237,.25)}html:not(.dark) .bg-purple-900\/20{background-color:rgba(124,58,237,.08)}
+html:not(.dark) .hover\:bg-purple-500\/30:hover{background-color:rgba(124,58,237,.18)}html:not(.dark) .hover\:text-purple-400:hover{color:#7c3aed}html:not(.dark) .hover\:bg-purple-500\/10:hover{background-color:rgba(124,58,237,.08)}
+html:not(.dark) .hover\:text-teal-400:hover{color:#0d9488}html:not(.dark) .hover\:bg-teal-500\/10:hover{background-color:rgba(13,148,136,.08)}
+html:not(.dark) .hover\:text-blue-400:hover{color:#2563eb}html:not(.dark) .hover\:bg-blue-500\/10:hover{background-color:rgba(37,99,235,.08)}
+html:not(.dark) .hover\:text-amber-400:hover{color:#92400e}html:not(.dark) .hover\:bg-amber-500\/10:hover{background-color:rgba(217,119,6,.08)}
+html:not(.dark) [class*="bg-gradient-to"]{background-image:none!important}
+html:not(.dark) .text-primary{color:#a16207}html:not(.dark) .bg-primary\/10{background-color:rgba(161,98,7,.08)}html:not(.dark) .border-primary\/40{border-color:rgba(161,98,7,.25)}
+html:not(.dark) .text-sky-400{color:#0369a1}html:not(.dark) .text-yellow-400{color:#a16207}html:not(.dark) .hover\:text-sky-300:hover{color:#0284c7}html:not(.dark) .hover\:text-yellow-300:hover{color:#854d0e}
+html:not(.dark) .text-red-400{color:#b91c1c}html:not(.dark) .bg-red-900\/20{background-color:rgba(185,28,28,.08)}html:not(.dark) .border-red-500\/30{border-color:rgba(185,28,28,.25)}
+html:not(.dark) .text-teal-400{color:#0d9488}html:not(.dark) .bg-teal-500\/10{background-color:rgba(13,148,136,.08)}html:not(.dark) .border-teal-500\/30{border-color:rgba(13,148,136,.25)}
+html:not(.dark) .bg-dark-900\/95{background-color:rgba(255,255,255,.95)}
+pre.code-block{background-color:#0a0f1a;border:1px solid #1f2937;border-radius:.5rem;padding:1rem;overflow-x:auto;font-family:'Courier New',monospace;font-size:.78rem;line-height:1.5}
+html:not(.dark) pre.code-block{background-color:#f3f4f6;border-color:#d1d5db;color:#111827}
+.code-block .c-comment{color:#6b7280}.code-block .c-key{color:#c084fc}.code-block .c-str{color:#fbbf24}
+html:not(.dark) .code-block .c-key{color:#7c3aed}html:not(.dark) .code-block .c-str{color:#a16207}
+</style>
+</head>
+<body class="bg-dark-900 text-neutral-100 min-h-screen">
+<nav class="sticky top-0 z-50 bg-dark-900/95 backdrop-blur-sm border-b border-dark-600"><div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8"><div class="flex justify-between items-center h-14"><div class="flex items-center space-x-4"><a href="../index.html" class="flex items-center space-x-2 text-yellow-400 hover:text-yellow-300"><span class="text-2xl">🤖</span><span class="font-bold text-lg hidden sm:inline">iClaudex</span></a><span class="text-neutral-600">|</span><a href="https://inema.club" target="_blank" class="text-sky-400 hover:text-sky-300 text-sm font-medium">INEMA.CLUB</a></div><div class="flex items-center space-x-1 sm:space-x-2"><a href="../trilha1-fundamentos/index.html" class="px-2 py-1.5 rounded-lg text-sm font-semibold text-neutral-400 hover:text-teal-400 hover:bg-teal-500/10 transition-colors"><span class="sm:hidden">T1</span><span class="hidden sm:inline">Fundamentos</span></a><a href="../trilha2-arquitetura/index.html" class="px-2 py-1.5 rounded-lg text-sm font-semibold text-neutral-400 hover:text-blue-400 hover:bg-blue-500/10 transition-colors"><span class="sm:hidden">T2</span><span class="hidden sm:inline">Arquitetura</span></a><a href="index.html" class="px-2 py-1.5 rounded-lg text-sm font-semibold text-purple-400 bg-purple-500/10"><span class="sm:hidden">T3</span><span class="hidden sm:inline">Uso</span></a><a href="../trilha4-avancado/index.html" class="px-2 py-1.5 rounded-lg text-sm font-semibold text-neutral-400 hover:text-amber-400 hover:bg-amber-500/10 transition-colors"><span class="sm:hidden">T4</span><span class="hidden sm:inline">Avançado</span></a><button id="theme-toggle" class="p-2 rounded-lg bg-dark-700 hover:bg-dark-600 transition-colors ml-2"><svg id="theme-toggle-dark-icon" class="hidden w-5 h-5 text-neutral-300" fill="currentColor" viewBox="0 0 20 20"><path d="M17.293 13.293A8 8 0 016.707 2.707a8.001 8.001 0 1010.586 10.586z"></path></svg><svg id="theme-toggle-light-icon" class="hidden w-5 h-5 text-neutral-300" fill="currentColor" viewBox="0 0 20 20"><path d="M10 2a1 1 0 011 1v1a1 1 0 11-2 0V3a1 1 0 011-1zm4 8a4 4 0 11-8 0 4 4 0 018 0zm-.464 4.95l.707.707a1 1 0 001.414-1.414l-.707-.707a1 1 0 00-1.414 1.414zm2.12-10.607a1 1 0 010 1.414l-.706.707a1 1 0 11-1.414-1.414l.707-.707a1 1 0 011.414 0zM17 11a1 1 0 100-2h-1a1 1 0 100 2h1zm-7 4a1 1 0 011 1v1a1 1 0 11-2 0v-1a1 1 0 011-1zM5.05 6.464A1 1 0 106.465 5.05l-.708-.707a1 1 0 00-1.414 1.414l.707.707zm1.414 8.486l-.707.707a1 1 0 01-1.414-1.414l.707-.707a1 1 0 011.414 1.414zM4 11a1 1 0 100-2H3a1 1 0 000 2h1z" fill-rule="evenodd" clip-rule="evenodd"></path></svg></button></div></div></div></nav>
+
+<nav class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-4"><div class="flex items-center space-x-2 text-sm text-neutral-400"><a href="../index.html" class="hover:text-purple-400">Início</a><span>/</span><a href="index.html" class="hover:text-purple-400">Uso</a><span>/</span><span class="text-purple-400">Módulo 3.6</span></div></nav>
+
+<header class="bg-gradient-to-br from-purple-900/30 via-dark-800 to-dark-800 py-12 border-b border-dark-600"><div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8"><span class="inline-block px-3 py-1 bg-purple-500/20 text-purple-400 text-xs font-semibold rounded-full mb-4">MÓDULO 3.6 · COM PLAN.md COMPLETOS</span><h1 class="text-3xl sm:text-4xl font-bold mb-4">🏗️ Exemplos reais ponta-a-ponta</h1><p class="text-lg text-neutral-400 max-w-3xl">3 casos completos: PLAN.md inicial fraco vs final endurecido, com findings reais entre os dois. Aqui você vê o ROI do Claudex em concreto.</p></div></header>
+
+<main class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+
+<!-- CASO 1 -->
+<section class="mb-16"><div class="flex items-center space-x-4 mb-6"><span class="flex items-center justify-center w-12 h-12 rounded-full bg-purple-500/20 text-purple-400 font-bold text-xl">1</span><h2 class="text-2xl font-bold">🔗 Caso 1 — Expiração de links curtos</h2></div>
+<p class="text-neutral-300 mb-4"><strong class="text-purple-400">Comando:</strong></p>
+<div class="bg-purple-900/20 rounded-xl border border-purple-500/30 p-4 mb-6"><pre class="code-block">/claudex plan adicionar expiração para links curtos</pre></div>
+
+<h3 class="text-xl font-semibold mb-4 text-red-400">📝 PLAN.md INICIAL (rascunho fraco)</h3>
+<div class="bg-red-900/20 rounded-xl border border-red-500/30 p-4 mb-6"><pre class="code-block"># PLAN.md
+
+## Objetivo
+Adicionar expiração para links curtos.
+
+## Abordagem
+- Adicionar coluna <span class="c-str">expires_at</span> na tabela <span class="c-str">links</span>
+- Endpoint <span class="c-str">GET /links/:id</span> retorna 404 se expirado
+- Job diário marca expirados
+
+## Etapas
+1. Migration (1h)
+2. Atualizar handler (2h)
+3. Job de limpeza (1h)
+4. Testes (2h)
+
+## Riscos
+- Nenhum identificado.</pre></div>
+
+<h3 class="text-xl font-semibold mb-4 text-blue-400">🔬 Findings reais (3 rodadas)</h3>
+<div class="bg-blue-900/20 rounded-xl border border-blue-500/30 p-4 mb-6"><pre class="code-block"># findings-round-1.md (Engenheiro Sênior)
+ALTO:
+- Plano não trata links já criados (backfill obrigatório)
+- 404 vs 410: status diferente para "expirado" vs "não existe"
+MÉDIO:
+- Cache de CDN com TTL de 24h ignorado
+- Estimativa "Job (1h)" otimista; com batch+lock = 4h
+
+# findings-round-2.md (Segurança)
+ALTO:
+- Race: dois requests simultâneos podem ler link "quase expirado"
+- Sem auth no endpoint de admin que renova expiração
+MÉDIO:
+- Audit log ausente para mudanças de expires_at
+- Validação de timestamp futuro mas dentro de limite razoável
+
+# findings-round-3.md (Ops/SRE)
+ALTO:
+- Sem rollback descrito para a migration
+MÉDIO:
+- Sem métrica de "links expirados servidos por engano"
+- Job sem lock (pode rodar 2x em deploys com 2 réplicas)
+- Logs sem nível estruturado
+BAIXO:
+- Documentação interna não atualizada</pre></div>
+
+<h3 class="text-xl font-semibold mb-4 text-teal-400">✨ PLAN.md FINAL (endurecido)</h3>
+<div class="bg-teal-500/10 rounded-xl border border-teal-500/30 p-4 mb-6"><pre class="code-block"># PLAN.md (versão final, após 3 rodadas)
+
+## Objetivo
+Adicionar expiração para links curtos com:
+- distinção semântica entre "expirado" (410) e "não existe" (404)
+- compatibilidade com cache de CDN
+- rollback seguro
+- observabilidade completa
+
+## Decisões Técnicas
+- Links existentes recebem <span class="c-str">expires_at = NULL</span> (permanentes por backfill)
+- Status HTTP: 410 Gone para expirados, 404 para inexistentes
+- TTL da CDN reduzido para 5min na rota <span class="c-str">/r/:id</span>
+- Lock distribuído no job (Redis SET NX) para evitar duplicação
+- Audit log em tabela separada para auditoria de compliance
+
+## Etapas
+1. **Migration up** (1h)
+   - Adicionar <span class="c-str">expires_at TIMESTAMP NULL</span>
+   - Adicionar <span class="c-str">expired_at TIMESTAMP NULL</span> (auditoria)
+   - Index parcial em <span class="c-str">expires_at</span> para query do job
+2. **Migration down testada em staging** (30min)
+   - Script de rollback que preserva dados (não DROP COLUMN)
+3. **Endpoint GET /r/:id atualizado** (2h)
+   - Lógica: SELECT, se NULL → ok; se &lt;NOW() → 410; senão → ok
+   - Retorna headers Cache-Control: max-age=300
+4. **Endpoint admin POST /links/:id/renew** (2h)
+   - Auth obrigatória (admin role)
+   - Audit log inserido em cada chamada
+5. **Job de limpeza com batch+lock** (4h)
+   - Batch size 1000, lock Redis (TTL 10min)
+   - Marca <span class="c-str">expired_at</span> em vez de deletar
+6. **Métricas e logs** (2h)
+   - <span class="c-str">app.links.expired_served</span> (counter)
+   - <span class="c-str">app.links.expiration_check_duration</span> (histogram)
+   - Logs JSON com level, link_id, action
+7. **Testes integração** (3h)
+   - Inclui backfill, race conditions, rollback
+
+## Riscos e Mitigações
+- **Cache CDN servindo expirados** → TTL reduzido para 5min
+- **Race em verificação** → check feito no banco no momento da request
+- **Job concorrente** → Redis lock distribuído
+- **Migration sem rollback** → script down testado em staging
+
+## Rollback
+1. Reverter deploy do app (versão N-1)
+2. Migration down: dropar índice, NÃO dropar coluna (preserva dados)
+3. CDN TTL pode permanecer em 5min sem efeito adverso
+
+## Observabilidade
+- Dashboard Datadog: links.expired_served, links.404, links.410
+- Alerta: expired_served > 100/min (indica cache stale)
+- Logs estruturados em JSON pra Datadog
+
+## Critério de Aceite
+- 99% das requests após expires_at retornam 410 em &lt; 100ms
+- Zero erros 500 nas próximas 24h pós-deploy
+- Audit log preenchido em 100% das renovações
+- Rollback executado com sucesso em staging
+
+## Estimativa total
+~14.5h (vs 6h da versão inicial — diferença é o que evita 2 semanas de retrabalho)</pre></div>
+
+<div class="bg-primary/10 rounded-xl border border-primary/40 p-6"><h4 class="font-semibold text-primary mb-2">📊 ROI deste caso</h4><p class="text-neutral-300 text-sm">Custo do ciclo: ~$0.80, ~10 min. Tempo extra na implementação por causa do plano endurecido: ~8h. Mas evitou: ~2 semanas de retrabalho descobrindo cada problema em produção. <strong class="text-primary">ROI: ~10×.</strong></p></div>
+</section>
+
+<!-- CASO 2 -->
+<section class="mb-16"><div class="flex items-center space-x-4 mb-6"><span class="flex items-center justify-center w-12 h-12 rounded-full bg-purple-500/20 text-purple-400 font-bold text-xl">2</span><h2 class="text-2xl font-bold">📊 Caso 2 — Tracking de sessões</h2></div>
+<p class="text-neutral-300 mb-4"><strong class="text-purple-400">Comando:</strong></p>
+<div class="bg-purple-900/20 rounded-xl border border-purple-500/30 p-4 mb-6"><pre class="code-block">/claudex plan criar página de tracking de comportamento
+de usuários com cliques, tempo, sessões e eventos</pre></div>
+
+<h3 class="text-xl font-semibold mb-4 text-red-400">📝 PLAN.md INICIAL</h3>
+<div class="bg-red-900/20 rounded-xl border border-red-500/30 p-4 mb-6"><pre class="code-block"># PLAN.md
+## Objetivo
+Tracking de comportamento de usuários.
+## Etapas
+1. Criar página
+2. Adicionar tracking JS
+3. Salvar eventos no banco
+4. Dashboard simples</pre></div>
+
+<h3 class="text-xl font-semibold mb-4 text-blue-400">🔬 Achados principais (resumidos)</h3>
+<div class="bg-blue-900/20 rounded-xl border border-blue-500/30 p-4 mb-6"><pre class="code-block">R1 (Engenheiro): onde armazenar? PostgreSQL não escala
+   para milhões de eventos. Considerar ClickHouse/BigQuery.
+R2 (Segurança): consentimento (LGPD/GDPR)? Usuários
+   anônimos têm rastreamento? Cookie? localStorage?
+R3 (Ops/SRE): backpressure se 1M de eventos chegarem? Fila?
+   Como reprocessar dados perdidos?</pre></div>
+
+<h3 class="text-xl font-semibold mb-4 text-teal-400">✨ PLAN.md FINAL</h3>
+<div class="bg-teal-500/10 rounded-xl border border-teal-500/30 p-4 mb-6"><pre class="code-block"># PLAN.md (final)
+
+## Objetivo
+Sistema de tracking de comportamento com:
+- Conformidade LGPD/GDPR (banner de consentimento)
+- Capacidade para 100k eventos/min
+- Reprocessamento de eventos perdidos
+- Distinção entre usuários anônimos e identificados
+
+## Decisões Técnicas
+- Cliente: SDK JS injeta script após consentimento
+- Identificação: cookie httpOnly + UUID anônimo (rotacionado)
+- Coleta: endpoint POST /track aceita batch (max 100 eventos)
+- Fila: Kafka topic <span class="c-str">events.raw</span> com 12 partições
+- Storage: ClickHouse para eventos (analytics), Postgres para metadata
+- Dashboard: Metabase consultando ClickHouse
+
+## Etapas
+1. **Banner de consentimento** (1 sprint)
+   - Modal LGPD com opt-in/opt-out
+   - Cookie de preferência (httpOnly, secure, samesite=strict)
+2. **SDK JS** (1 sprint)
+   - Coleta cliques, scroll depth, tempo na página
+   - Buffer local (sendBeacon ou fetch keepalive)
+   - Não coleta se não houver consentimento
+3. **API de ingestão** (1 sprint)
+   - POST /track com validação Zod
+   - Push para Kafka com retry exponencial
+   - Rate limiting por IP (1k req/min)
+4. **Consumer Kafka → ClickHouse** (1 sprint)
+   - Worker em Go (alto throughput)
+   - Reprocessamento via consumer group dedicado
+5. **Dashboard Metabase** (3 dias)
+   - Métricas: eventos/min, top cliques, funil
+6. **Compliance** (paralelo)
+   - DPO valida fluxo
+   - Retenção: 90 dias para anônimos, 1 ano para identificados
+   - DSR endpoint para deleção
+
+## Riscos
+- **Pico de tráfego (100k+ events/min)** → Kafka absorve, autoscaling no consumer
+- **Vazamento de PII** → Sanitização no SDK (não captura inputs)
+- **Cookie bloqueado** → Funciona com localStorage como fallback (sem cross-device)
+
+## Rollback
+- Feature flag: TRACKING_ENABLED. Off → SDK não carrega.
+- Kafka retém 7 dias (rebobinável)
+
+## Observabilidade
+- Throughput Kafka, lag do consumer, CH insert latency
+- Métricas LGPD: % consent, % opt-out, % DSR cumpridos
+
+## Critério de Aceite
+- Picos de 100k events/min processados sem perda
+- 100% dos usuários no UE veem banner antes do tracking
+- DSR (deleção) atendido em &lt; 30 dias
+- Dashboard atualizado em &lt; 1 min de delay</pre></div>
+</section>
+
+<!-- CASO 3 -->
+<section class="mb-16"><div class="flex items-center space-x-4 mb-6"><span class="flex items-center justify-center w-12 h-12 rounded-full bg-purple-500/20 text-purple-400 font-bold text-xl">3</span><h2 class="text-2xl font-bold">🔐 Caso 3 — Migração de auth para Clerk</h2></div>
+<p class="text-neutral-300 mb-4"><strong class="text-purple-400">Comando:</strong></p>
+<div class="bg-purple-900/20 rounded-xl border border-purple-500/30 p-4 mb-6"><pre class="code-block">/claudex plan -5 migrar autenticação atual (custom)
+para Clerk, mantendo sessões existentes</pre></div>
+
+<h3 class="text-xl font-semibold mb-4 text-red-400">📝 PLAN.md INICIAL</h3>
+<div class="bg-red-900/20 rounded-xl border border-red-500/30 p-4 mb-6"><pre class="code-block"># PLAN.md
+## Objetivo
+Migrar auth para Clerk.
+## Etapas
+1. Criar conta no Clerk
+2. Trocar middleware de auth
+3. Migrar usuários
+4. Remover código antigo</pre></div>
+
+<h3 class="text-xl font-semibold mb-4 text-blue-400">🔬 Achados principais (5 rodadas)</h3>
+<div class="bg-blue-900/20 rounded-xl border border-blue-500/30 p-4 mb-6"><pre class="code-block">R1 (Engenheiro): senhas em hash bcrypt vs Clerk requer
+   exportação especial (não há "import bcrypt direto").
+R2 (Segurança): sessions ativas durante migração? Login
+   que estava válido à noite e quebra de manhã = downtime
+   de UX.
+R3 (Ops/SRE): rollback parcial: o que se 30% migraram e
+   resto não? Estado misto perigoso.
+R4 (Engenheiro 2): refresh tokens, scope claims, custom
+   claims do JWT atual têm equivalente no Clerk?
+R5 (Segurança 2): MFA: usuários com TOTP ativo perdem
+   o device durante migração?</pre></div>
+
+<h3 class="text-xl font-semibold mb-4 text-teal-400">✨ PLAN.md FINAL (resumo das 7 seções)</h3>
+<div class="bg-teal-500/10 rounded-xl border border-teal-500/30 p-4 mb-6"><pre class="code-block"># PLAN.md (versão final, 5 rodadas)
+
+## Estratégia: Dual-stack com migração gradual
+Não há "big bang". Sistema roda Clerk + auth antiga em
+paralelo por 4 semanas. Cada usuário migra na próxima
+sessão.
+
+## Decisões Técnicas
+- Clerk recebe usuários novos imediatamente
+- Middleware tenta Clerk primeiro, fallback pra auth antiga
+- Senhas bcrypt: usuário re-autentica no próximo login
+  (Clerk re-hasha em bcrypt-clerk)
+- MFA TOTP: prompt pra re-cadastrar device antes da migração
+- Custom claims migrados via metadata do Clerk
+
+## Etapas (4 semanas)
+- Semana 1: Setup Clerk + middleware dual
+- Semana 2: Novos usuários no Clerk; migração de devs como teste
+- Semana 3: Banner de "re-login para migrar" + email outbound
+- Semana 4: 95%+ migrados; corte oficial; auth antiga read-only
+- Semana 5: Remoção do código antigo
+
+## Riscos e Mitigações (resumo de 18 itens)
+- **Sessão quebra ao migrar** → grace period de 24h aceita ambos
+- **MFA perdido** → email com QR code pra re-cadastro
+- **Sessions servidor-side** → migra em background com worker
+- **Webhook do Clerk falha** → fila de retry com 3 tentativas
+- **Compliance auditor** → log estruturado de cada migração
+
+## Rollback
+Se &lt;50% migraram em 2 semanas:
+1. Desabilitar Clerk no middleware (flag)
+2. Auth antiga reativada
+3. Usuários migrados ainda funcionam (Clerk é addon)
+
+Se &gt;90% migraram:
+4. Não há rollback; só forward fix.
+
+## Observabilidade
+- % usuários migrados (gauge)
+- Latência do middleware (histogram)
+- Erros de auth por origem (clerk vs antiga)
+- Re-cadastros de MFA bem-sucedidos / falhos
+
+## Critério de Aceite
+- 0 incidentes de "fui deslogado sem motivo"
+- 95% migrados em 4 semanas
+- 100% das migrações com audit log
+- MFA preservado para 100% dos usuários que tinham
+- Custom claims funcionam idênticos pré/pós-migração</pre></div>
+
+<div class="bg-primary/10 rounded-xl border border-primary/40 p-6"><h4 class="font-semibold text-primary mb-2">📊 ROI deste caso</h4><p class="text-neutral-300 text-sm">Custo do ciclo: ~$1.50, ~18 min. <strong class="text-primary">Migração de auth sem downtime documentada</strong>. Versão inicial teria causado deslogue em massa, downtime de horas, perda de MFAs, ticket avalanche. ROI deste caso é difícil de medir mas seguramente é &gt;100×.</p></div>
+</section>
+
+<!-- RESUMO FINAL -->
+<section class="mb-12"><div class="bg-gradient-to-br from-purple-900/40 via-dark-800 to-dark-800 rounded-xl border border-purple-500/30 p-8">
+<h2 class="text-2xl font-bold mb-2 flex items-center"><span class="mr-3">🎉</span> Você terminou a Trilha 3!</h2>
+<p class="text-neutral-400 mb-6">Agora você sabe instalar, usar todos os comandos, calibrar rodadas, passar arquivos de escopo e tem 3 exemplos completos pra usar como template.</p>
+
+<div class="space-y-3 mb-8">
+<div class="flex items-start space-x-3"><span class="text-purple-400 mt-1">✓</span><div><strong class="text-white">3 PLAN.md completos</strong><span class="text-neutral-400"> — antes e depois, com findings reais entre.</span></div></div>
+<div class="flex items-start space-x-3"><span class="text-purple-400 mt-1">✓</span><div><strong class="text-white">Caso 1 — Expiração de links</strong><span class="text-neutral-400"> — 3 rodadas, 22→58 linhas, ROI ~10×.</span></div></div>
+<div class="flex items-start space-x-3"><span class="text-purple-400 mt-1">✓</span><div><strong class="text-white">Caso 2 — Tracking de sessões</strong><span class="text-neutral-400"> — LGPD, 100k events/min, Kafka+ClickHouse.</span></div></div>
+<div class="flex items-start space-x-3"><span class="text-purple-400 mt-1">✓</span><div><strong class="text-white">Caso 3 — Migração de auth</strong><span class="text-neutral-400"> — 5 rodadas, dual-stack, zero downtime.</span></div></div>
+</div>
+
+<div class="bg-dark-800/50 rounded-lg p-6 mb-8">
+<h3 class="font-semibold text-purple-400 mb-2">🚀 Próxima trilha:</h3>
+<p class="text-neutral-300">Trilha 4 — Recursos Avançados: customização de personas, debugging, métricas, ROI e quando o Claudex não basta.</p>
+</div>
+
+<div class="flex flex-col sm:flex-row gap-4"><a href="modulo-3-5.html" class="flex-1 text-center px-6 py-3 bg-dark-700 text-neutral-300 rounded-lg font-semibold hover:bg-dark-600 transition-colors">← Anterior</a><a href="../trilha4-avancado/index.html" class="flex-1 text-center px-6 py-3 bg-amber-600 text-white rounded-lg font-semibold hover:bg-amber-500 transition-colors">Trilha 4: Avançado →</a></div>
+</div></section>
+
+</main>
+<footer class="border-t border-dark-600 py-8 mt-16"><div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 text-center text-neutral-500 text-sm"><p>iClaudex — 2026</p></div></footer>
+<script>const tt=document.getElementById('theme-toggle'),td=document.getElementById('theme-toggle-dark-icon'),tl=document.getElementById('theme-toggle-light-icon'),h=document.documentElement;if(localStorage.getItem('theme')==='light'){td.classList.remove('hidden');h.classList.remove('dark')}else{tl.classList.remove('hidden')}tt.addEventListener('click',()=>{td.classList.toggle('hidden');tl.classList.toggle('hidden');h.classList.toggle('dark');localStorage.setItem('theme',h.classList.contains('dark')?'dark':'light')});</script>
+</body>
+</html>

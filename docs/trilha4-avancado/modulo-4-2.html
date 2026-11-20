@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="dark"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Módulo 4.2 — Além de código | iClaudex</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<script>tailwind.config={darkMode:'class',theme:{extend:{colors:{primary:'#FACC15',dark:{900:'#111827',800:'#1f2937',700:'#374151',600:'#4b5563'}}}}}</script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+body{font-family:'Inter',sans-serif}.dark body{background-color:#111827}
+html:not(.dark) body{background-color:#f8fafc}html:not(.dark) .bg-dark-900{background-color:#fff}html:not(.dark) .bg-dark-800{background-color:#f9fafb}html:not(.dark) .bg-dark-700{background-color:#f3f4f6}html:not(.dark) .bg-dark-600{background-color:#e5e7eb}
+html:not(.dark) .text-neutral-100{color:#111827}html:not(.dark) .text-neutral-300{color:#4b5563}html:not(.dark) .text-neutral-400{color:#6b7280}html:not(.dark) .text-neutral-500{color:#9ca3af}
+html:not(.dark) .border-dark-600{border-color:#d1d5db}html:not(.dark) .border-dark-700{border-color:#e5e7eb}
+html:not(.dark) .text-amber-400{color:#92400e}html:not(.dark) .bg-amber-500\/20{background-color:rgba(217,119,6,.12)}html:not(.dark) .bg-amber-500\/10{background-color:rgba(217,119,6,.08)}html:not(.dark) .border-amber-500\/30{border-color:rgba(217,119,6,.25)}html:not(.dark) .bg-amber-900\/20{background-color:rgba(217,119,6,.08)}
+html:not(.dark) .hover\:bg-amber-500\/30:hover{background-color:rgba(217,119,6,.18)}html:not(.dark) .hover\:text-amber-400:hover{color:#92400e}html:not(.dark) .hover\:bg-amber-500\/10:hover{background-color:rgba(217,119,6,.08)}
+html:not(.dark) .hover\:text-teal-400:hover{color:#0d9488}html:not(.dark) .hover\:bg-teal-500\/10:hover{background-color:rgba(13,148,136,.08)}
+html:not(.dark) .hover\:text-blue-400:hover{color:#2563eb}html:not(.dark) .hover\:bg-blue-500\/10:hover{background-color:rgba(37,99,235,.08)}
+html:not(.dark) .hover\:text-purple-400:hover{color:#7c3aed}html:not(.dark) .hover\:bg-purple-500\/10:hover{background-color:rgba(124,58,237,.08)}
+html:not(.dark) [class*="bg-gradient-to"]{background-image:none!important}
+html:not(.dark) .text-primary{color:#a16207}html:not(.dark) .bg-primary\/10{background-color:rgba(161,98,7,.08)}html:not(.dark) .border-primary\/40{border-color:rgba(161,98,7,.25)}
+html:not(.dark) .text-sky-400{color:#0369a1}html:not(.dark) .text-yellow-400{color:#a16207}html:not(.dark) .hover\:text-sky-300:hover{color:#0284c7}html:not(.dark) .hover\:text-yellow-300:hover{color:#854d0e}
+html:not(.dark) .bg-dark-900\/95{background-color:rgba(255,255,255,.95)}
+</style>
+</head>
+<body class="bg-dark-900 text-neutral-100 min-h-screen">
+<nav class="sticky top-0 z-50 bg-dark-900/95 backdrop-blur-sm border-b border-dark-600"><div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8"><div class="flex justify-between items-center h-14"><div class="flex items-center space-x-4"><a href="../index.html" class="flex items-center space-x-2 text-yellow-400 hover:text-yellow-300"><span class="text-2xl">🤖</span><span class="font-bold text-lg hidden sm:inline">iClaudex</span></a><span class="text-neutral-600">|</span><a href="https://inema.club" target="_blank" class="text-sky-400 hover:text-sky-300 text-sm font-medium">INEMA.CLUB</a></div><div class="flex items-center space-x-1 sm:space-x-2"><a href="../trilha1-fundamentos/index.html" class="px-2 py-1.5 rounded-lg text-sm font-semibold text-neutral-400 hover:text-teal-400 hover:bg-teal-500/10 transition-colors"><span class="sm:hidden">T1</span><span class="hidden sm:inline">Fundamentos</span></a><a href="../trilha2-arquitetura/index.html" class="px-2 py-1.5 rounded-lg text-sm font-semibold text-neutral-400 hover:text-blue-400 hover:bg-blue-500/10 transition-colors"><span class="sm:hidden">T2</span><span class="hidden sm:inline">Arquitetura</span></a><a href="../trilha3-uso/index.html" class="px-2 py-1.5 rounded-lg text-sm font-semibold text-neutral-400 hover:text-purple-400 hover:bg-purple-500/10 transition-colors"><span class="sm:hidden">T3</span><span class="hidden sm:inline">Uso</span></a><a href="index.html" class="px-2 py-1.5 rounded-lg text-sm font-semibold text-amber-400 bg-amber-500/10"><span class="sm:hidden">T4</span><span class="hidden sm:inline">Avançado</span></a><button id="theme-toggle" class="p-2 rounded-lg bg-dark-700 hover:bg-dark-600 transition-colors ml-2"><svg id="theme-toggle-dark-icon" class="hidden w-5 h-5 text-neutral-300" fill="currentColor" viewBox="0 0 20 20"><path d="M17.293 13.293A8 8 0 016.707 2.707a8.001 8.001 0 1010.586 10.586z"></path></svg><svg id="theme-toggle-light-icon" class="hidden w-5 h-5 text-neutral-300" fill="currentColor" viewBox="0 0 20 20"><path d="M10 2a1 1 0 011 1v1a1 1 0 11-2 0V3a1 1 0 011-1zm4 8a4 4 0 11-8 0 4 4 0 018 0zm-.464 4.95l.707.707a1 1 0 001.414-1.414l-.707-.707a1 1 0 00-1.414 1.414zm2.12-10.607a1 1 0 010 1.414l-.706.707a1 1 0 11-1.414-1.414l.707-.707a1 1 0 011.414 0zM17 11a1 1 0 100-2h-1a1 1 0 100 2h1zm-7 4a1 1 0 011 1v1a1 1 0 11-2 0v-1a1 1 0 011-1zM5.05 6.464A1 1 0 106.465 5.05l-.708-.707a1 1 0 00-1.414 1.414l.707.707zm1.414 8.486l-.707.707a1 1 0 01-1.414-1.414l.707-.707a1 1 0 011.414 1.414zM4 11a1 1 0 100-2H3a1 1 0 000 2h1z" fill-rule="evenodd" clip-rule="evenodd"></path></svg></button></div></div></div></nav>
+
+<nav class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-4"><div class="flex items-center space-x-2 text-sm text-neutral-400"><a href="../index.html" class="hover:text-amber-400">Início</a><span>/</span><a href="index.html" class="hover:text-amber-400">Avançado</a><span>/</span><span class="text-amber-400">Módulo 4.2</span></div></nav>
+
+<header class="bg-gradient-to-br from-amber-900/30 via-dark-800 to-dark-800 py-12 border-b border-dark-600"><div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8"><span class="inline-block px-3 py-1 bg-amber-500/20 text-amber-400 text-xs font-semibold rounded-full mb-4">MÓDULO 4.2</span><h1 class="text-3xl sm:text-4xl font-bold mb-4">📄 Aplicações além de código</h1><p class="text-lg text-neutral-400 max-w-3xl">A filosofia do Claudex generaliza. Veja 6 contextos onde "rascunhar → criticar → revisar → repetir" funciona tão bem quanto em software.</p></div></header>
+
+<main class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+
+<section class="mb-16"><div class="flex items-center space-x-4 mb-6"><span class="flex items-center justify-center w-12 h-12 rounded-full bg-amber-500/20 text-amber-400 font-bold text-xl">1</span><h2 class="text-2xl font-bold">📊 Apresentações executivas</h2></div>
+<p class="text-neutral-300 mb-4">Slide deck pra board ou diretoria. Você não pode "perder o pitch" porque um conselheiro fez uma pergunta que você não previu.</p>
+<div class="bg-amber-900/20 rounded-xl border border-amber-500/30 p-6 mb-6">
+<p class="text-neutral-300 mb-2"><strong class="text-amber-400">Personas adversariais:</strong></p>
+<ul class="space-y-1 text-neutral-300 text-sm"><li>• <strong>CFO cético:</strong> "Como você prova esse ROI?"</li><li>• <strong>Conselheiro do segmento:</strong> "Considerou competidor X?"</li><li>• <strong>Investidor mais crítico:</strong> "Por que você, não outro?"</li></ul>
+</div>
+<p class="text-neutral-300 text-sm">Resultado: você chega à apresentação com perguntas difíceis já antecipadas e respondidas.</p>
+</section>
+
+<section class="mb-16"><div class="flex items-center space-x-4 mb-6"><span class="flex items-center justify-center w-12 h-12 rounded-full bg-amber-500/20 text-amber-400 font-bold text-xl">2</span><h2 class="text-2xl font-bold">📝 Documentos estratégicos</h2></div>
+<p class="text-neutral-300 mb-4">Plano trimestral, OKRs do ano, estratégia de produto. Documentos densos onde cada decisão tem implicação durante meses.</p>
+<div class="bg-amber-900/20 rounded-xl border border-amber-500/30 p-6 mb-6">
+<p class="text-neutral-300 mb-2"><strong class="text-amber-400">Personas adversariais:</strong></p>
+<ul class="space-y-1 text-neutral-300 text-sm"><li>• <strong>Estratégia:</strong> "Esse plano cobre cenários se X acontecer?"</li><li>• <strong>Operações:</strong> "Os recursos chegam pra executar?"</li><li>• <strong>Risco:</strong> "O que pode dar errado?"</li></ul>
+</div>
+</section>
+
+<section class="mb-16"><div class="flex items-center space-x-4 mb-6"><span class="flex items-center justify-center w-12 h-12 rounded-full bg-amber-500/20 text-amber-400 font-bold text-xl">3</span><h2 class="text-2xl font-bold">💼 Propostas comerciais</h2></div>
+<p class="text-neutral-300 mb-4">RFP, proposta para cliente B2B. Toda proposta passa pelo cliente que vai negociar. Antecipe as objeções.</p>
+<div class="bg-amber-900/20 rounded-xl border border-amber-500/30 p-6 mb-6">
+<p class="text-neutral-300 mb-2"><strong class="text-amber-400">Personas adversariais:</strong></p>
+<ul class="space-y-1 text-neutral-300 text-sm"><li>• <strong>Cliente cético de preço:</strong> "Por que esse valor?"</li><li>• <strong>Procurement do cliente:</strong> "Termos são padrão? SLA?"</li><li>• <strong>Concorrente sombra:</strong> "Por que você, não o competidor?"</li></ul>
+</div>
+</section>
+
+<section class="mb-16"><div class="flex items-center space-x-4 mb-6"><span class="flex items-center justify-center w-12 h-12 rounded-full bg-amber-500/20 text-amber-400 font-bold text-xl">4</span><h2 class="text-2xl font-bold">📋 Especificações de produto (PRD)</h2></div>
+<p class="text-neutral-300 mb-4">PM escreveu PRD. Antes de mandar pra engenharia, audite. Eng vai gastar dias se houver ambiguidade.</p>
+<div class="bg-amber-900/20 rounded-xl border border-amber-500/30 p-6 mb-6">
+<p class="text-neutral-300 mb-2"><strong class="text-amber-400">Personas adversariais:</strong></p>
+<ul class="space-y-1 text-neutral-300 text-sm"><li>• <strong>Eng sênior:</strong> "Como medir critério de aceite X?"</li><li>• <strong>Designer:</strong> "Estados de erro? Empty? Loading?"</li><li>• <strong>QA:</strong> "Como testar isso?"</li></ul>
+</div>
+</section>
+
+<section class="mb-16"><div class="flex items-center space-x-4 mb-6"><span class="flex items-center justify-center w-12 h-12 rounded-full bg-amber-500/20 text-amber-400 font-bold text-xl">5</span><h2 class="text-2xl font-bold">🎬 Roteiros (vídeo, podcast, talk)</h2></div>
+<p class="text-neutral-300 mb-4">Roteiro de talk de 30min, episódio de podcast, vídeo do YouTube. O Claudex pega "explicação confusa" antes da gravação.</p>
+<div class="bg-amber-900/20 rounded-xl border border-amber-500/30 p-6 mb-6">
+<p class="text-neutral-300 mb-2"><strong class="text-amber-400">Personas adversariais:</strong></p>
+<ul class="space-y-1 text-neutral-300 text-sm"><li>• <strong>Audiência iniciante:</strong> "Conceito X foi explicado?"</li><li>• <strong>Audiência expert:</strong> "Tem profundidade ou é raso?"</li><li>• <strong>Editor:</strong> "Tem hook nos primeiros 30s?"</li></ul>
+</div>
+</section>
+
+<section class="mb-16"><div class="flex items-center space-x-4 mb-6"><span class="flex items-center justify-center w-12 h-12 rounded-full bg-amber-500/20 text-amber-400 font-bold text-xl">6</span><h2 class="text-2xl font-bold">⚙️ Processos internos</h2></div>
+<p class="text-neutral-300 mb-4">Mudança de fluxo de trabalho, novo processo de PR review, política de oncall. Erros aqui afetam o time inteiro por meses.</p>
+<div class="bg-amber-900/20 rounded-xl border border-amber-500/30 p-6 mb-6">
+<p class="text-neutral-300 mb-2"><strong class="text-amber-400">Personas adversariais:</strong></p>
+<ul class="space-y-1 text-neutral-300 text-sm"><li>• <strong>Dev junior:</strong> "Esse processo é claro pra quem chega novo?"</li><li>• <strong>Tech lead:</strong> "Quanto overhead adiciona?"</li><li>• <strong>Manager:</strong> "Métrica de sucesso é quê?"</li></ul>
+</div>
+
+<div class="bg-primary/10 rounded-xl border border-primary/40 p-6 mt-8">
+<h3 class="text-lg font-semibold text-primary mb-3">💡 O padrão universal</h3>
+<p class="text-neutral-300">Em qualquer artefato de conhecimento, a sequência funciona: <strong>(1)</strong> rascunho honesto, <strong>(2)</strong> revisor adversarial com persona específica do contexto, <strong>(3)</strong> integração de achados, <strong>(4)</strong> repetição com personas diferentes, <strong>(5)</strong> versão final travada. Software é só uma instância disso.</p>
+</div>
+</section>
+
+<section class="mb-12"><div class="bg-gradient-to-br from-amber-900/40 via-dark-800 to-dark-800 rounded-xl border border-amber-500/30 p-8">
+<h2 class="text-2xl font-bold mb-6"><span class="mr-3">📌</span> Resumo</h2>
+<div class="space-y-3 mb-8">
+<div class="flex items-start space-x-3"><span class="text-amber-400 mt-1">✓</span><div><strong class="text-white">Apresentações</strong><span class="text-neutral-400"> — CFO cético, conselheiro, investidor crítico.</span></div></div>
+<div class="flex items-start space-x-3"><span class="text-amber-400 mt-1">✓</span><div><strong class="text-white">Documentos estratégicos</strong><span class="text-neutral-400"> — estratégia, operações, risco.</span></div></div>
+<div class="flex items-start space-x-3"><span class="text-amber-400 mt-1">✓</span><div><strong class="text-white">Propostas comerciais</strong><span class="text-neutral-400"> — cliente cético, procurement, concorrente.</span></div></div>
+<div class="flex items-start space-x-3"><span class="text-amber-400 mt-1">✓</span><div><strong class="text-white">PRDs</strong><span class="text-neutral-400"> — eng sênior, designer, QA.</span></div></div>
+<div class="flex items-start space-x-3"><span class="text-amber-400 mt-1">✓</span><div><strong class="text-white">Roteiros</strong><span class="text-neutral-400"> — iniciante, expert, editor.</span></div></div>
+<div class="flex items-start space-x-3"><span class="text-amber-400 mt-1">✓</span><div><strong class="text-white">Processos internos</strong><span class="text-neutral-400"> — junior, tech lead, manager.</span></div></div>
+</div>
+<div class="bg-dark-800/50 rounded-lg p-4 mb-8"><h3 class="font-semibold text-amber-400 mb-2">Próximo Módulo:</h3><p class="text-neutral-300">4.3 — 🎭 Customização de personas</p></div>
+<div class="flex flex-col sm:flex-row gap-4"><a href="modulo-4-1.html" class="flex-1 text-center px-6 py-3 bg-dark-700 text-neutral-300 rounded-lg font-semibold hover:bg-dark-600 transition-colors">← Anterior</a><a href="modulo-4-3.html" class="flex-1 text-center px-6 py-3 bg-amber-600 text-white rounded-lg font-semibold hover:bg-amber-500 transition-colors">Próximo →</a></div>
+</div></section>
+
+</main>
+<footer class="border-t border-dark-600 py-8 mt-16"><div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 text-center text-neutral-500 text-sm"><p>iClaudex — 2026</p></div></footer>
+<script>const tt=document.getElementById('theme-toggle'),td=document.getElementById('theme-toggle-dark-icon'),tl=document.getElementById('theme-toggle-light-icon'),h=document.documentElement;if(localStorage.getItem('theme')==='light'){td.classList.remove('hidden');h.classList.remove('dark')}else{tl.classList.remove('hidden')}tt.addEventListener('click',()=>{td.classList.toggle('hidden');tl.classList.toggle('hidden');h.classList.toggle('dark');localStorage.setItem('theme',h.classList.contains('dark')?'dark':'light')});</script>
+</body></html>
