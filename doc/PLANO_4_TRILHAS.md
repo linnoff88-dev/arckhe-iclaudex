@@ -296,12 +296,12 @@ docs/
 
 ---
 
-## Padrões INEMA.CLUB a Seguir
+## Padrões ARCKHÉ AI a Seguir
 
 - Botões à ESQUERDA (`justify-start`)
 - Números em círculo nos tópicos (nêo setas)
 - 3 seções por tópico: "O que é / Por que aprender / Conceitos-chave"
-- Link INEMA.CLUB em todas as páginas (`text-sky-400`)
+- Link ARCKHÉ AI em todas as páginas (`text-sky-400`)
 - Light mode CSS completo (base + cores acento + sem gradiente + especiais + nav)
 - Título do módulo com `text-2xl font-bold`
 - Theme toggle funcionando

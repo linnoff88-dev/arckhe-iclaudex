@@ -14,8 +14,8 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/inematds/iclaudex"><img src="https://img.shields.io/badge/Source-GitHub-181717?style=for-the-badge&logo=github&logoColor=white" alt="GitHub"/></a>
-  <a href="https://github.com/inematds/iclaudex/blob/main/LICENSE"><img src="https://img.shields.io/badge/LicenêÂ§a-MIT-3DA639?style=for-the-badge" alt="MIT"/></a>
+  <a href="https://github.com/linnoff88-dev/iclaudex"><img src="https://img.shields.io/badge/Source-GitHub-181717?style=for-the-badge&logo=github&logoColor=white" alt="GitHub"/></a>
+  <a href="https://github.com/linnoff88-dev/iclaudex/blob/main/LICENSE"><img src="https://img.shields.io/badge/LicenêÂ§a-MIT-3DA639?style=for-the-badge" alt="MIT"/></a>
 </p>
 
 ---
@@ -141,7 +141,7 @@ O claudex funciona sem ele (invocamos o CLI `codex` diretamente), mas usar os do
 ### Caminho rêÂ¡pido (um comando verifica tudo)
 
 ```bash
-git clone https://github.com/inematds/iclaudex.git ~/claudex
+git clone https://github.com/linnoff88-dev/iclaudex.git ~/claudex
 cd ~/claudex
 bash install.sh
 ```
