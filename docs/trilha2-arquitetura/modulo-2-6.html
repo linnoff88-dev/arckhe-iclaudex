@@ -38,14 +38,14 @@
     <div class="mb-16 bg-dark-800 rounded-xl border border-dark-600 p-6"><img src="../images/ciclo-completo.png" alt="Ciclo completo" class="w-full rounded-lg"><p class="text-center text-sm text-neutral-500 mt-4">Cada rodada = 6 passos. Cada passo na ordem certa.</p></div>
 
     <section class="mb-16"><div class="flex items-center space-x-4 mb-6"><span class="flex items-center justify-center w-12 h-12 rounded-full bg-blue-500/20 text-blue-400 font-bold text-xl">1</span><h2 class="text-2xl font-bold">📝 Passo 1 — Claude termina o turno</h2></div>
-      <p class="text-neutral-300 mb-6 leading-relaxed">O Claude acabou de fazer alguma coisa. Pode ser o primeiro turno (escreveu PLAN.md inicial), ou um turno de revisão (atualizou PLAN.md depois de ler findings). Em qualquer caso, ele declara <strong class="text-blue-400">"terminei meu turno"</strong>.</p>
+      <p class="text-neutral-300 mb-6 leading-relaxed">O Claude acabou de fazer alguma coisa. Pode ser o primeiro turno (escreveu PLAN.md inicial), ou um turno de revisêo (atualizou PLAN.md depois de ler findings). Em qualquer caso, ele declara <strong class="text-blue-400">"terminei meu turno"</strong>.</p>
       <div class="bg-blue-900/20 rounded-xl border border-blue-500/30 p-6 mb-6">
         <h3 class="text-lg font-semibold text-blue-400 mb-3">Estado do sistema neste ponto</h3>
 <pre class="code-block">.claude/claudex/state.yaml:
   phase: drafting (ou reviewing)
   round: 1 (ou rodada atual)
 
-PLAN.md: existe (rascunho ou versão revisada)
+PLAN.md: existe (rascunho ou versêo revisada)
 findings-round-N.md: existe (se rodada &gt;= 2)</pre>
       </div>
     </section>
@@ -56,7 +56,7 @@ findings-round-N.md: existe (se rodada &gt;= 2)</pre>
 <pre class="code-block">[stop.sh] Lendo .claude/claudex/state.yaml...
 [stop.sh] phase=drafting, round=1
 [stop.sh] PLAN.md existe? sim
-[stop.sh] Decisão: BLOCK + agendar rodada 1</pre>
+[stop.sh] Decisêo: BLOCK + agendar rodada 1</pre>
       </div>
     </section>
 
@@ -75,7 +75,7 @@ EOF</pre>
     </section>
 
     <section class="mb-16"><div class="flex items-center space-x-4 mb-6"><span class="flex items-center justify-center w-12 h-12 rounded-full bg-blue-500/20 text-blue-400 font-bold text-xl">4</span><h2 class="text-2xl font-bold">🛑 Passo 4 — Hook retorna BLOCK com instruções</h2></div>
-      <p class="text-neutral-300 mb-6 leading-relaxed">O hook sai com <code>exit 2</code> (BLOCK) e imprime a mensagem que o Claude vai ler. Essa mensagem é a <strong class="text-blue-400">instrução do próximo turno</strong>.</p>
+      <p class="text-neutral-300 mb-6 leading-relaxed">O hook sai com <code>exit 2</code> (BLOCK) e imprime a mensagem que o Claude vai ler. Essa mensagem é a <strong class="text-blue-400">instruçêo do próximo turno</strong>.</p>
       <div class="bg-blue-900/20 rounded-xl border border-blue-500/30 p-6 mb-6">
 <pre class="code-block">[hook → Claude]
 "Execute .claude/claudex/runner.sh.
@@ -84,11 +84,11 @@ EOF</pre>
  e revise o PLAN.md integrando os
  achados de severidade alta e média."</pre>
       </div>
-      <p class="text-neutral-300">Note: a mensagem é específica e prescritiva. Não deixa espaço pra Claude interpretar errado.</p>
+      <p class="text-neutral-300">Note: a mensagem é específica e prescritiva. Nêo deixa espaço pra Claude interpretar errado.</p>
     </section>
 
     <section class="mb-16"><div class="flex items-center space-x-4 mb-6"><span class="flex items-center justify-center w-12 h-12 rounded-full bg-blue-500/20 text-blue-400 font-bold text-xl">5</span><h2 class="text-2xl font-bold">🏃 Passo 5 — Claude executa o runner</h2></div>
-      <p class="text-neutral-300 mb-6 leading-relaxed">Claude obedece a instrução. Executa <code>runner.sh</code>. Codex roda. <strong class="text-blue-400">findings-round-1.md é gerado</strong>.</p>
+      <p class="text-neutral-300 mb-6 leading-relaxed">Claude obedece a instruçêo. Executa <code>runner.sh</code>. Codex roda. <strong class="text-blue-400">findings-round-1.md é gerado</strong>.</p>
       <div class="bg-blue-900/20 rounded-xl border border-blue-500/30 p-6 mb-6">
 <pre class="code-block">$ bash .claude/claudex/runner.sh
 [codex] Persona: engineer
@@ -104,7 +104,7 @@ $ Done.</pre>
       <p class="text-neutral-300 mb-6 leading-relaxed">Claude lê <code>findings-round-1.md</code>, atualiza PLAN.md integrando os achados, e <strong class="text-blue-400">declara fim de turno</strong>. Aí... voltamos ao passo 2.</p>
       <div class="bg-gradient-to-br from-blue-900/30 to-dark-800 rounded-xl border border-blue-500/30 p-6 mb-6">
         <h3 class="text-lg font-semibold text-blue-400 mb-3">A "dança" se repete</h3>
-        <p class="text-neutral-300 mb-3">Hook dispara de novo. Decide. Rodada 2 começa. Cada rodada usa persona diferente. Quando <code>round &gt; max_rounds</code>, hook entra na fase de sumarização e retorna ALLOW. O ciclo termina.</p>
+        <p class="text-neutral-300 mb-3">Hook dispara de novo. Decide. Rodada 2 começa. Cada rodada usa persona diferente. Quando <code>round &gt; max_rounds</code>, hook entra na fase de sumarizaçêo e retorna ALLOW. O ciclo termina.</p>
 <pre class="code-block">Rodada 1: passos 1-6 com persona engineer
 Rodada 2: passos 1-6 com persona security
 Rodada 3: passos 1-6 com persona ops
@@ -116,7 +116,7 @@ Rodada 4: hook chega aqui → ALLOW + sumário</pre>
       <h2 class="text-2xl font-bold mb-6 flex items-center"><span class="mr-3">📌</span> Resumo</h2>
       <div class="space-y-3 mb-8">
         <div class="flex items-start space-x-3"><span class="text-blue-400 mt-1">✓</span><div><strong class="text-white">P1 — Claude termina o turno</strong><span class="text-neutral-400"> — declara fim, controle vai para o hook.</span></div></div>
-        <div class="flex items-start space-x-3"><span class="text-blue-400 mt-1">✓</span><div><strong class="text-white">P2 — Stop Hook dispara</strong><span class="text-neutral-400"> — lê state.yaml, decide ação.</span></div></div>
+        <div class="flex items-start space-x-3"><span class="text-blue-400 mt-1">✓</span><div><strong class="text-white">P2 — Stop Hook dispara</strong><span class="text-neutral-400"> — lê state.yaml, decide açêo.</span></div></div>
         <div class="flex items-start space-x-3"><span class="text-blue-400 mt-1">✓</span><div><strong class="text-white">P3 — Hook atualiza estado</strong><span class="text-neutral-400"> — muda phase/round, gera runner.sh.</span></div></div>
         <div class="flex items-start space-x-3"><span class="text-blue-400 mt-1">✓</span><div><strong class="text-white">P4 — BLOCK com instruções</strong><span class="text-neutral-400"> — mensagem específica para o Claude.</span></div></div>
         <div class="flex items-start space-x-3"><span class="text-blue-400 mt-1">✓</span><div><strong class="text-white">P5 — Claude executa runner</strong><span class="text-neutral-400"> — Codex critica, findings.md é gerado.</span></div></div>

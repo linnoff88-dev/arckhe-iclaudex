@@ -91,7 +91,7 @@
     <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
       <span class="inline-block px-3 py-1 bg-blue-500/20 text-blue-400 text-xs font-semibold rounded-full mb-4">MÓDULO 2.1</span>
       <h1 class="text-3xl sm:text-4xl font-bold mb-4">🚦 O Stop Hook</h1>
-      <p class="text-lg text-neutral-400 max-w-3xl">O motor invisível do Claudex. Ele dispara ao final de cada turno do Claude e decide: deixar sair (ALLOW) ou bloquear pra continuar (BLOCK). Sem ele, o ciclo não acontece.</p>
+      <p class="text-lg text-neutral-400 max-w-3xl">O motor invisível do Claudex. Ele dispara ao final de cada turno do Claude e decide: deixar sair (ALLOW) ou bloquear pra continuar (BLOCK). Sem ele, o ciclo nêo acontece.</p>
     </div>
   </header>
 
@@ -104,10 +104,10 @@
 
     <section class="mb-16">
       <div class="flex items-center space-x-4 mb-6"><span class="flex items-center justify-center w-12 h-12 rounded-full bg-blue-500/20 text-blue-400 font-bold text-xl">1</span><h2 class="text-2xl font-bold">🎯 O que é o Stop Hook</h2></div>
-      <p class="text-neutral-300 mb-6 leading-relaxed">O <strong class="text-blue-400">Stop Hook</strong> é um script que o Claude Code executa <em>todo turno</em> antes do Claude poder encerrar. É um ponto de extensão padrão da plataforma — qualquer plugin pode registrar um hook ali. O Claudex usa esse ponto pra colocar a lógica do ciclo: ler o estado, decidir a próxima ação, escrever o prompt da próxima rodada se preciso.</p>
+      <p class="text-neutral-300 mb-6 leading-relaxed">O <strong class="text-blue-400">Stop Hook</strong> é um script que o Claude Code executa <em>todo turno</em> antes do Claude poder encerrar. É um ponto de extensêo padrêo da plataforma — qualquer plugin pode registrar um hook ali. O Claudex usa esse ponto pra colocar a lógica do ciclo: ler o estado, decidir a próxima açêo, escrever o prompt da próxima rodada se preciso.</p>
       <div class="bg-gradient-to-br from-blue-900/30 to-dark-800 rounded-xl border border-blue-500/30 p-6 mb-6">
         <h3 class="text-lg font-semibold text-blue-400 mb-3">📍 Onde fica registrado</h3>
-        <p class="text-neutral-300 mb-3">O hook é registrado no arquivo de configuração do plugin (settings.json do Claude Code). Quando você instala o plugin Claudex, essa entrada é adicionada automaticamente:</p>
+        <p class="text-neutral-300 mb-3">O hook é registrado no arquivo de configuraçêo do plugin (settings.json do Claude Code). Quando você instala o plugin Claudex, essa entrada é adicionada automaticamente:</p>
 <pre class="code-block"><span class="c-comment">// .claude/settings.json (trecho)</span>
 {
   <span class="c-key">"hooks"</span>: {
@@ -125,11 +125,11 @@
         <div class="bg-teal-500/10 rounded-xl border border-teal-500/30 p-6">
           <h4 class="font-bold text-teal-400 mb-3 text-lg">✅ ALLOW — exit 0</h4>
           <p class="text-neutral-300 text-sm mb-3">"Claude, pode sair. Trabalho feito."</p>
-          <p class="text-neutral-300 text-sm">Acontece quando: ciclo terminou (todas rodadas concluídas), ou o usuário cancelou, ou não há ciclo ativo.</p>
+          <p class="text-neutral-300 text-sm">Acontece quando: ciclo terminou (todas rodadas concluídas), ou o usuário cancelou, ou nêo há ciclo ativo.</p>
         </div>
         <div class="bg-red-900/20 rounded-xl border border-red-500/30 p-6">
           <h4 class="font-bold text-red-400 mb-3 text-lg">🛑 BLOCK — exit 2</h4>
-          <p class="text-neutral-300 text-sm mb-3">"Claude, não pode sair. Faça isso primeiro."</p>
+          <p class="text-neutral-300 text-sm mb-3">"Claude, nêo pode sair. Faça isso primeiro."</p>
           <p class="text-neutral-300 text-sm">Acontece quando: ciclo ainda tem rodadas. O hook devolve um prompt instruindo o Claude a executar o runner e revisar.</p>
         </div>
       </div>
@@ -144,13 +144,13 @@ integrando os achados de severidade alta e média.</pre>
 
     <section class="mb-16">
       <div class="flex items-center space-x-4 mb-6"><span class="flex items-center justify-center w-12 h-12 rounded-full bg-blue-500/20 text-blue-400 font-bold text-xl">3</span><h2 class="text-2xl font-bold">⚙️ Por que o hook é necessário</h2></div>
-      <p class="text-neutral-300 mb-6 leading-relaxed">Sem hook, o Claude termina o turno e <strong class="text-blue-400">o controle volta pra você</strong>. Não há quem invoque a próxima rodada. O ciclo morreria após o primeiro PLAN.md.</p>
+      <p class="text-neutral-300 mb-6 leading-relaxed">Sem hook, o Claude termina o turno e <strong class="text-blue-400">o controle volta pra você</strong>. Nêo há quem invoque a próxima rodada. O ciclo morreria após o primeiro PLAN.md.</p>
       <div class="bg-red-900/20 rounded-xl border border-red-500/30 p-6 mb-6">
         <h3 class="text-lg font-semibold text-red-400 mb-3">❌ O que aconteceria sem hook</h3>
         <ul class="space-y-2 text-neutral-300 text-sm">
           <li class="flex items-start space-x-2"><span class="text-red-400">✗</span><span>Claude escreve o PLAN.md inicial e encerra</span></li>
           <li class="flex items-start space-x-2"><span class="text-red-400">✗</span><span>Você precisaria digitar manualmente "agora chama o Codex"</span></li>
-          <li class="flex items-start space-x-2"><span class="text-red-400">✗</span><span>Você precisaria orquestrar 3 rodadas de revisão na mão</span></li>
+          <li class="flex items-start space-x-2"><span class="text-red-400">✗</span><span>Você precisaria orquestrar 3 rodadas de revisêo na mêo</span></li>
           <li class="flex items-start space-x-2"><span class="text-red-400">✗</span><span>Provavelmente desistiria depois da 2ª, e o ciclo perderia força</span></li>
         </ul>
       </div>
@@ -159,11 +159,11 @@ integrando os achados de severidade alta e média.</pre>
 
     <section class="mb-16">
       <div class="flex items-center space-x-4 mb-6"><span class="flex items-center justify-center w-12 h-12 rounded-full bg-blue-500/20 text-blue-400 font-bold text-xl">4</span><h2 class="text-2xl font-bold">🛡️ O que o hook evita</h2></div>
-      <p class="text-neutral-300 mb-6 leading-relaxed">O hook não só faz o ciclo acontecer — ele <strong class="text-blue-400">previne falhas</strong> de comportamento que aconteceriam com prompts manuais.</p>
+      <p class="text-neutral-300 mb-6 leading-relaxed">O hook nêo só faz o ciclo acontecer — ele <strong class="text-blue-400">previne falhas</strong> de comportamento que aconteceriam com prompts manuais.</p>
       <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
         <div class="bg-dark-800 rounded-xl border border-dark-600 p-6"><h4 class="font-semibold mb-2">Evita encerramento cedo</h4><p class="text-neutral-400 text-sm">Claude poderia "achar que terminou" depois da rodada 1. Hook garante que continua até a meta.</p></div>
         <div class="bg-dark-800 rounded-xl border border-dark-600 p-6"><h4 class="font-semibold mb-2">Evita rodadas a mais</h4><p class="text-neutral-400 text-sm">Sem controle, o ciclo poderia rodar indefinidamente. Hook respeita o max_rounds do estado.</p></div>
-        <div class="bg-dark-800 rounded-xl border border-dark-600 p-6"><h4 class="font-semibold mb-2">Evita pular fase</h4><p class="text-neutral-400 text-sm">Hook força ordem: drafting → reviewing → summarizing → done. Não dá pra pular.</p></div>
+        <div class="bg-dark-800 rounded-xl border border-dark-600 p-6"><h4 class="font-semibold mb-2">Evita pular fase</h4><p class="text-neutral-400 text-sm">Hook força ordem: drafting → reviewing → summarizing → done. Nêo dá pra pular.</p></div>
         <div class="bg-dark-800 rounded-xl border border-dark-600 p-6"><h4 class="font-semibold mb-2">Evita ignorar achados</h4><p class="text-neutral-400 text-sm">Mensagem de BLOCK força o Claude a ler findings.md antes de poder revisar.</p></div>
       </div>
     </section>
@@ -188,7 +188,7 @@ integrando os achados de severidade alta e média.</pre>
       <p class="text-neutral-300 mb-6 leading-relaxed">Você nunca vê o Stop Hook executando. Ele é silencioso, rápido (milissegundos) e <strong class="text-blue-400">essencial</strong>. É o "motor" no sentido que ninguém liga o motor do carro pensando — só liga e dirige.</p>
       <div class="bg-primary/10 rounded-xl border border-primary/40 p-6 mb-6">
         <h3 class="text-lg font-semibold text-primary mb-3">💡 Insight de arquitetura</h3>
-        <p class="text-neutral-300">A força do Claudex está em colocar inteligência num ponto de extensão que <em>todo plugin tem</em>. O Stop Hook não é uma invenção do Claudex — é mecânica padrão do Claude Code. O Claudex só descobriu como usar esse gancho pra criar um ciclo automático sem pedir nada novo da plataforma.</p>
+        <p class="text-neutral-300">A força do Claudex está em colocar inteligência num ponto de extensêo que <em>todo plugin tem</em>. O Stop Hook nêo é uma invençêo do Claudex — é mecânica padrêo do Claude Code. O Claudex só descobriu como usar esse gancho pra criar um ciclo automático sem pedir nada novo da plataforma.</p>
       </div>
     </section>
 
@@ -196,12 +196,12 @@ integrando os achados de severidade alta e média.</pre>
       <div class="bg-gradient-to-br from-blue-900/40 via-dark-800 to-dark-800 rounded-xl border border-blue-500/30 p-8">
         <h2 class="text-2xl font-bold mb-6 flex items-center"><span class="mr-3">📌</span> Resumo</h2>
         <div class="space-y-3 mb-8">
-          <div class="flex items-start space-x-3"><span class="text-blue-400 mt-1">✓</span><div><strong class="text-white">Stop Hook é gancho padrão</strong><span class="text-neutral-400"> — registrado em settings.json, executado pelo Claude Code.</span></div></div>
+          <div class="flex items-start space-x-3"><span class="text-blue-400 mt-1">✓</span><div><strong class="text-white">Stop Hook é gancho padrêo</strong><span class="text-neutral-400"> — registrado em settings.json, executado pelo Claude Code.</span></div></div>
           <div class="flex items-start space-x-3"><span class="text-blue-400 mt-1">✓</span><div><strong class="text-white">ALLOW (exit 0) ou BLOCK (exit 2)</strong><span class="text-neutral-400"> — duas decisões, comunicadas por exit code.</span></div></div>
           <div class="flex items-start space-x-3"><span class="text-blue-400 mt-1">✓</span><div><strong class="text-white">Sem hook, sem ciclo</strong><span class="text-neutral-400"> — você teria que orquestrar rodadas manualmente.</span></div></div>
           <div class="flex items-start space-x-3"><span class="text-blue-400 mt-1">✓</span><div><strong class="text-white">Previne falhas comuns</strong><span class="text-neutral-400"> — encerramento cedo, rodadas a mais, pular fase, ignorar achados.</span></div></div>
           <div class="flex items-start space-x-3"><span class="text-blue-400 mt-1">✓</span><div><strong class="text-white">Motor invisível</strong><span class="text-neutral-400"> — silencioso, rápido, essencial.</span></div></div>
-          <div class="flex items-start space-x-3"><span class="text-blue-400 mt-1">✓</span><div><strong class="text-white">Inteligência no gancho padrão</strong><span class="text-neutral-400"> — não pede nada novo da plataforma.</span></div></div>
+          <div class="flex items-start space-x-3"><span class="text-blue-400 mt-1">✓</span><div><strong class="text-white">Inteligência no gancho padrêo</strong><span class="text-neutral-400"> — nêo pede nada novo da plataforma.</span></div></div>
         </div>
         <div class="bg-dark-800/50 rounded-lg p-4 mb-8"><h3 class="font-semibold text-blue-400 mb-2">Próximo Módulo:</h3><p class="text-neutral-300">2.2 — 📋 O Arquivo de Estado YAML</p></div>
         <div class="flex flex-col sm:flex-row gap-4">

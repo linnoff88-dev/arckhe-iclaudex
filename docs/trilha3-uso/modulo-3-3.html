@@ -37,37 +37,37 @@ html:not(.dark) pre.code-block{background-color:#f3f4f6;border-color:#d1d5db;col
 
 <section class="mb-16"><div class="flex items-center space-x-4 mb-6"><span class="flex items-center justify-center w-12 h-12 rounded-full bg-purple-500/20 text-purple-400 font-bold text-xl">1</span><h2 class="text-2xl font-bold">📐 Sintaxe -N</h2></div>
 <div class="bg-purple-900/20 rounded-xl border border-purple-500/30 p-6 mb-6">
-<pre class="code-block">/claudex plan -3 [...]    <span class="c-key"># 3 rodadas (padrão, mas explícito)</span>
+<pre class="code-block">/claudex plan -3 [...]    <span class="c-key"># 3 rodadas (padrêo, mas explícito)</span>
 /claudex plan -1 [...]    <span class="c-key"># 1 rodada</span>
 /claudex plan -5 [...]    <span class="c-key"># 5 rodadas</span>
 /claudex plan -10 [...]   <span class="c-key"># 10 rodadas (raramente útil)</span></pre>
 </div>
-<p class="text-neutral-300">A flag <code>-N</code> vai logo após <code>plan</code>, antes de qualquer arquivo de escopo ou descrição.</p>
+<p class="text-neutral-300">A flag <code>-N</code> vai logo após <code>plan</code>, antes de qualquer arquivo de escopo ou descriçêo.</p>
 </section>
 
-<section class="mb-16"><div class="flex items-center space-x-4 mb-6"><span class="flex items-center justify-center w-12 h-12 rounded-full bg-purple-500/20 text-purple-400 font-bold text-xl">2</span><h2 class="text-2xl font-bold">⚡ 1 rodada — revisão rápida</h2></div>
+<section class="mb-16"><div class="flex items-center space-x-4 mb-6"><span class="flex items-center justify-center w-12 h-12 rounded-full bg-purple-500/20 text-purple-400 font-bold text-xl">2</span><h2 class="text-2xl font-bold">⚡ 1 rodada — revisêo rápida</h2></div>
 <div class="bg-purple-900/20 rounded-xl border border-purple-500/30 p-6 mb-6">
 <p class="text-neutral-400 text-sm mb-2">~25-30k tokens · ~2-3 min · ~$0.20</p>
-<p class="text-neutral-300 mb-3">Usa só Engenheiro Sênior. Revisão rápida pra plano onde você já está confiante.</p>
+<p class="text-neutral-300 mb-3">Usa só Engenheiro Sênior. Revisêo rápida pra plano onde você já está confiante.</p>
 <pre class="code-block">/claudex plan -1 ajustar timeout do worker para 30s</pre>
 </div>
-<p class="text-neutral-300"><strong class="text-purple-400">Quando:</strong> tarefas pequenas, plano que você já sabe que está bom mas quer "segunda opinião" rápida.</p>
+<p class="text-neutral-300"><strong class="text-purple-400">Quando:</strong> tarefas pequenas, plano que você já sabe que está bom mas quer "segunda opiniêo" rápida.</p>
 </section>
 
-<section class="mb-16"><div class="flex items-center space-x-4 mb-6"><span class="flex items-center justify-center w-12 h-12 rounded-full bg-purple-500/20 text-purple-400 font-bold text-xl">3</span><h2 class="text-2xl font-bold">⚖️ 3 rodadas — padrão recomendado</h2></div>
+<section class="mb-16"><div class="flex items-center space-x-4 mb-6"><span class="flex items-center justify-center w-12 h-12 rounded-full bg-purple-500/20 text-purple-400 font-bold text-xl">3</span><h2 class="text-2xl font-bold">⚖️ 3 rodadas — padrêo recomendado</h2></div>
 <div class="bg-purple-900/20 rounded-xl border border-purple-500/30 p-6 mb-6">
 <p class="text-neutral-400 text-sm mb-2">~80-100k tokens · ~8-10 min · ~$0.80</p>
-<p class="text-neutral-300 mb-3">Engenheiro + Segurança + Ops/SRE. Cobre o espectro padrão de risco.</p>
-<pre class="code-block">/claudex plan adicionar expiração para links curtos</pre>
+<p class="text-neutral-300 mb-3">Engenheiro + Segurança + Ops/SRE. Cobre o espectro padrêo de risco.</p>
+<pre class="code-block">/claudex plan adicionar expiraçêo para links curtos</pre>
 </div>
-<p class="text-neutral-300"><strong class="text-purple-400">Quando:</strong> tarefa de tamanho médio com risco real. <strong>É o padrão. Quando em dúvida, use 3.</strong></p>
+<p class="text-neutral-300"><strong class="text-purple-400">Quando:</strong> tarefa de tamanho médio com risco real. <strong>É o padrêo. Quando em dúvida, use 3.</strong></p>
 </section>
 
 <section class="mb-16"><div class="flex items-center space-x-4 mb-6"><span class="flex items-center justify-center w-12 h-12 rounded-full bg-purple-500/20 text-purple-400 font-bold text-xl">4</span><h2 class="text-2xl font-bold">🛡️ 5 rodadas — sistemas complexos</h2></div>
 <div class="bg-purple-900/20 rounded-xl border border-purple-500/30 p-6 mb-6">
 <p class="text-neutral-400 text-sm mb-2">~140-160k tokens · ~15-20 min · ~$1.50</p>
-<p class="text-neutral-300 mb-3">3 personas padrão + 2 rodadas extras (geralmente Engenheiro e Segurança em segunda passada, mais profundas).</p>
-<pre class="code-block">/claudex plan -5 migrar autenticação para Clerk</pre>
+<p class="text-neutral-300 mb-3">3 personas padrêo + 2 rodadas extras (geralmente Engenheiro e Segurança em segunda passada, mais profundas).</p>
+<pre class="code-block">/claudex plan -5 migrar autenticaçêo para Clerk</pre>
 </div>
 <p class="text-neutral-300"><strong class="text-purple-400">Quando:</strong> compliance (LGPD, GDPR), financeiro, saúde, sistemas multi-time, mudança de auth. Onde 3 rodadas pegariam o óbvio mas as edge cases ainda escapariam.</p>
 </section>
@@ -87,7 +87,7 @@ html:not(.dark) pre.code-block{background-color:#f3f4f6;border-color:#d1d5db;col
 <thead><tr class="border-b border-dark-600 text-left"><th class="py-2 text-blue-400">Rodadas</th><th class="py-2 text-blue-400">Tokens</th><th class="py-2 text-blue-400">Tempo</th><th class="py-2 text-blue-400">Custo aprox.</th></tr></thead>
 <tbody class="text-neutral-300">
 <tr class="border-b border-dark-600/50"><td class="py-2">1</td><td class="py-2">~25-30k</td><td class="py-2">~2-3 min</td><td class="py-2">$0.20</td></tr>
-<tr class="border-b border-dark-600/50"><td class="py-2">3 (padrão)</td><td class="py-2">~80-100k</td><td class="py-2">~8-10 min</td><td class="py-2">$0.80</td></tr>
+<tr class="border-b border-dark-600/50"><td class="py-2">3 (padrêo)</td><td class="py-2">~80-100k</td><td class="py-2">~8-10 min</td><td class="py-2">$0.80</td></tr>
 <tr class="border-b border-dark-600/50"><td class="py-2">5</td><td class="py-2">~140-160k</td><td class="py-2">~15-20 min</td><td class="py-2">$1.50</td></tr>
 <tr><td class="py-2">10</td><td class="py-2">~280-320k</td><td class="py-2">~30-40 min</td><td class="py-2">$3.00</td></tr>
 </tbody>
@@ -100,8 +100,8 @@ html:not(.dark) pre.code-block{background-color:#f3f4f6;border-color:#d1d5db;col
 <h2 class="text-2xl font-bold mb-6 flex items-center"><span class="mr-3">📌</span> Resumo</h2>
 <div class="space-y-3 mb-8">
 <div class="flex items-start space-x-3"><span class="text-purple-400 mt-1">✓</span><div><strong class="text-white">Sintaxe -N</strong><span class="text-neutral-400"> — logo após <code>plan</code>.</span></div></div>
-<div class="flex items-start space-x-3"><span class="text-purple-400 mt-1">✓</span><div><strong class="text-white">1 rodada</strong><span class="text-neutral-400"> — revisão rápida, segunda opinião.</span></div></div>
-<div class="flex items-start space-x-3"><span class="text-purple-400 mt-1">✓</span><div><strong class="text-white">3 rodadas (padrão)</strong><span class="text-neutral-400"> — em dúvida, use 3.</span></div></div>
+<div class="flex items-start space-x-3"><span class="text-purple-400 mt-1">✓</span><div><strong class="text-white">1 rodada</strong><span class="text-neutral-400"> — revisêo rápida, segunda opiniêo.</span></div></div>
+<div class="flex items-start space-x-3"><span class="text-purple-400 mt-1">✓</span><div><strong class="text-white">3 rodadas (padrêo)</strong><span class="text-neutral-400"> — em dúvida, use 3.</span></div></div>
 <div class="flex items-start space-x-3"><span class="text-purple-400 mt-1">✓</span><div><strong class="text-white">5 rodadas</strong><span class="text-neutral-400"> — compliance, sistemas multi-time.</span></div></div>
 <div class="flex items-start space-x-3"><span class="text-purple-400 mt-1">✓</span><div><strong class="text-white">10 rodadas</strong><span class="text-neutral-400"> — quase sempre exagero.</span></div></div>
 <div class="flex items-start space-x-3"><span class="text-purple-400 mt-1">✓</span><div><strong class="text-white">Custo varia ~$0.20 a $3</strong><span class="text-neutral-400"> — desproporcionalmente barato vs. retrabalho.</span></div></div>

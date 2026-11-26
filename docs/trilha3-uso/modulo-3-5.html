@@ -37,7 +37,7 @@ html:not(.dark) pre.code-block{background-color:#f3f4f6;border-color:#d1d5db;col
 <div class="bg-purple-900/20 rounded-xl border border-purple-500/30 p-6 mb-6">
 <pre class="code-block">/claudex plan @scope.md adicionar feature X</pre>
 </div>
-<p class="text-neutral-300">O <code>@</code> diz ao Claude: "leia este arquivo antes de planejar". O conteúdo do arquivo entra no contexto, então o plano nasce com base em documentação real, não só no prompt.</p>
+<p class="text-neutral-300">O <code>@</code> diz ao Claude: "leia este arquivo antes de planejar". O conteúdo do arquivo entra no contexto, entêo o plano nasce com base em documentaçêo real, nêo só no prompt.</p>
 </section>
 
 <section class="mb-16"><div class="flex items-center space-x-4 mb-6"><span class="flex items-center justify-center w-12 h-12 rounded-full bg-purple-500/20 text-purple-400 font-bold text-xl">2</span><h2 class="text-2xl font-bold">📄 Exemplo com @scope.md</h2></div>
@@ -49,13 +49,13 @@ html:not(.dark) pre.code-block{background-color:#f3f4f6;border-color:#d1d5db;col
 Implementar fluxo de checkout para cliente B2B.
 
 ## Requisitos
-- Pagamento por boleto e PIX (não cartão na v1)
-- Limite de R$ 100k por transação
-- Aprovação manual acima de R$ 50k
+- Pagamento por boleto e PIX (nêo cartêo na v1)
+- Limite de R$ 100k por transaçêo
+- Aprovaçêo manual acima de R$ 50k
 - Fatura emitida pelo sistema legado
 
 ## Restrições
-- Não pode tocar API de auth (em refactor paralelo)
+- Nêo pode tocar API de auth (em refactor paralelo)
 - Stripe é proibido por compliance
 - Time tem 3 sprints pra entregar</pre>
 </div>
@@ -63,7 +63,7 @@ Implementar fluxo de checkout para cliente B2B.
 <div class="bg-purple-900/20 rounded-xl border border-purple-500/30 p-6 mb-6">
 <pre class="code-block">/claudex plan @scope.md implementar checkout B2B</pre>
 </div>
-<p class="text-neutral-300">O Claude lê o scope.md, e o PLAN.md já nasce respeitando: pagamento boleto/PIX, limites, restrição de Stripe, prazo de 3 sprints. Sem você precisar repetir.</p>
+<p class="text-neutral-300">O Claude lê o scope.md, e o PLAN.md já nasce respeitando: pagamento boleto/PIX, limites, restriçêo de Stripe, prazo de 3 sprints. Sem você precisar repetir.</p>
 </section>
 
 <section class="mb-16"><div class="flex items-center space-x-4 mb-6"><span class="flex items-center justify-center w-12 h-12 rounded-full bg-purple-500/20 text-purple-400 font-bold text-xl">3</span><h2 class="text-2xl font-bold">🏗️ Exemplo com @architecture.md</h2></div>
@@ -75,7 +75,7 @@ Implementar fluxo de checkout para cliente B2B.
 - Backend: Node.js 20, NestJS, PostgreSQL 16
 - Filas: BullMQ + Redis
 - Cache: Redis 7
-- Observabilidade: Datadog (não Prometheus)
+- Observabilidade: Datadog (nêo Prometheus)
 
 ## Convenções
 - Migrations via Prisma
@@ -86,14 +86,14 @@ Implementar fluxo de checkout para cliente B2B.
 <pre class="code-block">/claudex plan @architecture.md adicionar fila para
 processamento de relatórios pesados</pre>
 </div>
-<p class="text-neutral-300">O Claude já sabe que vai usar BullMQ (não Sidekiq, não SQS), métricas em <code>app.</code>, logs JSON. <strong class="text-purple-400">Plano nasce alinhado.</strong></p>
+<p class="text-neutral-300">O Claude já sabe que vai usar BullMQ (nêo Sidekiq, nêo SQS), métricas em <code>app.</code>, logs JSON. <strong class="text-purple-400">Plano nasce alinhado.</strong></p>
 </section>
 
 <section class="mb-16"><div class="flex items-center space-x-4 mb-6"><span class="flex items-center justify-center w-12 h-12 rounded-full bg-purple-500/20 text-purple-400 font-bold text-xl">4</span><h2 class="text-2xl font-bold">📚 Múltiplos arquivos</h2></div>
 <p class="text-neutral-300 mb-4">Você pode passar quantos quiser. O Claude lê todos antes de planejar:</p>
 <div class="bg-purple-900/20 rounded-xl border border-purple-500/30 p-6 mb-6">
 <pre class="code-block">/claudex plan @scope.md @architecture.md @api-spec.md
-implementar sincronização de inventário com ERP</pre>
+implementar sincronizaçêo de inventário com ERP</pre>
 </div>
 <p class="text-neutral-300">Limite prático: ~10 arquivos médios (varia conforme tamanho). Se você precisa de mais, é melhor consolidar em um doc único.</p>
 </section>
@@ -106,10 +106,10 @@ implementar sincronização de inventário com ERP</pre>
 </div>
 </section>
 
-<section class="mb-16"><div class="flex items-center space-x-4 mb-6"><span class="flex items-center justify-center w-12 h-12 rounded-full bg-purple-500/20 text-purple-400 font-bold text-xl">6</span><h2 class="text-2xl font-bold">⏰ Quando usar e quando não</h2></div>
+<section class="mb-16"><div class="flex items-center space-x-4 mb-6"><span class="flex items-center justify-center w-12 h-12 rounded-full bg-purple-500/20 text-purple-400 font-bold text-xl">6</span><h2 class="text-2xl font-bold">⏰ Quando usar e quando nêo</h2></div>
 <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
-<div class="bg-purple-900/20 rounded-xl border border-purple-500/30 p-6"><h4 class="font-bold text-purple-400 mb-3">✓ Use @arquivo quando</h4><ul class="space-y-2 text-neutral-300 text-sm"><li>• Você tem doc de escopo escrito</li><li>• Existe arquitetura documentada</li><li>• Há restrições não óbvias (compliance, contrato)</li><li>• Você quer respeitar convenções existentes</li><li>• PRD já existe</li></ul></div>
-<div class="bg-red-900/20 rounded-xl border border-red-500/30 p-6"><h4 class="font-bold text-red-400 mb-3">✗ Pule @arquivo quando</h4><ul class="space-y-2 text-neutral-300 text-sm"><li>• Tarefa é trivial (1 rodada basta)</li><li>• Você não tem doc — escrever doc só pra Claudex é overkill</li><li>• Doc está desatualizado (pior que não ter)</li></ul></div>
+<div class="bg-purple-900/20 rounded-xl border border-purple-500/30 p-6"><h4 class="font-bold text-purple-400 mb-3">✓ Use @arquivo quando</h4><ul class="space-y-2 text-neutral-300 text-sm"><li>• Você tem doc de escopo escrito</li><li>• Existe arquitetura documentada</li><li>• Há restrições nêo óbvias (compliance, contrato)</li><li>• Você quer respeitar convenções existentes</li><li>• PRD já existe</li></ul></div>
+<div class="bg-red-900/20 rounded-xl border border-red-500/30 p-6"><h4 class="font-bold text-red-400 mb-3">✗ Pule @arquivo quando</h4><ul class="space-y-2 text-neutral-300 text-sm"><li>• Tarefa é trivial (1 rodada basta)</li><li>• Você nêo tem doc — escrever doc só pra Claudex é overkill</li><li>• Doc está desatualizado (pior que nêo ter)</li></ul></div>
 </div>
 <div class="bg-primary/10 rounded-xl border border-primary/40 p-6"><h3 class="text-lg font-semibold text-primary mb-3">💡 Pro-tip</h3><p class="text-neutral-300">Se sua equipe já mantém um <code>docs/</code> com scope/arch/conventions, faça <code>@arquivo</code> ser parte do hábito. Plano sempre alinhado com a base de conhecimento sem esforço extra.</p></div>
 </section>
@@ -117,12 +117,12 @@ implementar sincronização de inventário com ERP</pre>
 <section class="mb-12"><div class="bg-gradient-to-br from-purple-900/40 via-dark-800 to-dark-800 rounded-xl border border-purple-500/30 p-8">
 <h2 class="text-2xl font-bold mb-6 flex items-center"><span class="mr-3">📌</span> Resumo</h2>
 <div class="space-y-3 mb-8">
-<div class="flex items-start space-x-3"><span class="text-purple-400 mt-1">✓</span><div><strong class="text-white">Sintaxe @arquivo</strong><span class="text-neutral-400"> — antes da descrição.</span></div></div>
+<div class="flex items-start space-x-3"><span class="text-purple-400 mt-1">✓</span><div><strong class="text-white">Sintaxe @arquivo</strong><span class="text-neutral-400"> — antes da descriçêo.</span></div></div>
 <div class="flex items-start space-x-3"><span class="text-purple-400 mt-1">✓</span><div><strong class="text-white">@scope.md</strong><span class="text-neutral-400"> — escopo de produto, restrições, prazos.</span></div></div>
 <div class="flex items-start space-x-3"><span class="text-purple-400 mt-1">✓</span><div><strong class="text-white">@architecture.md</strong><span class="text-neutral-400"> — stack, convenções, observabilidade.</span></div></div>
 <div class="flex items-start space-x-3"><span class="text-purple-400 mt-1">✓</span><div><strong class="text-white">Múltiplos arquivos</strong><span class="text-neutral-400"> — até ~10 médios.</span></div></div>
-<div class="flex items-start space-x-3"><span class="text-purple-400 mt-1">✓</span><div><strong class="text-white">Economiza rodadas</strong><span class="text-neutral-400"> — Codex foca no que importa, não em corrigir suposições.</span></div></div>
-<div class="flex items-start space-x-3"><span class="text-purple-400 mt-1">✓</span><div><strong class="text-white">Use sempre que tiver doc</strong><span class="text-neutral-400"> — não escreva doc só pra Claudex; mas se já tem, use.</span></div></div>
+<div class="flex items-start space-x-3"><span class="text-purple-400 mt-1">✓</span><div><strong class="text-white">Economiza rodadas</strong><span class="text-neutral-400"> — Codex foca no que importa, nêo em corrigir suposições.</span></div></div>
+<div class="flex items-start space-x-3"><span class="text-purple-400 mt-1">✓</span><div><strong class="text-white">Use sempre que tiver doc</strong><span class="text-neutral-400"> — nêo escreva doc só pra Claudex; mas se já tem, use.</span></div></div>
 </div>
 <div class="bg-dark-800/50 rounded-lg p-4 mb-8"><h3 class="font-semibold text-purple-400 mb-2">Próximo Módulo:</h3><p class="text-neutral-300">3.6 — 🏗️ Exemplos reais ponta-a-ponta (com PLAN.md completos)</p></div>
 <div class="flex flex-col sm:flex-row gap-4"><a href="modulo-3-4.html" class="flex-1 text-center px-6 py-3 bg-dark-700 text-neutral-300 rounded-lg font-semibold hover:bg-dark-600 transition-colors">← Anterior</a><a href="modulo-3-6.html" class="flex-1 text-center px-6 py-3 bg-purple-600 text-white rounded-lg font-semibold hover:bg-purple-500 transition-colors">Próximo →</a></div>

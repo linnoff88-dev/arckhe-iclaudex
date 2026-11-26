@@ -46,7 +46,7 @@
       <div class="bg-blue-900/20 rounded-xl border border-blue-500/30 p-6 mb-6">
         <h3 class="text-lg font-semibold text-blue-400 mb-3">📍 Onde fica</h3>
 <pre class="code-block">.claude/claudex/state.yaml</pre>
-        <p class="text-neutral-300 mt-3 text-sm">Por convenção do plugin. O hook lê esse arquivo no início, decide a ação, e às vezes atualiza antes de devolver controle.</p>
+        <p class="text-neutral-300 mt-3 text-sm">Por convençêo do plugin. O hook lê esse arquivo no início, decide a açêo, e às vezes atualiza antes de devolver controle.</p>
       </div>
     </section>
 
@@ -58,8 +58,8 @@
 <span class="c-key">round</span>: <span class="c-str">2</span>             <span class="c-comment"># rodada atual (1-N)</span></pre>
       </div>
       <ul class="space-y-3 text-neutral-300">
-        <li><strong class="text-blue-400">mode:</strong> qual operação está rodando — <code>plan</code> (criando), <code>review</code> (auditando) ou <code>none</code> (sem ciclo).</li>
-        <li><strong class="text-blue-400">phase:</strong> em que fase do ciclo estamos. Hook usa essa informação pra decidir o próximo passo.</li>
+        <li><strong class="text-blue-400">mode:</strong> qual operaçêo está rodando — <code>plan</code> (criando), <code>review</code> (auditando) ou <code>none</code> (sem ciclo).</li>
+        <li><strong class="text-blue-400">phase:</strong> em que fase do ciclo estamos. Hook usa essa informaçêo pra decidir o próximo passo.</li>
         <li><strong class="text-blue-400">round:</strong> qual rodada — define qual persona o Codex vai assumir e qual findings.md ler.</li>
       </ul>
     </section>
@@ -68,21 +68,21 @@
       <div class="flex items-center space-x-4 mb-6"><span class="flex items-center justify-center w-12 h-12 rounded-full bg-blue-500/20 text-blue-400 font-bold text-xl">3</span><h2 class="text-2xl font-bold">⚙️ Campos: max_rounds e topic</h2></div>
       <div class="bg-blue-900/20 rounded-xl border border-blue-500/30 p-6 mb-6">
 <pre class="code-block"><span class="c-key">max_rounds</span>: <span class="c-str">3</span>
-<span class="c-key">topic</span>: <span class="c-str">"adicionar expiração para links curtos"</span></pre>
+<span class="c-key">topic</span>: <span class="c-str">"adicionar expiraçêo para links curtos"</span></pre>
       </div>
-      <p class="text-neutral-300 mb-3"><strong class="text-blue-400">max_rounds</strong> é o limite de revisões. Quando <code>round &gt; max_rounds</code>, o hook entra na fase de sumarização e termina o ciclo. Você define ao invocar o comando: <code>/claudex plan -5</code> seta <code>max_rounds: 5</code>.</p>
-      <p class="text-neutral-300"><strong class="text-blue-400">topic</strong> é a descrição que você passou. O Claudex usa nas mensagens da sumarização e no log, pra você se lembrar do que esse ciclo era. Sem ele, ao olhar logs antigos, você não saberia o assunto.</p>
+      <p class="text-neutral-300 mb-3"><strong class="text-blue-400">max_rounds</strong> é o limite de revisões. Quando <code>round &gt; max_rounds</code>, o hook entra na fase de sumarizaçêo e termina o ciclo. Você define ao invocar o comando: <code>/claudex plan -5</code> seta <code>max_rounds: 5</code>.</p>
+      <p class="text-neutral-300"><strong class="text-blue-400">topic</strong> é a descriçêo que você passou. O Claudex usa nas mensagens da sumarizaçêo e no log, pra você se lembrar do que esse ciclo era. Sem ele, ao olhar logs antigos, você nêo saberia o assunto.</p>
     </section>
 
     <section class="mb-16">
       <div class="flex items-center space-x-4 mb-6"><span class="flex items-center justify-center w-12 h-12 rounded-full bg-blue-500/20 text-blue-400 font-bold text-xl">4</span><h2 class="text-2xl font-bold">🚦 Campo: decision_signal</h2></div>
-      <p class="text-neutral-300 mb-6 leading-relaxed">Esse é o campo mais "esperto". Guarda <strong class="text-blue-400">sinais de decisão</strong> emitidos pelo Claude ou Codex que o hook precisa observar pra mudar comportamento.</p>
+      <p class="text-neutral-300 mb-6 leading-relaxed">Esse é o campo mais "esperto". Guarda <strong class="text-blue-400">sinais de decisêo</strong> emitidos pelo Claude ou Codex que o hook precisa observar pra mudar comportamento.</p>
       <div class="bg-blue-900/20 rounded-xl border border-blue-500/30 p-6 mb-6">
-<pre class="code-block"><span class="c-key">decision_signal</span>: <span class="c-str">none</span>          <span class="c-comment"># operação normal</span>
+<pre class="code-block"><span class="c-key">decision_signal</span>: <span class="c-str">none</span>          <span class="c-comment"># operaçêo normal</span>
 <span class="c-key">decision_signal</span>: <span class="c-str">user_canceled</span> <span class="c-comment"># /claudex cancel disparado</span>
 <span class="c-key">decision_signal</span>: <span class="c-str">force_done</span>    <span class="c-comment"># Claude declarou que plano já está bom</span></pre>
       </div>
-      <p class="text-neutral-300">Permite saída antecipada do ciclo. Se Codex acha que o plano já está blindado e não há mais o que melhorar, ele pode setar esse sinal pra evitar rodadas desnecessárias.</p>
+      <p class="text-neutral-300">Permite saída antecipada do ciclo. Se Codex acha que o plano já está blindado e nêo há mais o que melhorar, ele pode setar esse sinal pra evitar rodadas desnecessárias.</p>
     </section>
 
     <section class="mb-16">
@@ -107,11 +107,11 @@
       <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
         <div class="bg-blue-900/20 rounded-xl border border-blue-500/30 p-6">
           <h4 class="font-bold text-blue-400 mb-3">✓ YAML escolhido</h4>
-          <ul class="space-y-2 text-neutral-300 text-sm"><li>• Sem aspas obrigatórias</li><li>• Comentários inline</li><li>• Edição manual viável</li><li>• Diff legível em git</li></ul>
+          <ul class="space-y-2 text-neutral-300 text-sm"><li>• Sem aspas obrigatórias</li><li>• Comentários inline</li><li>• Ediçêo manual viável</li><li>• Diff legível em git</li></ul>
         </div>
         <div class="bg-red-900/20 rounded-xl border border-red-500/30 p-6">
           <h4 class="font-bold text-red-400 mb-3">✗ JSON descartado</h4>
-          <ul class="space-y-2 text-neutral-300 text-sm"><li>• Aspas em toda chave</li><li>• Sem comentários</li><li>• Difícil de editar à mão</li><li>• Diff ruim</li></ul>
+          <ul class="space-y-2 text-neutral-300 text-sm"><li>• Aspas em toda chave</li><li>• Sem comentários</li><li>• Difícil de editar à mêo</li><li>• Diff ruim</li></ul>
         </div>
       </div>
       <div class="bg-primary/10 rounded-xl border border-primary/40 p-6">
@@ -126,8 +126,8 @@
         <div class="space-y-3 mb-8">
           <div class="flex items-start space-x-3"><span class="text-blue-400 mt-1">✓</span><div><strong class="text-white">Memória entre turnos</strong><span class="text-neutral-400"> — sem o YAML, cada turno começaria do zero.</span></div></div>
           <div class="flex items-start space-x-3"><span class="text-blue-400 mt-1">✓</span><div><strong class="text-white">6 campos governam tudo</strong><span class="text-neutral-400"> — mode, phase, round, max_rounds, topic, decision_signal.</span></div></div>
-          <div class="flex items-start space-x-3"><span class="text-blue-400 mt-1">✓</span><div><strong class="text-white">Local ao projeto</strong><span class="text-neutral-400"> — fica em .claude/claudex/, não compartilha entre projetos.</span></div></div>
-          <div class="flex items-start space-x-3"><span class="text-blue-400 mt-1">✓</span><div><strong class="text-white">YAML, não JSON</strong><span class="text-neutral-400"> — legibilidade humana é prioridade.</span></div></div>
+          <div class="flex items-start space-x-3"><span class="text-blue-400 mt-1">✓</span><div><strong class="text-white">Local ao projeto</strong><span class="text-neutral-400"> — fica em .claude/claudex/, nêo compartilha entre projetos.</span></div></div>
+          <div class="flex items-start space-x-3"><span class="text-blue-400 mt-1">✓</span><div><strong class="text-white">YAML, nêo JSON</strong><span class="text-neutral-400"> — legibilidade humana é prioridade.</span></div></div>
           <div class="flex items-start space-x-3"><span class="text-blue-400 mt-1">✓</span><div><strong class="text-white">decision_signal permite saída antecipada</strong><span class="text-neutral-400"> — cancel, force_done.</span></div></div>
           <div class="flex items-start space-x-3"><span class="text-blue-400 mt-1">✓</span><div><strong class="text-white">Debug por leitura direta</strong><span class="text-neutral-400"> — abre o arquivo e entende.</span></div></div>
         </div>

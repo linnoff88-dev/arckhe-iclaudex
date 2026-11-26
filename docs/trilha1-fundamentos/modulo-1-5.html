@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Módulo 1.5 — Quando usar e quando não usar | iClaudex</title>
+  <title>Módulo 1.5 — Quando usar e quando nêo usar | iClaudex</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
     tailwind.config = { darkMode: 'class', theme: { extend: { colors: { primary: '#FACC15', dark: { 900: '#111827', 800: '#1f2937', 700: '#374151', 600: '#4b5563' } } } } }
@@ -93,7 +93,7 @@
   <header class="bg-gradient-to-br from-teal-900/30 via-dark-800 to-dark-800 py-12 border-b border-dark-600">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
       <span class="inline-block px-3 py-1 bg-teal-500/20 text-teal-400 text-xs font-semibold rounded-full mb-4">MÓDULO 1.5</span>
-      <h1 class="text-3xl sm:text-4xl font-bold mb-4">🎯 Quando usar e quando não usar</h1>
+      <h1 class="text-3xl sm:text-4xl font-bold mb-4">🎯 Quando usar e quando nêo usar</h1>
       <p class="text-lg text-neutral-400 max-w-3xl">
         Sinais práticos pra decidir em 30 segundos: vale rodar Claudex aqui? Quantas rodadas?
         Calibre o esforço pelo risco — sem usar de menos, sem usar demais.
@@ -118,7 +118,7 @@
 
       <p class="text-neutral-300 mb-6 leading-relaxed">
         O Claudex brilha quando há <strong class="text-teal-400">incerteza real no escopo</strong>.
-        Sinais visíveis: você não sabe responder com confiança "como isso funciona em produção
+        Sinais visíveis: você nêo sabe responder com confiança "como isso funciona em produçêo
         sob carga, com 5 usuários simultâneos, depois de 3 meses?". Se hesitou, é Claudex.
       </p>
 
@@ -127,9 +127,9 @@
         <ul class="space-y-3 text-neutral-300">
           <li><strong class="text-blue-400">1. Escopo vago no pedido:</strong> "fazer melhor", "otimizar", "ajustar". Verbos sem objeto.</li>
           <li><strong class="text-blue-400">2. Múltiplas dependências externas:</strong> a feature toca em 3+ sistemas (auth, billing, notificações...)</li>
-          <li><strong class="text-blue-400">3. Risco de dados:</strong> escreve, atualiza, deleta, ou migra dados de produção</li>
-          <li><strong class="text-blue-400">4. Compliance / segurança:</strong> autenticação, autorização, dados pessoais (LGPD/GDPR)</li>
-          <li><strong class="text-blue-400">5. Cliente sensível:</strong> a feature afeta cliente que não tolera erro (B2B enterprise, financeiro, saúde)</li>
+          <li><strong class="text-blue-400">3. Risco de dados:</strong> escreve, atualiza, deleta, ou migra dados de produçêo</li>
+          <li><strong class="text-blue-400">4. Compliance / segurança:</strong> autenticaçêo, autorizaçêo, dados pessoais (LGPD/GDPR)</li>
+          <li><strong class="text-blue-400">5. Cliente sensível:</strong> a feature afeta cliente que nêo tolera erro (B2B enterprise, financeiro, saúde)</li>
         </ul>
         <p class="text-neutral-300 mt-3 text-sm">Se 2 ou mais aparecem, rode Claudex. Se nenhum aparece, talvez seja overkill.</p>
       </div>
@@ -152,11 +152,11 @@
         <div class="bg-gradient-to-br from-teal-900/30 to-dark-800 rounded-xl border border-teal-500/30 p-6">
           <h4 class="font-bold text-teal-400 mb-4">🔐 Categoria: identidade & dados</h4>
           <ul class="space-y-2 text-neutral-300 text-sm">
-            <li>• Migração de auth (de X para Clerk/Auth0)</li>
+            <li>• Migraçêo de auth (de X para Clerk/Auth0)</li>
             <li>• Adicionar SSO / OAuth provider</li>
-            <li>• Mudar esquema de tabela em produção</li>
-            <li>• Política de retenção / purge de dados</li>
-            <li>• Importação massiva de dados externos</li>
+            <li>• Mudar esquema de tabela em produçêo</li>
+            <li>• Política de retençêo / purge de dados</li>
+            <li>• Importaçêo massiva de dados externos</li>
           </ul>
         </div>
         <div class="bg-gradient-to-br from-teal-900/30 to-dark-800 rounded-xl border border-teal-500/30 p-6">
@@ -176,7 +176,7 @@
             <li>• Integrar gateway de pagamento</li>
             <li>• Ajustar cálculo de cobrança</li>
             <li>• Plano novo / mudança de pricing</li>
-            <li>• Feature de retenção de clientes</li>
+            <li>• Feature de retençêo de clientes</li>
           </ul>
         </div>
         <div class="bg-gradient-to-br from-teal-900/30 to-dark-800 rounded-xl border border-teal-500/30 p-6">
@@ -184,7 +184,7 @@
           <ul class="space-y-2 text-neutral-300 text-sm">
             <li>• Analytics novo / pipeline de eventos</li>
             <li>• Dashboard executivo</li>
-            <li>• ETL / ML em produção</li>
+            <li>• ETL / ML em produçêo</li>
             <li>• Tracking que envolve consentimento</li>
             <li>• Reprocessamento de dados históricos</li>
           </ul>
@@ -200,21 +200,21 @@
       </div>
 
       <p class="text-neutral-300 mb-6 leading-relaxed">
-        Saber quando NÃO usar é tão importante quanto saber quando usar.
+        Saber quando NêO usar é têo importante quanto saber quando usar.
         <strong class="text-teal-400">Claudex em tarefa trivial é overhead</strong> — gasta tokens
-        sem retorno e cria fricção desnecessária no fluxo. Aqui ficam os casos onde executar
+        sem retorno e cria fricçêo desnecessária no fluxo. Aqui ficam os casos onde executar
         direto é o certo.
       </p>
 
       <div class="bg-red-900/20 rounded-xl border border-red-500/30 p-6 mb-6">
         <h3 class="text-lg font-semibold text-red-400 mb-4 flex items-center"><span class="mr-2">🚫</span> Pula o Claudex se a tarefa é...</h3>
         <ul class="space-y-3 text-neutral-300">
-          <li class="flex items-start space-x-2"><span class="text-red-400 mt-1">✗</span><span><strong>Mudança de texto / cópia:</strong> ajustar uma string, traduzir um botão, corrigir um typo</span></li>
+          <li class="flex items-start space-x-2"><span class="text-red-400 mt-1">✗</span><span><strong>Mudança de texto / cópia:</strong> ajustar uma string, traduzir um botêo, corrigir um typo</span></li>
           <li class="flex items-start space-x-2"><span class="text-red-400 mt-1">✗</span><span><strong>Mudança de estilo isolada:</strong> trocar cor, padding, alinhamento; ajuste visual sem lógica</span></li>
-          <li class="flex items-start space-x-2"><span class="text-red-400 mt-1">✗</span><span><strong>Renomeação:</strong> renomear variável, função, arquivo — IDE faz, IA também</span></li>
+          <li class="flex items-start space-x-2"><span class="text-red-400 mt-1">✗</span><span><strong>Renomeaçêo:</strong> renomear variável, funçêo, arquivo — IDE faz, IA também</span></li>
           <li class="flex items-start space-x-2"><span class="text-red-400 mt-1">✗</span><span><strong>Bug pontual com causa óbvia:</strong> "esqueceu de tratar null", "ordem errada de parâmetro"</span></li>
-          <li class="flex items-start space-x-2"><span class="text-red-400 mt-1">✗</span><span><strong>Configuração simples:</strong> adicionar variável de ambiente, ajustar timeout, mudar log level</span></li>
-          <li class="flex items-start space-x-2"><span class="text-red-400 mt-1">✗</span><span><strong>Documentação:</strong> escrever README, comentário, docstring</span></li>
+          <li class="flex items-start space-x-2"><span class="text-red-400 mt-1">✗</span><span><strong>Configuraçêo simples:</strong> adicionar variável de ambiente, ajustar timeout, mudar log level</span></li>
+          <li class="flex items-start space-x-2"><span class="text-red-400 mt-1">✗</span><span><strong>Documentaçêo:</strong> escrever README, comentário, docstring</span></li>
         </ul>
       </div>
 
@@ -236,7 +236,7 @@
       </div>
 
       <p class="text-neutral-300 mb-6 leading-relaxed">
-        O Claudex aceita configuração de rodadas. <strong class="text-teal-400">Padrão é 3</strong>
+        O Claudex aceita configuraçêo de rodadas. <strong class="text-teal-400">Padrêo é 3</strong>
         (uma persona por rodada — Engenheiro, Segurança, Ops/SRE), mas você ajusta. Aqui está
         como calibrar pelo perfil do projeto.
       </p>
@@ -245,19 +245,19 @@
         <div class="flex items-start space-x-4">
           <div class="flex-shrink-0 w-12 h-12 rounded-full bg-teal-500/20 flex items-center justify-center"><span class="text-teal-400 font-bold">1</span></div>
           <div class="flex-1 bg-dark-800 rounded-xl p-6 border border-dark-600">
-            <h4 class="font-semibold text-white mb-2">1 rodada — Revisão rápida</h4>
+            <h4 class="font-semibold text-white mb-2">1 rodada — Revisêo rápida</h4>
             <p class="text-neutral-400 text-sm mb-2">~25-30k tokens · ~2-3 min</p>
-            <p class="text-neutral-300 text-sm">Use quando: você já está confiante no plano e quer só uma "segunda opinião" rápida. Tarefas pequenas com risco baixo a médio.</p>
+            <p class="text-neutral-300 text-sm">Use quando: você já está confiante no plano e quer só uma "segunda opiniêo" rápida. Tarefas pequenas com risco baixo a médio.</p>
             <code class="text-teal-400 text-sm block mt-2">/claudex plan -1 ajustar timeout do worker</code>
           </div>
         </div>
         <div class="flex items-start space-x-4">
           <div class="flex-shrink-0 w-12 h-12 rounded-full bg-teal-500/20 flex items-center justify-center"><span class="text-teal-400 font-bold">3</span></div>
           <div class="flex-1 bg-dark-800 rounded-xl p-6 border border-dark-600">
-            <h4 class="font-semibold text-white mb-2">3 rodadas — Padrão (recomendado)</h4>
+            <h4 class="font-semibold text-white mb-2">3 rodadas — Padrêo (recomendado)</h4>
             <p class="text-neutral-400 text-sm mb-2">~80-100k tokens · ~8-10 min</p>
             <p class="text-neutral-300 text-sm">Use quando: tarefa de tamanho médio com risco real. Cobre as 3 personas (Engenheiro, Segurança, Ops/SRE) — espectro completo.</p>
-            <code class="text-teal-400 text-sm block mt-2">/claudex plan adicionar expiração para links curtos</code>
+            <code class="text-teal-400 text-sm block mt-2">/claudex plan adicionar expiraçêo para links curtos</code>
           </div>
         </div>
         <div class="flex items-start space-x-4">
@@ -265,8 +265,8 @@
           <div class="flex-1 bg-dark-800 rounded-xl p-6 border border-dark-600">
             <h4 class="font-semibold text-white mb-2">5 rodadas — Sistemas complexos</h4>
             <p class="text-neutral-400 text-sm mb-2">~140-160k tokens · ~15-20 min</p>
-            <p class="text-neutral-300 text-sm">Use quando: feature crítica, multi-sistema, com compliance ou risco de receita. As 2 rodadas extras pegam edge cases que 3 não pegam.</p>
-            <code class="text-teal-400 text-sm block mt-2">/claudex plan -5 migrar autenticação para Clerk</code>
+            <p class="text-neutral-300 text-sm">Use quando: feature crítica, multi-sistema, com compliance ou risco de receita. As 2 rodadas extras pegam edge cases que 3 nêo pegam.</p>
+            <code class="text-teal-400 text-sm block mt-2">/claudex plan -5 migrar autenticaçêo para Clerk</code>
           </div>
         </div>
         <div class="flex items-start space-x-4">
@@ -290,16 +290,16 @@
 
       <p class="text-neutral-300 mb-6 leading-relaxed">
         O ciclo Claudex é uma <strong class="text-teal-400">filosofia generalista</strong> —
-        funciona em qualquer trabalho que exige plano sólido antes da execução. Não precisa ser
+        funciona em qualquer trabalho que exige plano sólido antes da execuçêo. Nêo precisa ser
         software. A mecânica de "rascunhar → criticar → revisar → repetir" se aplica em
         praticamente qualquer artefato de conhecimento.
       </p>
 
       <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
         <div class="bg-dark-800 rounded-xl border border-dark-600 p-6">
-          <h4 class="font-semibold mb-3 text-teal-400">📊 Apresentação executiva</h4>
-          <p class="text-neutral-400 text-sm mb-2">Rascunho de slides → crítica adversarial ("e se um diretor cético perguntar X?") → revisão</p>
-          <p class="text-neutral-300 text-sm">Resultado: apresentação que aguenta perguntas difíceis em vez de desmoronar na primeira objeção.</p>
+          <h4 class="font-semibold mb-3 text-teal-400">📊 Apresentaçêo executiva</h4>
+          <p class="text-neutral-400 text-sm mb-2">Rascunho de slides → crítica adversarial ("e se um diretor cético perguntar X?") → revisêo</p>
+          <p class="text-neutral-300 text-sm">Resultado: apresentaçêo que aguenta perguntas difíceis em vez de desmoronar na primeira objeçêo.</p>
         </div>
         <div class="bg-dark-800 rounded-xl border border-dark-600 p-6">
           <h4 class="font-semibold mb-3 text-teal-400">📝 Documento estratégico</h4>
@@ -312,18 +312,18 @@
           <p class="text-neutral-300 text-sm">Resultado: proposta com objeções já antecipadas e respondidas.</p>
         </div>
         <div class="bg-dark-800 rounded-xl border border-dark-600 p-6">
-          <h4 class="font-semibold mb-3 text-teal-400">🎓 Especificação de produto</h4>
+          <h4 class="font-semibold mb-3 text-teal-400">🎓 Especificaçêo de produto</h4>
           <p class="text-neutral-400 text-sm mb-2">PRD → review por persona "engenheiro que vai implementar" → ajuste</p>
           <p class="text-neutral-300 text-sm">Resultado: spec sem ambiguidades que geram retrabalho na engenharia.</p>
         </div>
       </div>
 
       <div class="bg-gradient-to-br from-teal-900/30 to-dark-800 rounded-xl border border-teal-500/30 p-6 mb-6">
-        <h3 class="text-lg font-semibold text-teal-400 mb-3 flex items-center"><span class="mr-2">🔄</span> O padrão universal</h3>
+        <h3 class="text-lg font-semibold text-teal-400 mb-3 flex items-center"><span class="mr-2">🔄</span> O padrêo universal</h3>
         <p class="text-neutral-300">
           Em qualquer artefato: <strong>(1)</strong> rascunho honesto, <strong>(2)</strong> revisor
-          adversarial com persona específica, <strong>(3)</strong> integração de achados,
-          <strong>(4)</strong> repetição com personas diferentes, <strong>(5)</strong> versão final
+          adversarial com persona específica, <strong>(3)</strong> integraçêo de achados,
+          <strong>(4)</strong> repetiçêo com personas diferentes, <strong>(5)</strong> versêo final
           travada. Esse é o Claudex — o software é só uma instância dele.
         </p>
       </div>
@@ -337,9 +337,9 @@
       </div>
 
       <p class="text-neutral-300 mb-6 leading-relaxed">
-        Você não precisa lembrar de tudo isso na hora. Carregue uma
+        Você nêo precisa lembrar de tudo isso na hora. Carregue uma
         <strong class="text-teal-400">heurística simples</strong> que decide em 3 segundos.
-        Aqui está a versão que cabe na cabeça.
+        Aqui está a versêo que cabe na cabeça.
       </p>
 
       <div class="bg-gradient-to-br from-teal-900/30 to-dark-800 rounded-xl border border-teal-500/30 p-6 mb-6">
@@ -351,25 +351,25 @@
       </div>
 
       <div class="bg-blue-900/20 rounded-xl border border-blue-500/30 p-6 mb-6">
-        <h3 class="text-lg font-semibold text-blue-400 mb-4 flex items-center"><span class="mr-2">⚡</span> Decisão em 30 segundos</h3>
+        <h3 class="text-lg font-semibold text-blue-400 mb-4 flex items-center"><span class="mr-2">⚡</span> Decisêo em 30 segundos</h3>
 <pre class="code-block"><span class="c-comment"># Algoritmo mental</span>
 
-<span class="c-key">SE</span> a tarefa toca dados em produção           → <span class="c-key">CLAUDEX (3 rodadas)</span>
+<span class="c-key">SE</span> a tarefa toca dados em produçêo           → <span class="c-key">CLAUDEX (3 rodadas)</span>
 <span class="c-key">SE</span> a tarefa envolve auth/segurança/billing  → <span class="c-key">CLAUDEX (5 rodadas)</span>
 <span class="c-key">SE</span> a tarefa atravessa 3+ sistemas            → <span class="c-key">CLAUDEX (3 rodadas)</span>
 <span class="c-key">SE</span> o escopo do pedido é vago                 → <span class="c-key">CLAUDEX (3 rodadas)</span>
 <span class="c-key">SE</span> o cliente é sensível (B2B/saúde/financ)  → <span class="c-key">CLAUDEX (5 rodadas)</span>
 
-<span class="c-key">SENÃO</span>                                          → <span class="c-key">execução direta</span></pre>
+<span class="c-key">SENêO</span>                                          → <span class="c-key">execuçêo direta</span></pre>
         <p class="text-neutral-300 mt-3 text-sm">Cabe num post-it. Cole na sua mesa, no Notion da equipe, no canal do Slack.</p>
       </div>
 
       <div class="bg-primary/10 rounded-xl border border-primary/40 p-6 mb-6">
         <h3 class="text-lg font-semibold text-primary mb-3 flex items-center"><span class="mr-2">💡</span> Quando duvidar — rode</h3>
         <p class="text-neutral-300">
-          Se você está em dúvida entre rodar Claudex ou não, <strong>rode.</strong> O custo de
-          rodar é baixo (~$1, ~10 min). O custo de não rodar quando deveria é altíssimo
-          (semanas de retrabalho, incidentes em produção, perda de confiança do cliente).
+          Se você está em dúvida entre rodar Claudex ou nêo, <strong>rode.</strong> O custo de
+          rodar é baixo (~$1, ~10 min). O custo de nêo rodar quando deveria é altíssimo
+          (semanas de retrabalho, incidentes em produçêo, perda de confiança do cliente).
         </p>
       </div>
     </section>
@@ -385,15 +385,15 @@
           <div class="flex items-start space-x-3"><span class="text-teal-400 mt-1">✓</span><div><strong class="text-white">M1.2</strong><span class="text-neutral-400"> — O que é o Claudex (frase central + papéis Claude/Codex).</span></div></div>
           <div class="flex items-start space-x-3"><span class="text-teal-400 mt-1">✓</span><div><strong class="text-white">M1.3</strong><span class="text-neutral-400"> — O ciclo em 5 passos (Rascunho → Avaliar → Revisar → Repetir → Pronto).</span></div></div>
           <div class="flex items-start space-x-3"><span class="text-teal-400 mt-1">✓</span><div><strong class="text-white">M1.4</strong><span class="text-neutral-400"> — Por que dois modelos juntos (dinâmica adversarial, ROI).</span></div></div>
-          <div class="flex items-start space-x-3"><span class="text-teal-400 mt-1">✓</span><div><strong class="text-white">M1.5</strong><span class="text-neutral-400"> — Quando usar e quando não (heurística de bolso).</span></div></div>
+          <div class="flex items-start space-x-3"><span class="text-teal-400 mt-1">✓</span><div><strong class="text-white">M1.5</strong><span class="text-neutral-400"> — Quando usar e quando nêo (heurística de bolso).</span></div></div>
         </div>
 
         <div class="bg-dark-800/50 rounded-lg p-6 mb-8">
           <h3 class="font-semibold text-teal-400 mb-2">🚀 E agora? Próximas trilhas:</h3>
           <ul class="space-y-2 text-neutral-300 text-sm">
             <li>• <strong>Trilha 2 — Arquitetura:</strong> Stop Hook, YAML, Runner, personas e segurança (com diagramas)</li>
-            <li>• <strong>Trilha 3 — Uso:</strong> instalação, comandos com flags, exemplos reais ponta-a-ponta</li>
-            <li>• <strong>Trilha 4 — Avançado:</strong> customização, debugging, métricas e quando o Claudex não basta</li>
+            <li>• <strong>Trilha 3 — Uso:</strong> instalaçêo, comandos com flags, exemplos reais ponta-a-ponta</li>
+            <li>• <strong>Trilha 4 — Avançado:</strong> customizaçêo, debugging, métricas e quando o Claudex nêo basta</li>
           </ul>
         </div>
 

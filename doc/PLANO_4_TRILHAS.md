@@ -1,28 +1,28 @@
 # Plano: iClaudex — 4 Trilhas de Uso
 
 **Data:** 2026-04-29
-**Foco:** Como USAR o Claudex (não como construir)
-**Status:** Aprovado — pronto para execução
+**Foco:** Como USAR o Claudex (nêo como construir)
+**Status:** Aprovado — pronto para execuçêo
 
 ---
 
 ## Decisões Aprovadas
 
-1. **Remover** `docs/como-construimos-o-claudex.html` do iclaudex (era do projeto `makeclaudex`, não pertence aqui).
+1. **Remover** `docs/como-construimos-o-claudex.html` do iclaudex (era do projeto `makeclaudex`, nêo pertence aqui).
 2. **Aproveitar** as 9 imagens PNG do `doc/ChatGPT Image 28 de abr. de 2026, 23_47_31/` como base — mover para `docs/images/`.
 3. **Complementar** com SVGs inline quando precisar de diagramas técnicos extras.
-4. **Exemplos PLAN.md completos** no Módulo 3.6 (não resumidos).
-5. **Ordem de execução:** Trilha 1 completa + 1 módulo amostra primeiro, validar com usuário, depois T2/T3/T4.
+4. **Exemplos PLAN.md completos** no Módulo 3.6 (nêo resumidos).
+5. **Ordem de execuçêo:** Trilha 1 completa + 1 módulo amostra primeiro, validar com usuário, depois T2/T3/T4.
 
 ---
 
-## Visão Geral das 4 Trilhas
+## Visêo Geral das 4 Trilhas
 
 | Trilha | Tema | Cor | Módulos | Pergunta que responde |
 |--------|------|-----|---------|----------------------|
 | T1 | Fundamentos (do zero) | Teal | 5 | "O que é e por que existe?" |
 | T2 | Arquitetura (com imagens) | Blue | 7 | "Como funciona por dentro?" |
-| T3 | Uso (mão na massa) | Purple | 6 | "Como uso no meu projeto?" |
+| T3 | Uso (mêo na massa) | Purple | 6 | "Como uso no meu projeto?" |
 | T4 | Recursos avançados | Amber | 6 | "Como customizo e domino?" |
 
 **Total:** 24 módulos × 6 tópicos = ~144 tópicos.
@@ -42,7 +42,7 @@
 6. Sintomas de plano fraco
 
 ### Módulo 1.2 — O que é o Claudex
-1. Definição em uma frase
+1. Definiçêo em uma frase
 2. A dupla Claude + Codex
 3. Por que dois modelos
 4. O que o Codex faz
@@ -51,10 +51,10 @@
 
 ### Módulo 1.3 — O ciclo em 5 passos *(imagem: ciclo.png)*
 1. Rascunho — Claude escreve PLAN.md
-2. Avaliação — Codex critica
-3. Revisão — Claude integra achados
-4. Repetição — N rodadas
-5. Plano travado — pronto pra execução
+2. Avaliaçêo — Codex critica
+3. Revisêo — Claude integra achados
+4. Repetiçêo — N rodadas
+5. Plano travado — pronto pra execuçêo
 6. Visualizando o ciclo completo
 
 ### Módulo 1.4 — Por que Claude + Codex juntos
@@ -65,7 +65,7 @@
 5. Custo vs. valor
 6. Analogia da planta da casa
 
-### Módulo 1.5 — Quando usar e quando não usar
+### Módulo 1.5 — Quando usar e quando nêo usar
 1. Sinais de alta incerteza
 2. Tarefas que pedem Claudex
 3. Tarefas que dispensam
@@ -96,25 +96,25 @@
 6. Por que YAML
 
 ### Módulo 2.3 — O Runner Script *(imagem: runner.png)*
-1. Função do runner
+1. Funçêo do runner
 2. O prompt enviado ao Codex
 3. Streaming no terminal
-4. Geração dos findings.md
+4. Geraçêo dos findings.md
 5. Auditabilidade
 6. O orquestrador invisível
 
 ### Módulo 2.4 — As Três Personas *(imagem: 3-personas.png)*
-1. Por que rotação de personas
+1. Por que rotaçêo de personas
 2. R1 — Engenheiro Sênior
 3. R2 — Segurança
 4. R3 — Ops/SRE
 5. Quando ir além de 3 rodadas
-6. Por que essas 3 e não outras
+6. Por que essas 3 e nêo outras
 
-### Módulo 2.5 — A Fase de Sumarização *(imagem: sumarizacao.png)*
+### Módulo 2.5 — A Fase de Sumarizaçêo *(imagem: sumarizacao.png)*
 1. O problema do silêncio
-2. Sem sumarização
-3. Com sumarização
+2. Sem sumarizaçêo
+3. Com sumarizaçêo
 4. O que é exibido
 5. Por que dar clareza
 6. Confiança vs. dúvida
@@ -133,19 +133,19 @@
 3. CAS de fase
 4. Lockfile + PID liveness
 5. Varredor de loops estagnados (15 min)
-6. Validação de CWD
+6. Validaçêo de CWD
 
 ---
 
 ## TRILHA 3 — Uso (Purple) · 6 módulos · ~60 min
 
-*"Mão na massa"* — instalação, comandos, exemplos reais e completos
+*"Mêo na massa"* — instalaçêo, comandos, exemplos reais e completos
 
-### Módulo 3.1 — Instalação Passo a Passo
+### Módulo 3.1 — Instalaçêo Passo a Passo
 1. Pré-requisitos (Claude Code, Codex)
-2. Verificação do ambiente
-3. Instalação do plugin
-4. Primeira configuração
+2. Verificaçêo do ambiente
+3. Instalaçêo do plugin
+4. Primeira configuraçêo
 5. `/claudex:doctor` — diagnóstico
 6. Troubleshooting comum
 
@@ -160,7 +160,7 @@
 ### Módulo 3.3 — Calibrando rodadas
 1. Sintaxe `-N`
 2. 1 rodada (rápido)
-3. 3 rodadas (padrão)
+3. 3 rodadas (padrêo)
 4. 5 rodadas (complexo)
 5. 10 rodadas (exagero)
 6. Custo em tokens
@@ -179,12 +179,12 @@
 3. Exemplo com `@architecture.md`
 4. Múltiplos arquivos
 5. Por que melhora o plano
-6. Quando usar e quando não
+6. Quando usar e quando nêo
 
 ### Módulo 3.6 — Exemplos reais ponta-a-ponta
-1. Caso 1: Expiração de links curtos
+1. Caso 1: Expiraçêo de links curtos
 2. Caso 2: Tracking de sessões
-3. Caso 3: Migração de auth
+3. Caso 3: Migraçêo de auth
 4. PLAN.md inicial vs. final (lado a lado, COMPLETOS)
 5. findings reais por rodada
 6. O que o Codex pegou que o Claude perdeu
@@ -211,7 +211,7 @@
 5. Roteiros
 6. Processos internos
 
-### Módulo 4.3 — Customização de personas
+### Módulo 4.3 — Customizaçêo de personas
 1. Por que customizar
 2. Personas para UX
 3. Personas para Data
@@ -231,15 +231,15 @@
 1. Achados por rodada
 2. Custo em tokens
 3. Tempo médio de ciclo
-4. Comparação com/sem Claudex
+4. Comparaçêo com/sem Claudex
 5. Quando para de valer
 6. Sinais de overuse
 
-### Módulo 4.6 — Quando o Claudex não basta
+### Módulo 4.6 — Quando o Claudex nêo basta
 1. Limitações do modelo
-2. Riscos não detectáveis
+2. Riscos nêo detectáveis
 3. O papel do humano
-4. Combinando com revisão de código
+4. Combinando com revisêo de código
 5. Limites de rodadas
 6. A filosofia final
 
@@ -299,14 +299,14 @@ docs/
 ## Padrões INEMA.CLUB a Seguir
 
 - Botões à ESQUERDA (`justify-start`)
-- Números em círculo nos tópicos (não setas)
+- Números em círculo nos tópicos (nêo setas)
 - 3 seções por tópico: "O que é / Por que aprender / Conceitos-chave"
 - Link INEMA.CLUB em todas as páginas (`text-sky-400`)
 - Light mode CSS completo (base + cores acento + sem gradiente + especiais + nav)
 - Título do módulo com `text-2xl font-bold`
 - Theme toggle funcionando
 - Mínimo 6 tópicos por módulo
-- Botão "Ver Completo" em cada card de módulo no index da trilha
+- Botêo "Ver Completo" em cada card de módulo no index da trilha
 
 ---
 
@@ -325,14 +325,14 @@ docs/
 
 `doc/claudex_conteudo_completo.md` — 37 seções cobrindo conceito, ciclo, comandos, arquitetura, personas, segurança, exemplos. Base autoritativa para todo o conteúdo.
 
-`docs/curso-claudex.html` — versão atual em 3 módulos. Aproveitável como base para T1 (M1, M3.1, M3.2) e T2 (M2.x).
+`docs/curso-claudex.html` — versêo atual em 3 módulos. Aproveitável como base para T1 (M1, M3.1, M3.2) e T2 (M2.x).
 
 ---
 
 ## Próximos Passos
 
 1. Mover `doc/ChatGPT Image .../*.png` → `docs/images/` com nomes amigáveis
-2. Remover `docs/como-construimos-o-claudex.html` (não pertence ao iclaudex)
+2. Remover `docs/como-construimos-o-claudex.html` (nêo pertence ao iclaudex)
 3. Construir Trilha 1 completa (5 módulos + index) como amostra
 4. Validar com usuário
 5. Construir T2 (com imagens), T3 (com PLAN.md completos) e T4

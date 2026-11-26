@@ -37,15 +37,15 @@ html:not(.dark) .code-block .c-key{color:#7c3aed}html:not(.dark) .code-block .c-
 <main class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
 
 <!-- CASO 1 -->
-<section class="mb-16"><div class="flex items-center space-x-4 mb-6"><span class="flex items-center justify-center w-12 h-12 rounded-full bg-purple-500/20 text-purple-400 font-bold text-xl">1</span><h2 class="text-2xl font-bold">🔗 Caso 1 — Expiração de links curtos</h2></div>
+<section class="mb-16"><div class="flex items-center space-x-4 mb-6"><span class="flex items-center justify-center w-12 h-12 rounded-full bg-purple-500/20 text-purple-400 font-bold text-xl">1</span><h2 class="text-2xl font-bold">🔗 Caso 1 — Expiraçêo de links curtos</h2></div>
 <p class="text-neutral-300 mb-4"><strong class="text-purple-400">Comando:</strong></p>
-<div class="bg-purple-900/20 rounded-xl border border-purple-500/30 p-4 mb-6"><pre class="code-block">/claudex plan adicionar expiração para links curtos</pre></div>
+<div class="bg-purple-900/20 rounded-xl border border-purple-500/30 p-4 mb-6"><pre class="code-block">/claudex plan adicionar expiraçêo para links curtos</pre></div>
 
 <h3 class="text-xl font-semibold mb-4 text-red-400">📝 PLAN.md INICIAL (rascunho fraco)</h3>
 <div class="bg-red-900/20 rounded-xl border border-red-500/30 p-4 mb-6"><pre class="code-block"># PLAN.md
 
 ## Objetivo
-Adicionar expiração para links curtos.
+Adicionar expiraçêo para links curtos.
 
 ## Abordagem
 - Adicionar coluna <span class="c-str">expires_at</span> na tabela <span class="c-str">links</span>
@@ -64,8 +64,8 @@ Adicionar expiração para links curtos.
 <h3 class="text-xl font-semibold mb-4 text-blue-400">🔬 Findings reais (3 rodadas)</h3>
 <div class="bg-blue-900/20 rounded-xl border border-blue-500/30 p-4 mb-6"><pre class="code-block"># findings-round-1.md (Engenheiro Sênior)
 ALTO:
-- Plano não trata links já criados (backfill obrigatório)
-- 404 vs 410: status diferente para "expirado" vs "não existe"
+- Plano nêo trata links já criados (backfill obrigatório)
+- 404 vs 410: status diferente para "expirado" vs "nêo existe"
 MÉDIO:
 - Cache de CDN com TTL de 24h ignorado
 - Estimativa "Job (1h)" otimista; com batch+lock = 4h
@@ -73,10 +73,10 @@ MÉDIO:
 # findings-round-2.md (Segurança)
 ALTO:
 - Race: dois requests simultâneos podem ler link "quase expirado"
-- Sem auth no endpoint de admin que renova expiração
+- Sem auth no endpoint de admin que renova expiraçêo
 MÉDIO:
 - Audit log ausente para mudanças de expires_at
-- Validação de timestamp futuro mas dentro de limite razoável
+- Validaçêo de timestamp futuro mas dentro de limite razoável
 
 # findings-round-3.md (Ops/SRE)
 ALTO:
@@ -86,14 +86,14 @@ MÉDIO:
 - Job sem lock (pode rodar 2x em deploys com 2 réplicas)
 - Logs sem nível estruturado
 BAIXO:
-- Documentação interna não atualizada</pre></div>
+- Documentaçêo interna nêo atualizada</pre></div>
 
 <h3 class="text-xl font-semibold mb-4 text-teal-400">✨ PLAN.md FINAL (endurecido)</h3>
-<div class="bg-teal-500/10 rounded-xl border border-teal-500/30 p-4 mb-6"><pre class="code-block"># PLAN.md (versão final, após 3 rodadas)
+<div class="bg-teal-500/10 rounded-xl border border-teal-500/30 p-4 mb-6"><pre class="code-block"># PLAN.md (versêo final, após 3 rodadas)
 
 ## Objetivo
-Adicionar expiração para links curtos com:
-- distinção semântica entre "expirado" (410) e "não existe" (404)
+Adicionar expiraçêo para links curtos com:
+- distinçêo semântica entre "expirado" (410) e "nêo existe" (404)
 - compatibilidade com cache de CDN
 - rollback seguro
 - observabilidade completa
@@ -102,7 +102,7 @@ Adicionar expiração para links curtos com:
 - Links existentes recebem <span class="c-str">expires_at = NULL</span> (permanentes por backfill)
 - Status HTTP: 410 Gone para expirados, 404 para inexistentes
 - TTL da CDN reduzido para 5min na rota <span class="c-str">/r/:id</span>
-- Lock distribuído no job (Redis SET NX) para evitar duplicação
+- Lock distribuído no job (Redis SET NX) para evitar duplicaçêo
 - Audit log em tabela separada para auditoria de compliance
 
 ## Etapas
@@ -111,9 +111,9 @@ Adicionar expiração para links curtos com:
    - Adicionar <span class="c-str">expired_at TIMESTAMP NULL</span> (auditoria)
    - Index parcial em <span class="c-str">expires_at</span> para query do job
 2. **Migration down testada em staging** (30min)
-   - Script de rollback que preserva dados (não DROP COLUMN)
+   - Script de rollback que preserva dados (nêo DROP COLUMN)
 3. **Endpoint GET /r/:id atualizado** (2h)
-   - Lógica: SELECT, se NULL → ok; se &lt;NOW() → 410; senão → ok
+   - Lógica: SELECT, se NULL → ok; se &lt;NOW() → 410; senêo → ok
    - Retorna headers Cache-Control: max-age=300
 4. **Endpoint admin POST /links/:id/renew** (2h)
    - Auth obrigatória (admin role)
@@ -125,18 +125,18 @@ Adicionar expiração para links curtos com:
    - <span class="c-str">app.links.expired_served</span> (counter)
    - <span class="c-str">app.links.expiration_check_duration</span> (histogram)
    - Logs JSON com level, link_id, action
-7. **Testes integração** (3h)
+7. **Testes integraçêo** (3h)
    - Inclui backfill, race conditions, rollback
 
 ## Riscos e Mitigações
 - **Cache CDN servindo expirados** → TTL reduzido para 5min
-- **Race em verificação** → check feito no banco no momento da request
+- **Race em verificaçêo** → check feito no banco no momento da request
 - **Job concorrente** → Redis lock distribuído
 - **Migration sem rollback** → script down testado em staging
 
 ## Rollback
-1. Reverter deploy do app (versão N-1)
-2. Migration down: dropar índice, NÃO dropar coluna (preserva dados)
+1. Reverter deploy do app (versêo N-1)
+2. Migration down: dropar índice, NêO dropar coluna (preserva dados)
 3. CDN TTL pode permanecer em 5min sem efeito adverso
 
 ## Observabilidade
@@ -151,9 +151,9 @@ Adicionar expiração para links curtos com:
 - Rollback executado com sucesso em staging
 
 ## Estimativa total
-~14.5h (vs 6h da versão inicial — diferença é o que evita 2 semanas de retrabalho)</pre></div>
+~14.5h (vs 6h da versêo inicial — diferença é o que evita 2 semanas de retrabalho)</pre></div>
 
-<div class="bg-primary/10 rounded-xl border border-primary/40 p-6"><h4 class="font-semibold text-primary mb-2">📊 ROI deste caso</h4><p class="text-neutral-300 text-sm">Custo do ciclo: ~$0.80, ~10 min. Tempo extra na implementação por causa do plano endurecido: ~8h. Mas evitou: ~2 semanas de retrabalho descobrindo cada problema em produção. <strong class="text-primary">ROI: ~10×.</strong></p></div>
+<div class="bg-primary/10 rounded-xl border border-primary/40 p-6"><h4 class="font-semibold text-primary mb-2">📊 ROI deste caso</h4><p class="text-neutral-300 text-sm">Custo do ciclo: ~$0.80, ~10 min. Tempo extra na implementaçêo por causa do plano endurecido: ~8h. Mas evitou: ~2 semanas de retrabalho descobrindo cada problema em produçêo. <strong class="text-primary">ROI: ~10×.</strong></p></div>
 </section>
 
 <!-- CASO 2 -->
@@ -173,7 +173,7 @@ Tracking de comportamento de usuários.
 4. Dashboard simples</pre></div>
 
 <h3 class="text-xl font-semibold mb-4 text-blue-400">🔬 Achados principais (resumidos)</h3>
-<div class="bg-blue-900/20 rounded-xl border border-blue-500/30 p-4 mb-6"><pre class="code-block">R1 (Engenheiro): onde armazenar? PostgreSQL não escala
+<div class="bg-blue-900/20 rounded-xl border border-blue-500/30 p-4 mb-6"><pre class="code-block">R1 (Engenheiro): onde armazenar? PostgreSQL nêo escala
    para milhões de eventos. Considerar ClickHouse/BigQuery.
 R2 (Segurança): consentimento (LGPD/GDPR)? Usuários
    anônimos têm rastreamento? Cookie? localStorage?
@@ -188,11 +188,11 @@ Sistema de tracking de comportamento com:
 - Conformidade LGPD/GDPR (banner de consentimento)
 - Capacidade para 100k eventos/min
 - Reprocessamento de eventos perdidos
-- Distinção entre usuários anônimos e identificados
+- Distinçêo entre usuários anônimos e identificados
 
 ## Decisões Técnicas
 - Cliente: SDK JS injeta script após consentimento
-- Identificação: cookie httpOnly + UUID anônimo (rotacionado)
+- Identificaçêo: cookie httpOnly + UUID anônimo (rotacionado)
 - Coleta: endpoint POST /track aceita batch (max 100 eventos)
 - Fila: Kafka topic <span class="c-str">events.raw</span> com 12 partições
 - Storage: ClickHouse para eventos (analytics), Postgres para metadata
@@ -205,9 +205,9 @@ Sistema de tracking de comportamento com:
 2. **SDK JS** (1 sprint)
    - Coleta cliques, scroll depth, tempo na página
    - Buffer local (sendBeacon ou fetch keepalive)
-   - Não coleta se não houver consentimento
-3. **API de ingestão** (1 sprint)
-   - POST /track com validação Zod
+   - Nêo coleta se nêo houver consentimento
+3. **API de ingestêo** (1 sprint)
+   - POST /track com validaçêo Zod
    - Push para Kafka com retry exponencial
    - Rate limiting por IP (1k req/min)
 4. **Consumer Kafka → ClickHouse** (1 sprint)
@@ -217,16 +217,16 @@ Sistema de tracking de comportamento com:
    - Métricas: eventos/min, top cliques, funil
 6. **Compliance** (paralelo)
    - DPO valida fluxo
-   - Retenção: 90 dias para anônimos, 1 ano para identificados
-   - DSR endpoint para deleção
+   - Retençêo: 90 dias para anônimos, 1 ano para identificados
+   - DSR endpoint para deleçêo
 
 ## Riscos
 - **Pico de tráfego (100k+ events/min)** → Kafka absorve, autoscaling no consumer
-- **Vazamento de PII** → Sanitização no SDK (não captura inputs)
+- **Vazamento de PII** → Sanitizaçêo no SDK (nêo captura inputs)
 - **Cookie bloqueado** → Funciona com localStorage como fallback (sem cross-device)
 
 ## Rollback
-- Feature flag: TRACKING_ENABLED. Off → SDK não carrega.
+- Feature flag: TRACKING_ENABLED. Off → SDK nêo carrega.
 - Kafka retém 7 dias (rebobinável)
 
 ## Observabilidade
@@ -236,14 +236,14 @@ Sistema de tracking de comportamento com:
 ## Critério de Aceite
 - Picos de 100k events/min processados sem perda
 - 100% dos usuários no UE veem banner antes do tracking
-- DSR (deleção) atendido em &lt; 30 dias
+- DSR (deleçêo) atendido em &lt; 30 dias
 - Dashboard atualizado em &lt; 1 min de delay</pre></div>
 </section>
 
 <!-- CASO 3 -->
-<section class="mb-16"><div class="flex items-center space-x-4 mb-6"><span class="flex items-center justify-center w-12 h-12 rounded-full bg-purple-500/20 text-purple-400 font-bold text-xl">3</span><h2 class="text-2xl font-bold">🔐 Caso 3 — Migração de auth para Clerk</h2></div>
+<section class="mb-16"><div class="flex items-center space-x-4 mb-6"><span class="flex items-center justify-center w-12 h-12 rounded-full bg-purple-500/20 text-purple-400 font-bold text-xl">3</span><h2 class="text-2xl font-bold">🔐 Caso 3 — Migraçêo de auth para Clerk</h2></div>
 <p class="text-neutral-300 mb-4"><strong class="text-purple-400">Comando:</strong></p>
-<div class="bg-purple-900/20 rounded-xl border border-purple-500/30 p-4 mb-6"><pre class="code-block">/claudex plan -5 migrar autenticação atual (custom)
+<div class="bg-purple-900/20 rounded-xl border border-purple-500/30 p-4 mb-6"><pre class="code-block">/claudex plan -5 migrar autenticaçêo atual (custom)
 para Clerk, mantendo sessões existentes</pre></div>
 
 <h3 class="text-xl font-semibold mb-4 text-red-400">📝 PLAN.md INICIAL</h3>
@@ -258,46 +258,46 @@ Migrar auth para Clerk.
 
 <h3 class="text-xl font-semibold mb-4 text-blue-400">🔬 Achados principais (5 rodadas)</h3>
 <div class="bg-blue-900/20 rounded-xl border border-blue-500/30 p-4 mb-6"><pre class="code-block">R1 (Engenheiro): senhas em hash bcrypt vs Clerk requer
-   exportação especial (não há "import bcrypt direto").
-R2 (Segurança): sessions ativas durante migração? Login
-   que estava válido à noite e quebra de manhã = downtime
+   exportaçêo especial (nêo há "import bcrypt direto").
+R2 (Segurança): sessions ativas durante migraçêo? Login
+   que estava válido à noite e quebra de manhê = downtime
    de UX.
 R3 (Ops/SRE): rollback parcial: o que se 30% migraram e
-   resto não? Estado misto perigoso.
+   resto nêo? Estado misto perigoso.
 R4 (Engenheiro 2): refresh tokens, scope claims, custom
    claims do JWT atual têm equivalente no Clerk?
 R5 (Segurança 2): MFA: usuários com TOTP ativo perdem
-   o device durante migração?</pre></div>
+   o device durante migraçêo?</pre></div>
 
 <h3 class="text-xl font-semibold mb-4 text-teal-400">✨ PLAN.md FINAL (resumo das 7 seções)</h3>
-<div class="bg-teal-500/10 rounded-xl border border-teal-500/30 p-4 mb-6"><pre class="code-block"># PLAN.md (versão final, 5 rodadas)
+<div class="bg-teal-500/10 rounded-xl border border-teal-500/30 p-4 mb-6"><pre class="code-block"># PLAN.md (versêo final, 5 rodadas)
 
-## Estratégia: Dual-stack com migração gradual
-Não há "big bang". Sistema roda Clerk + auth antiga em
+## Estratégia: Dual-stack com migraçêo gradual
+Nêo há "big bang". Sistema roda Clerk + auth antiga em
 paralelo por 4 semanas. Cada usuário migra na próxima
-sessão.
+sessêo.
 
 ## Decisões Técnicas
 - Clerk recebe usuários novos imediatamente
 - Middleware tenta Clerk primeiro, fallback pra auth antiga
 - Senhas bcrypt: usuário re-autentica no próximo login
   (Clerk re-hasha em bcrypt-clerk)
-- MFA TOTP: prompt pra re-cadastrar device antes da migração
+- MFA TOTP: prompt pra re-cadastrar device antes da migraçêo
 - Custom claims migrados via metadata do Clerk
 
 ## Etapas (4 semanas)
 - Semana 1: Setup Clerk + middleware dual
-- Semana 2: Novos usuários no Clerk; migração de devs como teste
+- Semana 2: Novos usuários no Clerk; migraçêo de devs como teste
 - Semana 3: Banner de "re-login para migrar" + email outbound
 - Semana 4: 95%+ migrados; corte oficial; auth antiga read-only
-- Semana 5: Remoção do código antigo
+- Semana 5: Remoçêo do código antigo
 
 ## Riscos e Mitigações (resumo de 18 itens)
-- **Sessão quebra ao migrar** → grace period de 24h aceita ambos
+- **Sessêo quebra ao migrar** → grace period de 24h aceita ambos
 - **MFA perdido** → email com QR code pra re-cadastro
 - **Sessions servidor-side** → migra em background com worker
 - **Webhook do Clerk falha** → fila de retry com 3 tentativas
-- **Compliance auditor** → log estruturado de cada migração
+- **Compliance auditor** → log estruturado de cada migraçêo
 
 ## Rollback
 Se &lt;50% migraram em 2 semanas:
@@ -306,7 +306,7 @@ Se &lt;50% migraram em 2 semanas:
 3. Usuários migrados ainda funcionam (Clerk é addon)
 
 Se &gt;90% migraram:
-4. Não há rollback; só forward fix.
+4. Nêo há rollback; só forward fix.
 
 ## Observabilidade
 - % usuários migrados (gauge)
@@ -319,9 +319,9 @@ Se &gt;90% migraram:
 - 95% migrados em 4 semanas
 - 100% das migrações com audit log
 - MFA preservado para 100% dos usuários que tinham
-- Custom claims funcionam idênticos pré/pós-migração</pre></div>
+- Custom claims funcionam idênticos pré/pós-migraçêo</pre></div>
 
-<div class="bg-primary/10 rounded-xl border border-primary/40 p-6"><h4 class="font-semibold text-primary mb-2">📊 ROI deste caso</h4><p class="text-neutral-300 text-sm">Custo do ciclo: ~$1.50, ~18 min. <strong class="text-primary">Migração de auth sem downtime documentada</strong>. Versão inicial teria causado deslogue em massa, downtime de horas, perda de MFAs, ticket avalanche. ROI deste caso é difícil de medir mas seguramente é &gt;100×.</p></div>
+<div class="bg-primary/10 rounded-xl border border-primary/40 p-6"><h4 class="font-semibold text-primary mb-2">📊 ROI deste caso</h4><p class="text-neutral-300 text-sm">Custo do ciclo: ~$1.50, ~18 min. <strong class="text-primary">Migraçêo de auth sem downtime documentada</strong>. Versêo inicial teria causado deslogue em massa, downtime de horas, perda de MFAs, ticket avalanche. ROI deste caso é difícil de medir mas seguramente é &gt;100×.</p></div>
 </section>
 
 <!-- RESUMO FINAL -->
@@ -331,14 +331,14 @@ Se &gt;90% migraram:
 
 <div class="space-y-3 mb-8">
 <div class="flex items-start space-x-3"><span class="text-purple-400 mt-1">✓</span><div><strong class="text-white">3 PLAN.md completos</strong><span class="text-neutral-400"> — antes e depois, com findings reais entre.</span></div></div>
-<div class="flex items-start space-x-3"><span class="text-purple-400 mt-1">✓</span><div><strong class="text-white">Caso 1 — Expiração de links</strong><span class="text-neutral-400"> — 3 rodadas, 22→58 linhas, ROI ~10×.</span></div></div>
+<div class="flex items-start space-x-3"><span class="text-purple-400 mt-1">✓</span><div><strong class="text-white">Caso 1 — Expiraçêo de links</strong><span class="text-neutral-400"> — 3 rodadas, 22→58 linhas, ROI ~10×.</span></div></div>
 <div class="flex items-start space-x-3"><span class="text-purple-400 mt-1">✓</span><div><strong class="text-white">Caso 2 — Tracking de sessões</strong><span class="text-neutral-400"> — LGPD, 100k events/min, Kafka+ClickHouse.</span></div></div>
-<div class="flex items-start space-x-3"><span class="text-purple-400 mt-1">✓</span><div><strong class="text-white">Caso 3 — Migração de auth</strong><span class="text-neutral-400"> — 5 rodadas, dual-stack, zero downtime.</span></div></div>
+<div class="flex items-start space-x-3"><span class="text-purple-400 mt-1">✓</span><div><strong class="text-white">Caso 3 — Migraçêo de auth</strong><span class="text-neutral-400"> — 5 rodadas, dual-stack, zero downtime.</span></div></div>
 </div>
 
 <div class="bg-dark-800/50 rounded-lg p-6 mb-8">
 <h3 class="font-semibold text-purple-400 mb-2">🚀 Próxima trilha:</h3>
-<p class="text-neutral-300">Trilha 4 — Recursos Avançados: customização de personas, debugging, métricas, ROI e quando o Claudex não basta.</p>
+<p class="text-neutral-300">Trilha 4 — Recursos Avançados: customizaçêo de personas, debugging, métricas, ROI e quando o Claudex nêo basta.</p>
 </div>
 
 <div class="flex flex-col sm:flex-row gap-4"><a href="modulo-3-5.html" class="flex-1 text-center px-6 py-3 bg-dark-700 text-neutral-300 rounded-lg font-semibold hover:bg-dark-600 transition-colors">← Anterior</a><a href="../trilha4-avancado/index.html" class="flex-1 text-center px-6 py-3 bg-amber-600 text-white rounded-lg font-semibold hover:bg-amber-500 transition-colors">Trilha 4: Avançado →</a></div>

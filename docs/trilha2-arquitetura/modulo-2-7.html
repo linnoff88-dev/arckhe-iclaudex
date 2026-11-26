@@ -38,7 +38,7 @@
     <div class="mb-16 bg-dark-800 rounded-xl border border-dark-600 p-6"><img src="../images/6-camadas.png" alt="6 Camadas de Segurança" class="w-full rounded-lg"><p class="text-center text-sm text-neutral-500 mt-4">Falha aberta em todos os lugares. O usuário nunca fica preso.</p></div>
 
     <section class="mb-16"><div class="flex items-center space-x-4 mb-6"><span class="flex items-center justify-center w-12 h-12 rounded-full bg-blue-500/20 text-blue-400 font-bold text-xl">1</span><h2 class="text-2xl font-bold">🛡️ Fail-open</h2></div>
-      <p class="text-neutral-300 mb-6 leading-relaxed">Se o hook quebrar (script com bug, dependência sumiu, permissão negada), <strong class="text-blue-400">a saída padrão é ALLOW</strong>, não BLOCK. Por quê? Porque hook quebrado bloqueando o Claude deixaria o usuário preso sem saber o porquê.</p>
+      <p class="text-neutral-300 mb-6 leading-relaxed">Se o hook quebrar (script com bug, dependência sumiu, permissêo negada), <strong class="text-blue-400">a saída padrêo é ALLOW</strong>, nêo BLOCK. Por quê? Porque hook quebrado bloqueando o Claude deixaria o usuário preso sem saber o porquê.</p>
       <div class="bg-blue-900/20 rounded-xl border border-blue-500/30 p-6 mb-6">
 <pre class="code-block">trap '<span class="c-key">exit 0</span>' ERR  <span class="c-comment"># qualquer erro = ALLOW</span>
 
@@ -49,7 +49,7 @@
     </section>
 
     <section class="mb-16"><div class="flex items-center space-x-4 mb-6"><span class="flex items-center justify-center w-12 h-12 rounded-full bg-blue-500/20 text-blue-400 font-bold text-xl">2</span><h2 class="text-2xl font-bold">⚛️ Escritas atômicas (TMP + RENAME)</h2></div>
-      <p class="text-neutral-300 mb-6 leading-relaxed">O state.yaml não pode ser <strong class="text-blue-400">lido pela metade</strong>. Se o hook escreve enquanto outro processo lê, o leitor pega lixo. Solução: escreve em <code>state.yaml.tmp</code>, depois renomeia.</p>
+      <p class="text-neutral-300 mb-6 leading-relaxed">O state.yaml nêo pode ser <strong class="text-blue-400">lido pela metade</strong>. Se o hook escreve enquanto outro processo lê, o leitor pega lixo. Soluçêo: escreve em <code>state.yaml.tmp</code>, depois renomeia.</p>
       <div class="bg-blue-900/20 rounded-xl border border-blue-500/30 p-6 mb-6">
 <pre class="code-block"><span class="c-comment"># Errado:</span>
 echo "$novo_estado" &gt; state.yaml  <span class="c-comment"># pode ser lido na metade</span>
@@ -58,15 +58,15 @@ echo "$novo_estado" &gt; state.yaml  <span class="c-comment"># pode ser lido na 
 echo "$novo_estado" &gt; state.yaml.tmp
 mv state.yaml.tmp state.yaml      <span class="c-comment"># rename é atômico</span></pre>
       </div>
-      <p class="text-neutral-300"><strong class="text-blue-400">Captura:</strong> arquivo de estado lido pela metade, corrupção de YAML.</p>
+      <p class="text-neutral-300"><strong class="text-blue-400">Captura:</strong> arquivo de estado lido pela metade, corrupçêo de YAML.</p>
     </section>
 
     <section class="mb-16"><div class="flex items-center space-x-4 mb-6"><span class="flex items-center justify-center w-12 h-12 rounded-full bg-blue-500/20 text-blue-400 font-bold text-xl">3</span><h2 class="text-2xl font-bold">🔄 CAS de fase (Compare-and-Swap)</h2></div>
-      <p class="text-neutral-300 mb-6 leading-relaxed">Antes de mudar a fase, verifica se o estado atual é exatamente o esperado. Se não for, recusa a mudança. <strong class="text-blue-400">Evita transições inválidas</strong>.</p>
+      <p class="text-neutral-300 mb-6 leading-relaxed">Antes de mudar a fase, verifica se o estado atual é exatamente o esperado. Se nêo for, recusa a mudança. <strong class="text-blue-400">Evita transições inválidas</strong>.</p>
       <div class="bg-blue-900/20 rounded-xl border border-blue-500/30 p-6 mb-6">
 <pre class="code-block"><span class="c-comment"># Em vez de simplesmente "phase = reviewing":</span>
-SE phase == "drafting" ENTÃO phase = "reviewing"
-SENÃO erro: transição inválida
+SE phase == "drafting" ENTêO phase = "reviewing"
+SENêO erro: transiçêo inválida
 
 <span class="c-comment"># Garante: drafting → reviewing → summarizing → done</span>
 <span class="c-comment"># Recusa: pular fase ou voltar fase</span></pre>
@@ -81,8 +81,8 @@ SENÃO erro: transição inválida
 PID: 12345
 
 <span class="c-comment"># Antes de pegar o lock, hook verifica:</span>
-SE PID 12345 ainda vivo: outra execução em andamento, abortar
-SENÃO: lock antigo, liberar e prosseguir</pre>
+SE PID 12345 ainda vivo: outra execuçêo em andamento, abortar
+SENêO: lock antigo, liberar e prosseguir</pre>
       </div>
       <p class="text-neutral-300"><strong class="text-blue-400">Captura:</strong> loop morto mantendo lock fantasma, dois Claude Code abertos no mesmo projeto.</p>
     </section>
@@ -99,8 +99,8 @@ SE state.yaml.mtime &gt; 15min:
       <p class="text-neutral-300"><strong class="text-blue-400">Captura:</strong> loop abandonado bloqueando novos ciclos, terminal fechado no meio.</p>
     </section>
 
-    <section class="mb-16"><div class="flex items-center space-x-4 mb-6"><span class="flex items-center justify-center w-12 h-12 rounded-full bg-blue-500/20 text-blue-400 font-bold text-xl">6</span><h2 class="text-2xl font-bold">📍 Validação de CWD</h2></div>
-      <p class="text-neutral-300 mb-6 leading-relaxed">Antes de qualquer ação, o hook verifica se está rodando no <strong class="text-blue-400">diretório certo</strong>. Se você invocou Claudex no projeto A e depois mudou pro projeto B, o hook recusa operar no estado errado.</p>
+    <section class="mb-16"><div class="flex items-center space-x-4 mb-6"><span class="flex items-center justify-center w-12 h-12 rounded-full bg-blue-500/20 text-blue-400 font-bold text-xl">6</span><h2 class="text-2xl font-bold">📍 Validaçêo de CWD</h2></div>
+      <p class="text-neutral-300 mb-6 leading-relaxed">Antes de qualquer açêo, o hook verifica se está rodando no <strong class="text-blue-400">diretório certo</strong>. Se você invocou Claudex no projeto A e depois mudou pro projeto B, o hook recusa operar no estado errado.</p>
       <div class="bg-blue-900/20 rounded-xl border border-blue-500/30 p-6 mb-6">
 <pre class="code-block">CWD esperado: /home/user/projeto-a
 CWD atual:    /home/user/projeto-b
@@ -119,15 +119,15 @@ exit 0  <span class="c-comment"># fail-open</span></pre>
         <div class="flex items-start space-x-3"><span class="text-blue-400 mt-1">✓</span><div><strong class="text-white">CAS de fase</strong><span class="text-neutral-400"> — só transita se estado é o esperado.</span></div></div>
         <div class="flex items-start space-x-3"><span class="text-blue-400 mt-1">✓</span><div><strong class="text-white">Lockfile + PID</strong><span class="text-neutral-400"> — impede concorrência, libera lock de processo morto.</span></div></div>
         <div class="flex items-start space-x-3"><span class="text-blue-400 mt-1">✓</span><div><strong class="text-white">Varredor de loops</strong><span class="text-neutral-400"> — limpa loops abandonados &gt;15min.</span></div></div>
-        <div class="flex items-start space-x-3"><span class="text-blue-400 mt-1">✓</span><div><strong class="text-white">Validação de CWD</strong><span class="text-neutral-400"> — recusa operar no diretório errado.</span></div></div>
+        <div class="flex items-start space-x-3"><span class="text-blue-400 mt-1">✓</span><div><strong class="text-white">Validaçêo de CWD</strong><span class="text-neutral-400"> — recusa operar no diretório errado.</span></div></div>
       </div>
 
       <div class="bg-dark-800/50 rounded-lg p-6 mb-8">
         <h3 class="font-semibold text-blue-400 mb-2">🎉 Você terminou a Trilha 2!</h3>
         <p class="text-neutral-300 mb-3">Agora você conhece a anatomia completa do Claudex. Próximas trilhas:</p>
         <ul class="space-y-1 text-neutral-300 text-sm">
-          <li>• <strong>Trilha 3 — Uso:</strong> instalação, comandos com flags, exemplos completos</li>
-          <li>• <strong>Trilha 4 — Avançado:</strong> customização, debugging, métricas</li>
+          <li>• <strong>Trilha 3 — Uso:</strong> instalaçêo, comandos com flags, exemplos completos</li>
+          <li>• <strong>Trilha 4 — Avançado:</strong> customizaçêo, debugging, métricas</li>
         </ul>
       </div>
 

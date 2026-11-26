@@ -42,8 +42,8 @@ html:not(.dark) pre.code-block{background-color:#f3f4f6;border-color:#d1d5db;col
 ├── findings-round-1.md    <span class="c-key"># achados R1</span>
 ├── findings-round-2.md
 ├── findings-round-3.md
-├── log.txt                <span class="c-key"># log do hook (cada decisão)</span>
-├── config.yaml            <span class="c-key"># sua configuração</span>
+├── log.txt                <span class="c-key"># log do hook (cada decisêo)</span>
+├── config.yaml            <span class="c-key"># sua configuraçêo</span>
 ├── hooks/
 │   └── stop.sh            <span class="c-key"># o hook</span>
 └── personas/
@@ -51,7 +51,7 @@ html:not(.dark) pre.code-block{background-color:#f3f4f6;border-color:#d1d5db;col
     ├── security.md
     └── ops.md</pre>
 </div>
-<p class="text-neutral-300">Cada arquivo é texto puro. Você pode abrir tudo no editor de texto. <strong class="text-amber-400">Não tem mágica.</strong></p>
+<p class="text-neutral-300">Cada arquivo é texto puro. Você pode abrir tudo no editor de texto. <strong class="text-amber-400">Nêo tem mágica.</strong></p>
 </section>
 
 <section class="mb-16"><div class="flex items-center space-x-4 mb-6"><span class="flex items-center justify-center w-12 h-12 rounded-full bg-amber-500/20 text-amber-400 font-bold text-xl">2</span><h2 class="text-2xl font-bold">📄 Lendo state.yaml manualmente</h2></div>
@@ -62,7 +62,7 @@ mode: plan
 phase: reviewing
 round: 2
 max_rounds: 3
-topic: "adicionar expiração para links curtos"
+topic: "adicionar expiraçêo para links curtos"
 decision_signal: none
 started_at: 2026-04-30T10:32:11Z
 last_update: 2026-04-30T10:38:42Z</pre>
@@ -85,11 +85,11 @@ last_update: 2026-04-30T10:38:42Z</pre>
 ## Médio
 - [...]</pre>
 </div>
-<p class="text-neutral-300">Você lê o achado em texto puro, decide se faz sentido. Se foi mal interpretado pelo Claude na revisão, você corrige manualmente.</p>
+<p class="text-neutral-300">Você lê o achado em texto puro, decide se faz sentido. Se foi mal interpretado pelo Claude na revisêo, você corrige manualmente.</p>
 </section>
 
 <section class="mb-16"><div class="flex items-center space-x-4 mb-6"><span class="flex items-center justify-center w-12 h-12 rounded-full bg-amber-500/20 text-amber-400 font-bold text-xl">4</span><h2 class="text-2xl font-bold">🔒 Quando o lockfile fica preso</h2></div>
-<p class="text-neutral-300 mb-4">Sintoma: você invoca <code>/claudex plan</code> e recebe "outro ciclo em andamento". Mas você sabe que não há.</p>
+<p class="text-neutral-300 mb-4">Sintoma: você invoca <code>/claudex plan</code> e recebe "outro ciclo em andamento". Mas você sabe que nêo há.</p>
 <div class="bg-red-900/20 rounded-xl border border-red-500/30 p-6 mb-6">
 <pre class="code-block">$ cat .claude/claudex/state.yaml.lock
 
@@ -99,7 +99,7 @@ created_at: 2026-04-29T18:15:32Z
 <span class="c-key"># Verificar se PID 12345 ainda existe:</span>
 $ ps -p 12345
   PID TTY  TIME CMD
-(processo não encontrado)
+(processo nêo encontrado)
 
 <span class="c-key"># Lock fantasma. Resolver:</span>
 $ rm .claude/claudex/state.yaml.lock</pre>
@@ -117,23 +117,23 @@ $ rm -rf .claude/claudex/findings-*.md
 $ rm -rf .claude/claudex/runner.sh
 $ rm -rf .claude/claudex/log.txt
 
-<span class="c-key"># NÃO apague hooks/ nem personas/ nem config.yaml</span>
-<span class="c-key"># (esses são instalação, não estado)</span>
+<span class="c-key"># NêO apague hooks/ nem personas/ nem config.yaml</span>
+<span class="c-key"># (esses sêo instalaçêo, nêo estado)</span>
 
 $ /claudex:doctor   <span class="c-key"># confirma que ambiente está OK</span></pre>
 </div>
-<p class="text-neutral-300 text-sm"><strong class="text-red-400">Atenção:</strong> isso apaga PLAN.md e findings. Use só se outras opções falharam.</p>
+<p class="text-neutral-300 text-sm"><strong class="text-red-400">Atençêo:</strong> isso apaga PLAN.md e findings. Use só se outras opções falharam.</p>
 </section>
 
 <section class="mb-16"><div class="flex items-center space-x-4 mb-6"><span class="flex items-center justify-center w-12 h-12 rounded-full bg-amber-500/20 text-amber-400 font-bold text-xl">6</span><h2 class="text-2xl font-bold">🩺 /claudex:doctor interpretado</h2></div>
 <p class="text-neutral-300 mb-4">Quando o doctor reporta erro, decifre as mensagens:</p>
 <div class="bg-amber-900/20 rounded-xl border border-amber-500/30 p-6 mb-6">
 <pre class="code-block"><span class="c-key">✗ Hook: registrado em settings.json</span>
-  <span class="c-key">→</span> Plugin não foi adicionado ao Claude Code.
+  <span class="c-key">→</span> Plugin nêo foi adicionado ao Claude Code.
   <span class="c-key">FIX:</span> claude plugin reinstall iclaudex
 
 <span class="c-key">✗ Permissões: hooks executáveis</span>
-  <span class="c-key">→</span> Arquivo .sh sem flag de execução.
+  <span class="c-key">→</span> Arquivo .sh sem flag de execuçêo.
   <span class="c-key">FIX:</span> chmod +x .claude/claudex/hooks/*.sh
 
 <span class="c-key">✗ Auth: Codex OK</span>
@@ -144,11 +144,11 @@ $ /claudex:doctor   <span class="c-key"># confirma que ambiente está OK</span><
   <span class="c-key">→</span> Lock antigo, processo morto.
   <span class="c-key">FIX:</span> /claudex:rollback OU rm state.yaml.lock</pre>
 </div>
-<p class="text-neutral-300">Cada erro vem com a ação corretiva. <code>--verbose</code> dá ainda mais detalhe.</p>
+<p class="text-neutral-300">Cada erro vem com a açêo corretiva. <code>--verbose</code> dá ainda mais detalhe.</p>
 
 <div class="bg-primary/10 rounded-xl border border-primary/40 p-6 mt-6">
 <h3 class="text-lg font-semibold text-primary mb-3">💡 Filosofia Unix do Claudex</h3>
-<p class="text-neutral-300">Tudo é texto. Tudo é grep-ável. Tudo é editável manualmente. Quando dá problema, você não fica perdido em logs estruturados ou ferramenta proprietária. <strong class="text-primary">Você abre arquivo, lê, conserta.</strong> É o que torna debug do Claudex tão rápido.</p>
+<p class="text-neutral-300">Tudo é texto. Tudo é grep-ável. Tudo é editável manualmente. Quando dá problema, você nêo fica perdido em logs estruturados ou ferramenta proprietária. <strong class="text-primary">Você abre arquivo, lê, conserta.</strong> É o que torna debug do Claudex têo rápido.</p>
 </div>
 </section>
 

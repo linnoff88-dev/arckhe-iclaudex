@@ -2,9 +2,9 @@
 
 ## 1. A ideia central
 
-O **Claudex** é um fluxo criado para melhorar planos antes da execução. Em vez de pedir para o Claude Code criar um plano e já começar a desenvolver, o Claudex coloca esse plano em um ciclo de revisão com o Codex.
+O **Claudex** é um fluxo criado para melhorar planos antes da execuçêo. Em vez de pedir para o Claude Code criar um plano e já começar a desenvolver, o Claudex coloca esse plano em um ciclo de revisêo com o Codex.
 
-O Claude Code cria o plano. O Codex critica. O Claude Code revisa. O ciclo se repete. Quando o plano está bom, ele é travado e só então a execução começa.
+O Claude Code cria o plano. O Codex critica. O Claude Code revisa. O ciclo se repete. Quando o plano está bom, ele é travado e só entêo a execuçêo começa.
 
 O objetivo é evitar construir em cima de planos fracos, vagos ou incompletos.
 
@@ -23,7 +23,7 @@ Quando o plano inicial é ruim, aparecem problemas como:
 - ausência de observabilidade;
 - bugs de arquitetura;
 - lacunas no escopo;
-- retrabalho constante durante a implementação.
+- retrabalho constante durante a implementaçêo.
 
 A proposta é simples: **gastar mais tempo planejando para gastar menos tempo corrigindo**.
 
@@ -33,19 +33,19 @@ A proposta é simples: **gastar mais tempo planejando para gastar menos tempo co
 
 ### 1. Rascunho
 
-O Claude Code escreve um plano inicial em um arquivo chamado `PLAN.md`. Esse plano contém a ideia da funcionalidade, a abordagem técnica, etapas de implementação, riscos e critérios de conclusão.
+O Claude Code escreve um plano inicial em um arquivo chamado `PLAN.md`. Esse plano contém a ideia da funcionalidade, a abordagem técnica, etapas de implementaçêo, riscos e critérios de conclusêo.
 
-### 2. Avaliação crítica
+### 2. Avaliaçêo crítica
 
 O Codex entra como revisor adversarial. Ele lê o plano e procura falhas, como um engenheiro experiente tentando encontrar problemas antes que eles virem bugs reais.
 
-### 3. Revisão
+### 3. Revisêo
 
 O Claude Code lê os achados do Codex e atualiza o `PLAN.md`. Ele corrige ambiguidades, adiciona etapas, melhora a arquitetura, ajusta riscos e fortalece a estratégia.
 
-### 4. Repetição
+### 4. Repetiçêo
 
-O ciclo pode rodar várias vezes. Por padrão, geralmente são usadas **3 rodadas**. Duas ou três rodadas costumam capturar a maior parte dos problemas importantes sem gastar tokens demais.
+O ciclo pode rodar várias vezes. Por padrêo, geralmente sêo usadas **3 rodadas**. Duas ou três rodadas costumam capturar a maior parte dos problemas importantes sem gastar tokens demais.
 
 ### 5. Plano travado
 
@@ -55,9 +55,9 @@ Quando o número máximo de rodadas é atingido, o plano é considerado pronto. 
 
 ## 4. Por que usar Claude Code e Codex juntos
 
-O Claude Code é bom em gerar planos, organizar tarefas e propor implementação. O Codex entra como uma segunda mente técnica, mais crítica, revisando o plano por outro ângulo.
+O Claude Code é bom em gerar planos, organizar tarefas e propor implementaçêo. O Codex entra como uma segunda mente técnica, mais crítica, revisando o plano por outro ângulo.
 
-Essa combinação cria uma dinâmica útil:
+Essa combinaçêo cria uma dinâmica útil:
 
 - Claude propõe;
 - Codex questiona;
@@ -65,7 +65,7 @@ Essa combinação cria uma dinâmica útil:
 - Codex revisa de novo;
 - o plano evolui.
 
-É como ter um desenvolvedor criando o plano e outro engenheiro sênior revisando antes da execução.
+É como ter um desenvolvedor criando o plano e outro engenheiro sênior revisando antes da execuçêo.
 
 ---
 
@@ -94,7 +94,7 @@ Ele analisa pontos como:
 - design ruim;
 - premissas quebradas;
 - escopo ambíguo;
-- riscos de autenticação;
+- riscos de autenticaçêo;
 - condições de corrida;
 - perda de dados;
 - rollback mal planejado;
@@ -102,17 +102,17 @@ Ele analisa pontos como:
 - observabilidade;
 - falhas operacionais.
 
-A função dele não é fazer o trabalho pelo Claude, mas melhorar o plano antes da implementação.
+A funçêo dele nêo é fazer o trabalho pelo Claude, mas melhorar o plano antes da implementaçêo.
 
 ---
 
-## 7. Por que o Codex não precisa escrever código
+## 7. Por que o Codex nêo precisa escrever código
 
 O Codex pode ser usado apenas para gerar **insights**. Isso torna o processo mais barato e eficiente.
 
 Em vez de pedir para o Codex implementar tudo, ele só revisa o plano e aponta problemas. Depois, o Claude Code usa esses achados para melhorar o `PLAN.md`.
 
-Esse modelo é útil porque muitos erros aparecem antes do código existir. Se você corrige o plano cedo, evita corrigir a implementação tarde.
+Esse modelo é útil porque muitos erros aparecem antes do código existir. Se você corrige o plano cedo, evita corrigir a implementaçêo tarde.
 
 ---
 
@@ -129,7 +129,7 @@ Ele inicia o fluxo de planejamento. Você descreve o que quer construir, e o Cla
 Exemplo:
 
 ```text
-/claudex plan adicionar expiração para links curtos
+/claudex plan adicionar expiraçêo para links curtos
 ```
 
 Ou:
@@ -144,7 +144,7 @@ Nesse segundo caso, o Claude pode ler arquivos de escopo e arquitetura antes de 
 
 ## 9. Número de rodadas
 
-O Claudex permite definir quantas rodadas de revisão serão feitas.
+O Claudex permite definir quantas rodadas de revisêo serêo feitas.
 
 Exemplos:
 
@@ -153,18 +153,18 @@ Exemplos:
 ```
 
 ```text
-/claudex plan -5 criar um sistema de autenticação
+/claudex plan -5 criar um sistema de autenticaçêo
 ```
 
 Na prática:
 
-- **1 rodada**: revisão rápida;
+- **1 rodada**: revisêo rápida;
 - **2 rodadas**: bom equilíbrio para tarefas médias;
-- **3 rodadas**: padrão recomendado;
+- **3 rodadas**: padrêo recomendado;
 - **5 rodadas**: útil para sistemas mais complexos;
 - **10 rodadas**: geralmente exagerado e caro em tokens.
 
-O ideal é não aumentar rodadas sem necessidade.
+O ideal é nêo aumentar rodadas sem necessidade.
 
 ---
 
@@ -172,11 +172,11 @@ O ideal é não aumentar rodadas sem necessidade.
 
 ### `/review`
 
-Serve para auditar o plano atual. O Codex revisa e gera comentários, mas não altera automaticamente o plano.
+Serve para auditar o plano atual. O Codex revisa e gera comentários, mas nêo altera automaticamente o plano.
 
 ### `/cancel`
 
-Funciona como um freio de emergência. Serve para interromper o fluxo caso o prompt inicial tenha sido ruim, o plano esteja indo na direção errada ou não valha gastar mais tokens.
+Funciona como um freio de emergência. Serve para interromper o fluxo caso o prompt inicial tenha sido ruim, o plano esteja indo na direçêo errada ou nêo valha gastar mais tokens.
 
 ### `/restart`
 
@@ -184,7 +184,7 @@ Serve para reiniciar o ciclo.
 
 ### `/rollback`
 
-É uma limpeza mais pesada. Remove arquivos temporários, estado anterior e resíduos de uma execução cancelada.
+É uma limpeza mais pesada. Remove arquivos temporários, estado anterior e resíduos de uma execuçêo cancelada.
 
 ---
 
@@ -289,12 +289,12 @@ max_rounds: 3
 Guarda o assunto principal do plano.
 
 ```yaml
-topic: "adicionar expiração para links curtos"
+topic: "adicionar expiraçêo para links curtos"
 ```
 
 ### `decision_signal`
 
-Pode guardar sinais internos de decisão.
+Pode guardar sinais internos de decisêo.
 
 ```yaml
 decision_signal: none
@@ -304,7 +304,7 @@ decision_signal: none
 
 ## 14. O Runner Script
 
-O **Runner Script** é o script que executa a revisão com o Codex. Ele faz a ponte entre o prompt, o Claude, o Codex e os arquivos de achados.
+O **Runner Script** é o script que executa a revisêo com o Codex. Ele faz a ponte entre o prompt, o Claude, o Codex e os arquivos de achados.
 
 Fluxo:
 
@@ -312,7 +312,7 @@ Fluxo:
 2. O Claude executa o `runner.sh`.
 3. O runner envia o plano para o Codex revisar.
 4. O Codex gera achados.
-5. Os achados são salvos em arquivos Markdown.
+5. Os achados sêo salvos em arquivos Markdown.
 6. O Claude lê os achados.
 7. O Claude atualiza o `PLAN.md`.
 
@@ -323,14 +323,14 @@ Fluxo:
 O prompt enviado ao Codex pode dizer algo como:
 
 ```text
-Faça uma revisão adversarial do PLAN.md.
+Faça uma revisêo adversarial do PLAN.md.
 Rodada 2.
 Persona: segurança.
-Procure lacunas de autenticação, condições de corrida e perda de dados.
+Procure lacunas de autenticaçêo, condições de corrida e perda de dados.
 Classifique os achados por severidade.
 ```
 
-Esse prompt orienta o Codex sobre o tipo de revisão desejada.
+Esse prompt orienta o Codex sobre o tipo de revisêo desejada.
 
 ---
 
@@ -350,11 +350,11 @@ Esses arquivos podem conter:
 
 ```markdown
 ## Alto
-- Problema crítico de autenticação
+- Problema crítico de autenticaçêo
 - Risco de perda de dados
 
 ## Médio
-- Ambiguidade no fluxo de expiração
+- Ambiguidade no fluxo de expiraçêo
 - Falta de métrica de observabilidade
 
 ## Baixo
@@ -374,7 +374,7 @@ Claude cria ou atualiza o `PLAN.md`.
 
 ### Passo 2 — Stop Hook dispara
 
-O Stop Hook entra em ação. Ele verifica o arquivo de estado e confirma se o `PLAN.md` existe.
+O Stop Hook entra em açêo. Ele verifica o arquivo de estado e confirma se o `PLAN.md` existe.
 
 ### Passo 3 — Hook atualiza o estado
 
@@ -388,7 +388,7 @@ Ele também pode escrever ou preparar o `runner.sh`.
 
 ### Passo 4 — Hook bloqueia com instruções
 
-O hook retorna `BLOCK`, ou seja, o Claude não pode encerrar ainda.
+O hook retorna `BLOCK`, ou seja, o Claude nêo pode encerrar ainda.
 
 ```text
 Execute runner.sh, leia findings-round-1.md e decida o que revisar.
@@ -396,7 +396,7 @@ Execute runner.sh, leia findings-round-1.md e decida o que revisar.
 
 ### Passo 5 — Claude executa o runner
 
-Claude executa o runner. O Codex revisa o plano. Os achados são escritos em um arquivo.
+Claude executa o runner. O Codex revisa o plano. Os achados sêo escritos em um arquivo.
 
 ### Passo 6 — Claude revisa o plano
 
@@ -404,7 +404,7 @@ Claude lê os achados, atualiza o `PLAN.md` e encerra o turno. Depois, o ciclo v
 
 ---
 
-## 18. As três personas de revisão
+## 18. As três personas de revisêo
 
 ### Rodada 1 — Engenheiro sênior
 
@@ -426,12 +426,12 @@ Pergunta principal:
 
 Foco:
 
-- lacunas de autenticação;
-- problemas de autorização;
+- lacunas de autenticaçêo;
+- problemas de autorizaçêo;
 - condições de corrida;
 - perda de dados;
-- vazamento de informação;
-- validação insuficiente;
+- vazamento de informaçêo;
+- validaçêo insuficiente;
 - estados inconsistentes;
 - abuso de permissões.
 
@@ -447,22 +447,22 @@ Foco:
 - ausência de observabilidade;
 - logs insuficientes;
 - métricas ausentes;
-- desalinhamento de versão;
+- desalinhamento de versêo;
 - migrações arriscadas;
 - deploy perigoso;
-- falhas de recuperação.
+- falhas de recuperaçêo.
 
 Pergunta principal:
 
-> Esse plano aguenta produção?
+> Esse plano aguenta produçêo?
 
 ---
 
-## 19. A fase de sumarização
+## 19. A fase de sumarizaçêo
 
 Um problema comum em loops automáticos é o encerramento silencioso. Se o processo termina sem explicar nada, o usuário fica se perguntando se funcionou, se terminou, o que foi corrigido e se o plano está pronto.
 
-Por isso, o Claudex adiciona uma fase de sumarização.
+Por isso, o Claudex adiciona uma fase de sumarizaçêo.
 
 Essa fase mostra:
 
@@ -472,17 +472,17 @@ Essa fase mostra:
 - quantos achados foram integrados;
 - se ainda há pendências;
 - quanto tempo o processo levou;
-- se o plano está pronto para execução.
+- se o plano está pronto para execuçêo.
 
 ---
 
-## 20. Sem sumarização vs com sumarização
+## 20. Sem sumarizaçêo vs com sumarizaçêo
 
-### Sem sumarização
+### Sem sumarizaçêo
 
-O loop termina em silêncio. O usuário não sabe se deu certo. Isso gera insegurança.
+O loop termina em silêncio. O usuário nêo sabe se deu certo. Isso gera insegurança.
 
-### Com sumarização
+### Com sumarizaçêo
 
 O sistema mostra algo como:
 
@@ -491,7 +491,7 @@ Plano concluído.
 Rodada 1: 2 achados altos, 4 médios.
 Rodada 2: 2 achados altos, 2 médios.
 Total: 5 achados críticos tratados.
-Plano pronto para execução.
+Plano pronto para execuçêo.
 ```
 
 Isso dá clareza e confiança.
@@ -504,11 +504,11 @@ O Claudex também inclui camadas de segurança para evitar falhas no próprio lo
 
 ### 1. Armadilha de erro / fail-open
 
-Se algo quebrar, o usuário não deve ficar preso. O sistema deve falhar de forma segura.
+Se algo quebrar, o usuário nêo deve ficar preso. O sistema deve falhar de forma segura.
 
 ### 2. Escritas atômicas
 
-Arquivos de estado não devem ser lidos enquanto estão pela metade. A escrita pode acontecer em um arquivo temporário e depois ser renomeada.
+Arquivos de estado nêo devem ser lidos enquanto estêo pela metade. A escrita pode acontecer em um arquivo temporário e depois ser renomeada.
 
 ```text
 estado.tmp -> estado.yaml
@@ -519,20 +519,20 @@ estado.tmp -> estado.yaml
 CAS significa algo como “compare and swap”. A ideia é só mudar de fase se o estado atual for exatamente o esperado.
 
 ```text
-Se phase = drafting, então mude para reviewing.
+Se phase = drafting, entêo mude para reviewing.
 ```
 
 ### 4. Lockfile + PID liveness
 
-Um lockfile impede que múltiplas execuções mexam no mesmo ciclo ao mesmo tempo. A verificação de PID confirma se o processo associado ao lock ainda está vivo.
+Um lockfile impede que múltiplas execuções mexam no mesmo ciclo ao mesmo tempo. A verificaçêo de PID confirma se o processo associado ao lock ainda está vivo.
 
 ### 5. Varredor de loops estagnados
 
-Se um loop antigo ficou abandonado, ele não deve bloquear novos ciclos para sempre. Um varredor limpa loops parados depois de um tempo, por exemplo 15 minutos.
+Se um loop antigo ficou abandonado, ele nêo deve bloquear novos ciclos para sempre. Um varredor limpa loops parados depois de um tempo, por exemplo 15 minutos.
 
-### 6. Validação de CWD
+### 6. Validaçêo de CWD
 
-CWD significa “current working directory”, ou diretório atual. Essa validação garante que o hook está rodando no projeto certo.
+CWD significa “current working directory”, ou diretório atual. Essa validaçêo garante que o hook está rodando no projeto certo.
 
 ---
 
@@ -547,7 +547,7 @@ Essas camadas de segurança evitam problemas como:
 - loop abandonado bloqueando novos ciclos;
 - hook disparando no projeto errado;
 - processo encerrando sem resumo;
-- revisão incompleta sendo tratada como concluída.
+- revisêo incompleta sendo tratada como concluída.
 
 O princípio é:
 
@@ -569,10 +569,10 @@ Depois de passar pelo Claudex, o plano tende a ficar mais forte. Ele passa a inc
 - validações;
 - decisões justificadas;
 - tratamento de erros;
-- ordem de implementação mais segura;
-- pontos de atenção antes da execução.
+- ordem de implementaçêo mais segura;
+- pontos de atençêo antes da execuçêo.
 
-O resultado não é garantia de perfeição, mas aumenta muito a chance de executar com menos retrabalho.
+O resultado nêo é garantia de perfeiçêo, mas aumenta muito a chance de executar com menos retrabalho.
 
 ---
 
@@ -601,7 +601,7 @@ Isso é muito genérico.
 
 Com Claudex, o Codex poderia questionar:
 
-- onde os eventos serão salvos?
+- onde os eventos serêo salvos?
 - como evitar perda de dados?
 - como lidar com usuários anônimos?
 - como evitar rastreamento duplicado?
@@ -624,19 +624,19 @@ Uma forma poderosa de usar o Claudex é passar arquivos existentes.
 /claudex plan construir a página Pulse usando @scope.md e @architecture.md
 ```
 
-Isso força o Claude a ler os arquivos antes de planejar. Assim, o plano não nasce só do prompt. Ele nasce a partir de documentos reais.
+Isso força o Claude a ler os arquivos antes de planejar. Assim, o plano nêo nasce só do prompt. Ele nasce a partir de documentos reais.
 
 ---
 
 ## 26. Uso para revisar planos existentes
 
-O Claudex não serve apenas para criar planos novos. Você também pode usar para revisar algo que já existe.
+O Claudex nêo serve apenas para criar planos novos. Você também pode usar para revisar algo que já existe.
 
 ```text
 /claudex review @PLAN.md
 ```
 
-Nesse caso, o Codex pode apenas auditar e comentar. Isso é útil quando você já tem um plano, mas quer uma segunda opinião técnica.
+Nesse caso, o Codex pode apenas auditar e comentar. Isso é útil quando você já tem um plano, mas quer uma segunda opiniêo técnica.
 
 ---
 
@@ -647,7 +647,7 @@ O Claudex é especialmente útil quando:
 - o projeto é complexo;
 - há risco de segurança;
 - há risco de dados;
-- a feature afeta produção;
+- a feature afeta produçêo;
 - há várias dependências;
 - o escopo está vago;
 - o plano precisa ser muito bem pensado;
@@ -656,7 +656,7 @@ O Claudex é especialmente útil quando:
 
 ---
 
-## 28. Quando talvez não valha a pena
+## 28. Quando talvez nêo valha a pena
 
 Nem tudo precisa de Claudex. Para tarefas muito pequenas, pode ser exagero.
 
@@ -667,7 +667,7 @@ Exemplos:
 - ajustar uma cor;
 - renomear uma variável;
 - criar um arquivo simples;
-- fazer uma alteração óbvia.
+- fazer uma alteraçêo óbvia.
 
 O Claudex brilha mais em tarefas com incerteza, risco ou complexidade.
 
@@ -685,7 +685,7 @@ Embora o Claudex tenha sido pensado para desenvolvimento, a lógica pode ser usa
 - planos de produto;
 - especificações técnicas;
 - arquitetura de sistemas;
-- documentação;
+- documentaçêo;
 - processos internos.
 
 A ideia é sempre a mesma:
@@ -698,7 +698,7 @@ A ideia é sempre a mesma:
 
 ---
 
-## 30. Comparação entre os conteúdos vistos
+## 30. Comparaçêo entre os conteúdos vistos
 
 ### Conteúdo visual/técnico
 
@@ -709,7 +709,7 @@ Explicava melhor a arquitetura interna:
 - o arquivo de estado;
 - o Runner Script;
 - as três personas;
-- a sumarização;
+- a sumarizaçêo;
 - as seis camadas de segurança.
 
 ### Conteúdo narrativo/prático
@@ -731,25 +731,25 @@ O conteúdo técnico é melhor para entender **como funciona por dentro**. O con
 
 ## 31. Mensagem principal
 
-> Não construa em cima de um plano fraco.
+> Nêo construa em cima de um plano fraco.
 
-Antes de executar, coloque o plano sob pressão. Faça perguntas difíceis. Procure falhas. Revise. Melhore. Só depois execute.
+Antes de executar, coloque o plano sob pressêo. Faça perguntas difíceis. Procure falhas. Revise. Melhore. Só depois execute.
 
 ---
 
-## 32. Versão curta para redes sociais
+## 32. Versêo curta para redes sociais
 
 Claudex é um comando que coloca Claude Code e Codex para planejarem juntos.
 
 Claude cria o plano. Codex critica. Claude revisa. O ciclo repete até o plano ficar forte.
 
-Em vez de usar IA só para escrever código, você usa IA para melhorar o planejamento antes da execução.
+Em vez de usar IA só para escrever código, você usa IA para melhorar o planejamento antes da execuçêo.
 
 Resultado: menos retrabalho, menos decisões frágeis e planos muito mais robustos.
 
 ---
 
-## 33. Versão estilo post explicativo
+## 33. Versêo estilo post explicativo
 
 Construir rápido é bom. Construir em cima de um plano ruim é caro.
 
@@ -762,7 +762,7 @@ Funciona assim:
 3. Claude corrige o plano.
 4. O ciclo repete por algumas rodadas.
 5. O plano é travado.
-6. A execução começa.
+6. A execuçêo começa.
 
 Cada rodada pode ter uma persona:
 
@@ -774,15 +774,15 @@ Assim, o plano é revisado por diferentes ângulos antes de virar código.
 
 ---
 
-## 34. Versão estilo apresentação
+## 34. Versêo estilo apresentaçêo
 
 ### Slide 1 — O problema
 
 Todo mundo quer construir rápido. Mas planos fracos geram retrabalho.
 
-### Slide 2 — A solução
+### Slide 2 — A soluçêo
 
-Claudex combina Claude Code + Codex para revisar planos antes da execução.
+Claudex combina Claude Code + Codex para revisar planos antes da execuçêo.
 
 ### Slide 3 — O loop
 
@@ -806,19 +806,19 @@ O runner envia o plano para o Codex e salva os achados.
 
 ### Slide 8 — Segurança
 
-Camadas de segurança evitam loops quebrados, arquivos incompletos e execução no projeto errado.
+Camadas de segurança evitam loops quebrados, arquivos incompletos e execuçêo no projeto errado.
 
 ### Slide 9 — Resultado
 
 Planos mais detalhados, robustos e seguros.
 
-### Slide 10 — Conclusão
+### Slide 10 — Conclusêo
 
-Planejar melhor reduz retrabalho. Claudex transforma revisão em parte do fluxo.
+Planejar melhor reduz retrabalho. Claudex transforma revisêo em parte do fluxo.
 
 ---
 
-## 35. Explicação simples para iniciantes
+## 35. Explicaçêo simples para iniciantes
 
 Pense no Claudex como uma equipe pequena.
 
@@ -836,21 +836,21 @@ Depois, o Claude corrige. Esse vai e volta acontece algumas vezes. No final, voc
 
 O Claudex é como revisar uma planta antes de construir uma casa.
 
-Você não chama os pedreiros imediatamente depois do primeiro desenho.
+Você nêo chama os pedreiros imediatamente depois do primeiro desenho.
 
-Antes, um engenheiro olha a estrutura. Um especialista de segurança vê os riscos. Um responsável pela operação pensa na manutenção.
+Antes, um engenheiro olha a estrutura. Um especialista de segurança vê os riscos. Um responsável pela operaçêo pensa na manutençêo.
 
-Só depois a construção começa.
+Só depois a construçêo começa.
 
 Com software é igual. O Claudex tenta revisar a planta antes da obra.
 
 ---
 
-## 37. Conclusão final
+## 37. Conclusêo final
 
 O Claudex é uma forma de transformar IA em um processo de planejamento mais sério.
 
-Ele não serve apenas para gerar respostas rápidas. Ele cria um sistema de crítica, revisão, melhoria e controle.
+Ele nêo serve apenas para gerar respostas rápidas. Ele cria um sistema de crítica, revisêo, melhoria e controle.
 
 A maior força dele está em usar modelos diferentes com papéis diferentes:
 
@@ -859,9 +859,9 @@ A maior força dele está em usar modelos diferentes com papéis diferentes:
 - Stop Hook para controlar o ciclo;
 - YAML para guardar o estado;
 - Runner Script para executar as revisões;
-- sumarização para dar clareza ao final;
+- sumarizaçêo para dar clareza ao final;
 - camadas de segurança para evitar travamentos.
 
-No fim, o Claudex não é só um comando. É uma filosofia de trabalho:
+No fim, o Claudex nêo é só um comando. É uma filosofia de trabalho:
 
 > Antes de pedir para a IA construir, peça para ela provar que o plano aguenta ser construído.

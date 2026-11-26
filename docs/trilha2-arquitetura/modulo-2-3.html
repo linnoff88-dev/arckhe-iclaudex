@@ -38,15 +38,15 @@
   <main class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
     <div class="mb-16 bg-dark-800 rounded-xl border border-dark-600 p-6"><img src="../images/runner.png" alt="Runner Script" class="w-full rounded-lg"><p class="text-center text-sm text-neutral-500 mt-4">Hook orquestra · Claude executa · Codex critica</p></div>
 
-    <section class="mb-16"><div class="flex items-center space-x-4 mb-6"><span class="flex items-center justify-center w-12 h-12 rounded-full bg-blue-500/20 text-blue-400 font-bold text-xl">1</span><h2 class="text-2xl font-bold">🎯 Função do runner</h2></div>
-      <p class="text-neutral-300 mb-6 leading-relaxed">O Runner Script é um arquivo shell que <strong class="text-blue-400">o hook escreve</strong> a cada rodada e <strong class="text-blue-400">o Claude executa</strong>. Ele é o vínculo concreto entre os dois modelos. O hook não fala diretamente com o Codex — ele prepara um script, e o Claude executa esse script.</p>
+    <section class="mb-16"><div class="flex items-center space-x-4 mb-6"><span class="flex items-center justify-center w-12 h-12 rounded-full bg-blue-500/20 text-blue-400 font-bold text-xl">1</span><h2 class="text-2xl font-bold">🎯 Funçêo do runner</h2></div>
+      <p class="text-neutral-300 mb-6 leading-relaxed">O Runner Script é um arquivo shell que <strong class="text-blue-400">o hook escreve</strong> a cada rodada e <strong class="text-blue-400">o Claude executa</strong>. Ele é o vínculo concreto entre os dois modelos. O hook nêo fala diretamente com o Codex — ele prepara um script, e o Claude executa esse script.</p>
       <div class="bg-blue-900/20 rounded-xl border border-blue-500/30 p-6 mb-6">
 <pre class="code-block"><span class="c-comment">.claude/claudex/runner.sh (gerado para rodada 2)</span>
 <span class="c-key">#!/bin/bash</span>
 codex exec --persona <span class="c-str">"security"</span> &lt;&lt; 'EOF'
-Faça uma revisão adversarial do PLAN.md.
+Faça uma revisêo adversarial do PLAN.md.
 Foco: condições de corrida, perda de dados,
-autenticação fraca. Severidade: alto/médio/baixo.
+autenticaçêo fraca. Severidade: alto/médio/baixo.
 EOF</pre>
         <p class="text-neutral-300 mt-3 text-sm">É um script auto-contido. Pode ser executado fora do Claude pra testar.</p>
       </div>
@@ -70,7 +70,7 @@ falta de observabilidade, deploy arriscado."</pre>
     </section>
 
     <section class="mb-16"><div class="flex items-center space-x-4 mb-6"><span class="flex items-center justify-center w-12 h-12 rounded-full bg-blue-500/20 text-blue-400 font-bold text-xl">3</span><h2 class="text-2xl font-bold">📺 Streaming no terminal</h2></div>
-      <p class="text-neutral-300 mb-6 leading-relaxed">Enquanto o Codex revisa, sua saída <strong class="text-blue-400">aparece em tempo real</strong> no terminal do Claude Code. Isso é importante: você vê o ciclo trabalhando, não fica olhando uma tela parada por 2 minutos sem feedback.</p>
+      <p class="text-neutral-300 mb-6 leading-relaxed">Enquanto o Codex revisa, sua saída <strong class="text-blue-400">aparece em tempo real</strong> no terminal do Claude Code. Isso é importante: você vê o ciclo trabalhando, nêo fica olhando uma tela parada por 2 minutos sem feedback.</p>
       <div class="bg-blue-900/20 rounded-xl border border-blue-500/30 p-6 mb-6">
 <pre class="code-block">$ Executando runner.sh (rodada 2)...
 [codex] Lendo PLAN.md... ✓
@@ -82,13 +82,13 @@ $ Done.</pre>
       </div>
     </section>
 
-    <section class="mb-16"><div class="flex items-center space-x-4 mb-6"><span class="flex items-center justify-center w-12 h-12 rounded-full bg-blue-500/20 text-blue-400 font-bold text-xl">4</span><h2 class="text-2xl font-bold">📄 Geração dos findings.md</h2></div>
-      <p class="text-neutral-300 mb-6 leading-relaxed">A saída do Codex é <strong class="text-blue-400">salva em arquivo</strong> — não fica só no buffer do terminal. Cada rodada gera <code>findings-round-N.md</code> separado. Isso permite revisar qualquer rodada depois, comparar achados entre rodadas, e auditar o ciclo após o fato.</p>
+    <section class="mb-16"><div class="flex items-center space-x-4 mb-6"><span class="flex items-center justify-center w-12 h-12 rounded-full bg-blue-500/20 text-blue-400 font-bold text-xl">4</span><h2 class="text-2xl font-bold">📄 Geraçêo dos findings.md</h2></div>
+      <p class="text-neutral-300 mb-6 leading-relaxed">A saída do Codex é <strong class="text-blue-400">salva em arquivo</strong> — nêo fica só no buffer do terminal. Cada rodada gera <code>findings-round-N.md</code> separado. Isso permite revisar qualquer rodada depois, comparar achados entre rodadas, e auditar o ciclo após o fato.</p>
       <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
         <div class="bg-dark-800 rounded-xl border border-dark-600 p-5"><h4 class="font-semibold mb-2">findings-round-1.md</h4><p class="text-neutral-400 text-sm">Achados do Engenheiro Sênior</p></div>
         <div class="bg-dark-800 rounded-xl border border-dark-600 p-5"><h4 class="font-semibold mb-2">findings-round-2.md</h4><p class="text-neutral-400 text-sm">Achados de Segurança</p></div>
         <div class="bg-dark-800 rounded-xl border border-dark-600 p-5"><h4 class="font-semibold mb-2">findings-round-3.md</h4><p class="text-neutral-400 text-sm">Achados de Ops/SRE</p></div>
-        <div class="bg-dark-800 rounded-xl border border-dark-600 p-5"><h4 class="font-semibold mb-2">log.txt</h4><p class="text-neutral-400 text-sm">Log do hook (cada decisão)</p></div>
+        <div class="bg-dark-800 rounded-xl border border-dark-600 p-5"><h4 class="font-semibold mb-2">log.txt</h4><p class="text-neutral-400 text-sm">Log do hook (cada decisêo)</p></div>
       </div>
     </section>
 
@@ -97,7 +97,7 @@ $ Done.</pre>
       <ul class="space-y-2 text-neutral-300 mb-6">
         <li>• <strong class="text-blue-400">Ler o runner.sh</strong> da última rodada e ver o prompt exato que foi enviado</li>
         <li>• <strong class="text-blue-400">Re-executar manualmente</strong> pra reproduzir um achado</li>
-        <li>• <strong class="text-blue-400">Comparar prompts</strong> entre rodadas (essa é a chave da rotação de personas)</li>
+        <li>• <strong class="text-blue-400">Comparar prompts</strong> entre rodadas (essa é a chave da rotaçêo de personas)</li>
         <li>• <strong class="text-blue-400">Auditar custo</strong> contando tokens em cada arquivo gerado</li>
       </ul>
       <div class="bg-primary/10 rounded-xl border border-primary/40 p-6"><h3 class="text-lg font-semibold text-primary mb-3">💡 Para debug</h3><p class="text-neutral-300">Se uma rodada deu achado estranho, abra o runner.sh dela. O prompt está ali, em texto puro. Você consegue entender o que o Codex viu — e por quê.</p></div>
