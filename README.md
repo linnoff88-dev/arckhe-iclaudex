@@ -15,7 +15,7 @@
 
 <p align="center">
   <a href="https://github.com/linnoff88-dev/iclaudex"><img src="https://img.shields.io/badge/Source-GitHub-181717?style=for-the-badge&logo=github&logoColor=white" alt="GitHub"/></a>
-  <a href="https://github.com/linnoff88-dev/iclaudex/blob/main/LICENSE"><img src="https://img.shields.io/badge/LicenêÂ§a-MIT-3DA639?style=for-the-badge" alt="MIT"/></a>
+  <a href="https://github.com/linnoff88-dev/arckhe-iclaudex/blob/main/LICENSE"><img src="https://img.shields.io/badge/LicenêÂ§a-MIT-3DA639?style=for-the-badge" alt="MIT"/></a>
 </p>
 
 ---
@@ -154,8 +154,8 @@ Depois que reportar verde, adicione o plugin ao seu projeto:
 # dentro da raiz do seu projeto, em uma sessêÂ£o Claude Code:
 
 <div align="center">
-  <img src="capa/logo.svg" alt="Arckhé AI" height="48" />
-  <p><strong>Arckhé AI</strong></p>
+  <img src="capa/logo.svg" alt="ARCKHÉ AI" height="48" />
+  <p><strong>ARCKHÉ AI</strong></p>
 </div>
 
 cp -r ~/claudex .claude/plugins/claudex
@@ -329,6 +329,6 @@ MIT. Veja [`LICENSE`](LICENSE).
 ---
 
 <div align="center">
-  <img src="capa/logo.svg" alt="Arckhé AI" height="32" />
-  <p><strong>Arckhé AI</strong></p>
+  <img src="capa/logo.svg" alt="ARCKHÉ AI" height="32" />
+  <p><strong>ARCKHÉ AI</strong></p>
 </div>
