@@ -1,13 +1,35 @@
-<!DOCTYPE html>
-<html lang="pt-BR" class="dark">
-<head>
-<link rel="icon" href="/capa/favicon.ico" type="image/x-icon">
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Módulo 1.1 — O problema dos planos fracos | iClaudex</title>
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    tailwind.config = {
+<!DOCTYPE html> <html lang="pt-BR" class="dark"> <head> <script> (function () {
+    try {
+      var html = document.documentElement;
+      var DEF = { theme: 'papel', font: 'serif', fontScale: 100, lineWidth: 66 };
+      var p = clone(DEF);
+      function clone(o) { var r = {}; for (var x in o) r[x] = o[x]; return r; }
+      try {
+        var raw = localStorage.getItem('arckhe.prefs');
+        if (raw) {
+          var parsed = JSON.parse(raw);
+          if (parsed && typeof parsed === 'object') {
+            for (var k in DEF) if (parsed[k] != null) p[k] = parsed[k];
+          }
+        }
+      } catch (e) { p = clone(DEF); }
+      var THEMES = { 'papel': { attr: 'papel', cs: 'light' }, 'sepia': { attr: 'sepia', cs: 'light' }, 'escuro': { attr: 'escuro', cs: 'dark' }, 'dark': { attr: 'escuro', cs: 'dark' } };
+      var t = THEMES[p.theme] || THEMES['papel'];
+      html.setAttribute('data-theme', t.attr);
+      html.style.colorScheme = t.cs;
+      var font = (p.font === 'sans' || p.font === 'hyperlegible') ? p.font : 'serif';
+      html.setAttribute('data-font', font);
+      var s = html.style;
+      var scale = (+p.fontScale || 100);
+      s.setProperty('--fontscale', scale + '%');
+      html.setAttribute('data-fontscale', String(scale));
+      var lw = (+p.lineWidth || 66);
+      s.setProperty('--measure', lw + 'ch');
+      html.setAttribute('data-line-width', lw <= 62 ? 'estreito' : (lw >= 70 ? 'largo' : 'medio'));
+    } catch (err) {
+      try { document.documentElement.setAttribute('data-theme', 'papel'); document.documentElement.style.colorScheme = 'light'; } catch (e) {}
+    }
+  })(); </script> <link rel="icon" href="/capa/favicon.ico" type="image/x-icon"> <meta charset="UTF-8"> <meta name="viewport" content="width=device-width,initial-scale=1"> <title>Módulo 1.1 — O problema dos planos fracos | iClaudex</title> <script src="https://cdn.tailwindcss.com"></script> <script> tailwind.config = {
       darkMode: 'class',
       theme: {
         extend: {
@@ -17,472 +39,14 @@
           }
         }
       }
-    }
-  </script>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <style>
-    body { font-family: 'Inter', sans-serif; }
-    .dark body { background-color: #111827; }
-
-    html:not(.dark) body { background-color: #f8fafc; }
-    html:not(.dark) .bg-dark-900 { background-color: #ffffff; }
-    html:not(.dark) .bg-dark-800 { background-color: #f9fafb; }
-    html:not(.dark) .bg-dark-700 { background-color: #f3f4f6; }
-    html:not(.dark) .bg-dark-600 { background-color: #e5e7eb; }
-    html:not(.dark) .text-neutral-100 { color: #111827; }
-    html:not(.dark) .text-neutral-300 { color: #4b5563; }
-    html:not(.dark) .text-neutral-400 { color: #6b7280; }
-    html:not(.dark) .text-neutral-500 { color: #9ca3af; }
-    html:not(.dark) .border-dark-600 { border-color: #d1d5db; }
-    html:not(.dark) .border-dark-700 { border-color: #e5e7eb; }
-
-    html:not(.dark) .text-teal-400 { color: #0d9488; }
-    html:not(.dark) .bg-teal-500\/20 { background-color: rgba(13, 148, 136, 0.12); }
-    html:not(.dark) .bg-teal-500\/10 { background-color: rgba(13, 148, 136, 0.08); }
-    html:not(.dark) .border-teal-500\/30 { border-color: rgba(13, 148, 136, 0.25); }
-    html:not(.dark) .hover\:bg-teal-500\/30:hover { background-color: rgba(13, 148, 136, 0.18); }
-    html:not(.dark) .hover\:text-teal-400:hover { color: #0d9488; }
-    html:not(.dark) .hover\:bg-teal-500\/10:hover { background-color: rgba(13, 148, 136, 0.08); }
-
-    html:not(.dark) .hover\:text-blue-400:hover { color: #2563eb; }
-    html:not(.dark) .hover\:bg-blue-500\/10:hover { background-color: rgba(37, 99, 235, 0.08); }
-    html:not(.dark) .hover\:text-purple-400:hover { color: #7c3aed; }
-    html:not(.dark) .hover\:bg-purple-500\/10:hover { background-color: rgba(124, 58, 237, 0.08); }
-    html:not(.dark) .hover\:text-amber-400:hover { color: #6C67BD; }
-    html:not(.dark) .hover\:bg-amber-500\/10:hover { background-color: rgba(217, 119, 6, 0.08); }
-
-    html:not(.dark) [class*="bg-gradient-to"] { background-image: none !important; }
-
-    html:not(.dark) .text-primary { color: #6C67BD; }
-    html:not(.dark) .bg-primary\/10 { background-color: rgba(108, 103, 189, 0.12); }
-    html:not(.dark) .border-primary\/40 { border-color: rgba(108, 103, 189, 0.35); }
-    html:not(.dark) .border-primary\/30 { border-color: rgba(161, 98, 7, 0.2); }
-    html:not(.dark) .text-sky-400 { color: #697B93; }
-    html:not(.dark) .text-yellow-400 { color: #6C67BD; }
-    html:not(.dark) .hover\:text-sky-300:hover { color: #697B93; }
-    html:not(.dark) .hover\:text-yellow-300:hover { color: #6C67BD; }
-
-    html:not(.dark) .text-red-400 { color: #b91c1c; }
-    html:not(.dark) .bg-red-900\/20 { background-color: rgba(185, 28, 28, 0.08); }
-    html:not(.dark) .border-red-500\/30 { border-color: rgba(185, 28, 28, 0.25); }
-
-    html:not(.dark) .text-blue-400 { color: #2563eb; }
-    html:not(.dark) .bg-blue-900\/20 { background-color: rgba(37, 99, 235, 0.08); }
-    html:not(.dark) .border-blue-500\/30 { border-color: rgba(37, 99, 235, 0.25); }
-
-    html:not(.dark) .bg-dark-900\/95 { background-color: rgba(255, 255, 255, 0.95); }
-
-    pre.code-block { background-color: #0a0f1a; border: 1px solid #1f2937; border-radius: 0.5rem; padding: 1rem; overflow-x: auto; font-family: 'Courier New', monospace; font-size: 0.85rem; line-height: 1.5; }
-    html:not(.dark) pre.code-block { background-color: #f3f4f6; border-color: #d1d5db; color: #111827; }
-    .code-block .c-comment { color: #6b7280; }
-    .code-block .c-key { color: #2dd4bf; }
-    .code-block .c-str { color: #AA85B1; }
-    html:not(.dark) .code-block .c-comment { color: #6b7280; }
-    html:not(.dark) .code-block .c-key { color: #0d9488; }
-    html:not(.dark) .code-block .c-str { color: #6C67BD; }
-  
-/* === ARCKHÉ Responsive === */
-@media (max-width: 768px) {
-    body { font-size: 15px; }
-    .wrap, .container, .maxw { padding: 0 1rem; }
-    h1 { font-size: 1.8rem; }
-    h2 { font-size: 1.4rem; }
-    h3 { font-size: 1.2rem; }
-    .grid, .cols { grid-template-columns: 1fr; }
-    .nav, .menu { flex-wrap: wrap; }
-    .btn, .cta { width: 100%; text-align: center; }
-    .hero, .banner { padding: 2rem 1rem; }
-    table { display: block; overflow-x: auto; }
-    pre { font-size: 0.8rem; overflow-x: auto; }
-    img, video { max-width: 100%; height: auto; }
-}
-@media (max-width: 480px) {
-    body { font-size: 14px; }
-    h1 { font-size: 1.5rem; }
-    h2 { font-size: 1.2rem; }
-    .grid, .cols { grid-template-columns: 1fr; }
-    .btn, .cta { padding: 0.7rem 1rem; }
-}
-@media (min-width: 1200px) {
-    .wrap, .container { max-width: 1100px; margin: 0 auto; }
-}
-/* Viewport meta (se não existir) */
-
-</style>
-</head>
-<body class="bg-dark-900 text-neutral-100 min-h-screen">
-
-  <nav class="sticky top-0 z-50 bg-dark-900/95 backdrop-blur-sm border-b border-dark-600">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="flex justify-between items-center h-14">
-        <div class="flex items-center space-x-4">
-          <a href="../index.html" class="flex items-center space-x-2 text-yellow-400 hover:text-yellow-300">
-            <span class="text-2xl">🤖</span>
-            <span class="font-bold text-lg hidden sm:inline">iClaudex</span>
-          </a>
-          <span class="text-neutral-600">|</span>
-          <a href="https://linnoff88-dev.github.io/arckhe-ai/" target="_blank" class="text-sky-400 hover:text-sky-300 text-sm font-medium">ARCKHÉ AI</a>
-        </div>
-        <div class="flex items-center space-x-1 sm:space-x-2">
-          <a href="index.html" class="px-2 py-1.5 rounded-lg text-sm font-semibold text-teal-400 bg-teal-500/10">
-            <span class="sm:hidden">T1</span><span class="hidden sm:inline">Fundamentos</span>
-          </a>
-          <a href="../trilha2-arquitetura/index.html" class="px-2 py-1.5 rounded-lg text-sm font-semibold text-neutral-400 hover:text-blue-400 hover:bg-blue-500/10 transition-colors">
-            <span class="sm:hidden">T2</span><span class="hidden sm:inline">Arquitetura</span>
-          </a>
-          <a href="../trilha3-uso/index.html" class="px-2 py-1.5 rounded-lg text-sm font-semibold text-neutral-400 hover:text-purple-400 hover:bg-purple-500/10 transition-colors">
-            <span class="sm:hidden">T3</span><span class="hidden sm:inline">Uso</span>
-          </a>
-          <a href="../trilha4-avancado/index.html" class="px-2 py-1.5 rounded-lg text-sm font-semibold text-neutral-400 hover:text-amber-400 hover:bg-amber-500/10 transition-colors">
-            <span class="sm:hidden">T4</span><span class="hidden sm:inline">Avançado</span>
-          </a>
-          <button id="theme-toggle" class="p-2 rounded-lg bg-dark-700 hover:bg-dark-600 transition-colors ml-2">
-            <svg id="theme-toggle-dark-icon" class="hidden w-5 h-5 text-neutral-300" fill="currentColor" viewBox="0 0 20 20"><path d="M17.293 13.293A8 8 0 016.707 2.707a8.001 8.001 0 1010.586 10.586z"></path></svg>
-            <svg id="theme-toggle-light-icon" class="hidden w-5 h-5 text-neutral-300" fill="currentColor" viewBox="0 0 20 20"><path d="M10 2a1 1 0 011 1v1a1 1 0 11-2 0V3a1 1 0 011-1zm4 8a4 4 0 11-8 0 4 4 0 018 0zm-.464 4.95l.707.707a1 1 0 001.414-1.414l-.707-.707a1 1 0 00-1.414 1.414zm2.12-10.607a1 1 0 010 1.414l-.706.707a1 1 0 11-1.414-1.414l.707-.707a1 1 0 011.414 0zM17 11a1 1 0 100-2h-1a1 1 0 100 2h1zm-7 4a1 1 0 011 1v1a1 1 0 11-2 0v-1a1 1 0 011-1zM5.05 6.464A1 1 0 106.465 5.05l-.708-.707a1 1 0 00-1.414 1.414l.707.707zm1.414 8.486l-.707.707a1 1 0 01-1.414-1.414l.707-.707a1 1 0 011.414 1.414zM4 11a1 1 0 100-2H3a1 1 0 000 2h1z" fill-rule="evenodd" clip-rule="evenodd"></path></svg>
-          </button>
-        </div>
-      </div>
-    </div>
-  </nav>
-
-  <!-- BREADCRUMB -->
-  <nav class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
-    <div class="flex items-center space-x-2 text-sm text-neutral-400">
-      <a href="../index.html" class="hover:text-teal-400">Início</a>
-      <span>/</span>
-      <a href="index.html" class="hover:text-teal-400">Fundamentos</a>
-      <span>/</span>
-      <span class="text-teal-400">Módulo 1.1</span>
-    </div>
-  </nav>
-
-  <!-- HEADER -->
-  <header class="bg-gradient-to-br from-teal-900/30 via-dark-800 to-dark-800 py-12 border-b border-dark-600">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-      <span class="inline-block px-3 py-1 bg-teal-500/20 text-teal-400 text-xs font-semibold rounded-full mb-4">MÓDULO 1.1</span>
-      <h1 class="text-3xl sm:text-4xl font-bold mb-4">🚫 O problema dos planos fracos</h1>
-      <p class="text-lg text-neutral-400 max-w-3xl">
-        Antes de entender o Claudex, é preciso entender o vácuo que ele preenche. Este módulo
-        mostra por que planos fracos custam caro — e por que IA piorou o problema antes de
-        oferecer a soluçêo.
-      </p>
-      <div class="grid grid-cols-4 gap-4 mt-8 max-w-2xl">
-        <div class="bg-dark-800/50 rounded-lg p-3 border border-dark-600"><div class="text-xl font-bold text-teal-400">6</div><div class="text-xs text-neutral-400">Tópicos</div></div>
-        <div class="bg-dark-800/50 rounded-lg p-3 border border-dark-600"><div class="text-xl font-bold text-teal-400">~6</div><div class="text-xs text-neutral-400">Minutos</div></div>
-        <div class="bg-dark-800/50 rounded-lg p-3 border border-dark-600"><div class="text-xl font-bold text-teal-400">Iniciante</div><div class="text-xs text-neutral-400">Nível</div></div>
-        <div class="bg-dark-800/50 rounded-lg p-3 border border-dark-600"><div class="text-xl font-bold text-teal-400">Conceito</div><div class="text-xs text-neutral-400">Tipo</div></div>
-      </div>
-    </div>
-  </header>
-
-  <main class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
-
-    <!-- TOPICO 1 -->
-    <section id="topico-1" class="mb-16">
-      <div class="flex items-center space-x-4 mb-6">
-        <span class="flex items-center justify-center w-12 h-12 rounded-full bg-teal-500/20 text-teal-400 font-bold text-xl">1</span>
-        <h2 class="text-2xl font-bold">⚡ IA constrói rápido demais</h2>
-      </div>
-
-      <p class="text-neutral-300 mb-6 leading-relaxed">
-        A IA escreve mil linhas de código no tempo em que você lê três. Parece um superpoder, mas
-        cria uma <strong class="text-teal-400">ilusêo perigosa de progresso</strong>: confunde
-        velocidade de digitaçêo com profundidade de pensamento. O plano por trás daquele código
-        nem sequer foi questionado.
-      </p>
-
-      <div class="bg-gradient-to-br from-teal-900/30 to-dark-800 rounded-xl border border-teal-500/30 p-6 mb-6">
-        <h3 class="text-lg font-semibold text-teal-400 mb-4 flex items-center"><span class="mr-2">🎯</span> O conceito central</h3>
-        <p class="text-neutral-300 mb-4">
-          Quando você pede <em>"adicione expiraçêo a links curtos"</em> e a IA cospe 200 linhas em
-          15 segundos, é tentador aceitar. Mas o que ela acabou de fazer foi:
-        </p>
-        <ul class="space-y-2 text-neutral-300">
-          <li class="flex items-start space-x-2"><span class="text-teal-400 mt-1">•</span><span>Escolher um esquema de armazenamento sem perguntar nada</span></li>
-          <li class="flex items-start space-x-2"><span class="text-teal-400 mt-1">•</span><span>Decidir o formato da data de expiraçêo sem checar o resto do sistema</span></li>
-          <li class="flex items-start space-x-2"><span class="text-teal-400 mt-1">•</span><span>Ignorar como links já expirados se comportam em cache</span></li>
-          <li class="flex items-start space-x-2"><span class="text-teal-400 mt-1">•</span><span>Nêo pensar em rollback nem em métricas</span></li>
-        </ul>
-      </div>
-
-      <div class="bg-blue-900/20 rounded-xl border border-blue-500/30 p-6 mb-6">
-        <h3 class="text-lg font-semibold text-blue-400 mb-4 flex items-center"><span class="mr-2">📊</span> Exemplo prático: o teste dos 15 segundos</h3>
-        <p class="text-neutral-300 mb-3">Cronometre. Peça à IA o seguinte numa conversa nova:</p>
-<pre class="code-block"><span class="c-comment"># Pedido típico</span>
-"Crie um sistema de notificações por email para nossa app."</pre>
-        <p class="text-neutral-300 mt-3 mb-2">Em geral, a IA entrega rápido. Mas observe o que ela <strong>nêo</strong> perguntou:</p>
-        <ul class="space-y-1 text-neutral-300 text-sm">
-          <li>• Qual provedor SMTP? (SendGrid, SES, Postmark, próprio?)</li>
-          <li>• O que fazer se o envio falhar? (Retry? DLQ? Silenciar?)</li>
-          <li>• Templates editáveis ou hardcoded?</li>
-          <li>• Como respeitar opt-out de usuários?</li>
-          <li>• Limite de taxa por usuário?</li>
-        </ul>
-        <p class="text-neutral-300 mt-3">A IA deu uma resposta — mas nêo <em>a</em> resposta para o seu sistema.</p>
-      </div>
-
-      <div class="bg-primary/10 rounded-xl border border-primary/40 p-6 mb-6">
-        <h3 class="text-lg font-semibold text-primary mb-3 flex items-center"><span class="mr-2">💡</span> Dica prática</h3>
-        <p class="text-neutral-300">
-          Se a IA respondeu com código antes de fazer pelo menos 3 perguntas sobre o seu contexto,
-          o plano por trás é fraco. Nêo é falha da IA — é falha do processo. O Claudex existe pra
-          forçar essas perguntas antes do código.
-        </p>
-      </div>
-    </section>
-
-    <!-- TOPICO 2 -->
-    <section id="topico-2" class="mb-16">
-      <div class="flex items-center space-x-4 mb-6">
-        <span class="flex items-center justify-center w-12 h-12 rounded-full bg-teal-500/20 text-teal-400 font-bold text-xl">2</span>
-        <h2 class="text-2xl font-bold">💸 O custo do retrabalho</h2>
-      </div>
-
-      <p class="text-neutral-300 mb-6 leading-relaxed">
-        Toda decisêo fraca no plano vira <strong class="text-teal-400">correçêo dispendiosa na implementaçêo</strong>.
-        E quanto mais tarde você descobre, mais caro fica consertar — porque já tem código,
-        testes, integrações e às vezes dados em produçêo amarrados àquela decisêo.
-      </p>
-
-      <div class="bg-blue-900/20 rounded-xl border border-blue-500/30 p-6 mb-6">
-        <h3 class="text-lg font-semibold text-blue-400 mb-4 flex items-center"><span class="mr-2">📈</span> A curva clássica do custo de defeito</h3>
-        <p class="text-neutral-300 mb-3">Pesquisa do IBM Systems Sciences Institute (clássica em engenharia de software):</p>
-        <ul class="space-y-2 text-neutral-300">
-          <li>• Defeito encontrado no <strong>desenho/plano</strong>: 1× o custo</li>
-          <li>• Defeito encontrado durante o <strong>desenvolvimento</strong>: 6.5× o custo</li>
-          <li>• Defeito encontrado em <strong>QA/teste</strong>: 15× o custo</li>
-          <li>• Defeito encontrado em <strong>produçêo</strong>: 100× o custo</li>
-        </ul>
-        <p class="text-neutral-300 mt-3 text-sm italic">Cada hora investida no plano economiza dezenas de horas depois.</p>
-      </div>
-
-      <div class="bg-gradient-to-br from-teal-900/30 to-dark-800 rounded-xl border border-teal-500/30 p-6 mb-6">
-        <h3 class="text-lg font-semibold text-teal-400 mb-4 flex items-center"><span class="mr-2">📚</span> Exemplo real: a feature de expiraçêo</h3>
-        <p class="text-neutral-300 mb-4">
-          Imagine que o time aceitou o plano superficial: "adicionar campo <code class="text-teal-400">expires_at</code>
-          na tabela de links". Implementa em 2 horas. Tudo lindo.
-        </p>
-        <div class="space-y-3 text-neutral-300 text-sm">
-          <p><strong class="text-teal-400">Semana 1:</strong> Cliente reclama que link continua funcionando depois de expirar. Investiga. Cache CDN nêo respeita expiraçêo. <strong>+1 dia</strong>.</p>
-          <p><strong class="text-teal-400">Semana 2:</strong> Outro cliente: "preciso renovar a expiraçêo sem trocar a URL". Plano nêo previu. Migration nova. <strong>+2 dias</strong>.</p>
-          <p><strong class="text-teal-400">Semana 3:</strong> Suporte recebe tickets de "link sumiu". Nêo há job de soft-delete; links expirados continuam ocupando índice. <strong>+3 dias</strong>.</p>
-          <p><strong class="text-teal-400">Mês 2:</strong> Compliance pergunta sobre LGPD: links expirados precisam ser purgados em N dias? Nêo há política. <strong>+1 semana</strong>.</p>
-        </div>
-        <p class="text-neutral-300 mt-4">
-          Total: <strong class="text-red-400">~2 semanas de retrabalho</strong> que um plano com 30 minutos a mais teria capturado.
-        </p>
-      </div>
-    </section>
-
-    <!-- TOPICO 3 -->
-    <section id="topico-3" class="mb-16">
-      <div class="flex items-center space-x-4 mb-6">
-        <span class="flex items-center justify-center w-12 h-12 rounded-full bg-teal-500/20 text-teal-400 font-bold text-xl">3</span>
-        <h2 class="text-2xl font-bold">🪤 Decisões frágeis e premissas quebradas</h2>
-      </div>
-
-      <p class="text-neutral-300 mb-6 leading-relaxed">
-        Toda decisêo técnica carrega <strong class="text-teal-400">premissas implícitas</strong>:
-        coisas que o autor do plano assumiu como verdade sem perceber. Quando uma dessas premissas
-        é falsa, o plano nêo falha em um lugar — desaba inteiro, em cascata.
-      </p>
-
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
-        <div class="bg-red-900/20 rounded-xl border border-red-500/30 p-6">
-          <h4 class="font-bold text-red-400 mb-4">✗ Premissa quebrada</h4>
-          <p class="text-neutral-300 text-sm mb-3"><em>"Vamos chamar a API do parceiro de forma síncrona durante o checkout."</em></p>
-          <p class="text-neutral-300 text-sm">Premissa implícita: a API do parceiro responde rápido. Quando ela cai ou demora 30s, o checkout inteiro trava — e a perda de receita é proporcional.</p>
-        </div>
-        <div class="bg-teal-500/10 rounded-xl border border-teal-500/30 p-6">
-          <h4 class="font-bold text-teal-400 mb-4">✓ Premissa nomeada</h4>
-          <p class="text-neutral-300 text-sm mb-3"><em>"Assumimos disponibilidade de 99% da API parceira. Se cair: fila assíncrona com retry."</em></p>
-          <p class="text-neutral-300 text-sm">A premissa virou contrato visível. Se ela falhar, o plano tem uma resposta. O Codex força esse tipo de explicitaçêo.</p>
-        </div>
-      </div>
-
-      <div class="bg-gradient-to-br from-teal-900/30 to-dark-800 rounded-xl border border-teal-500/30 p-6 mb-6">
-        <h3 class="text-lg font-semibold text-teal-400 mb-4 flex items-center"><span class="mr-2">🔍</span> Como identificar premissas implícitas</h3>
-        <p class="text-neutral-300 mb-3">Leia o plano e pergunte para cada decisêo técnica:</p>
-        <ul class="space-y-2 text-neutral-300">
-          <li class="flex items-start space-x-2"><span class="text-teal-400 mt-1">1.</span><span><strong>"O que precisa ser verdade pra isso funcionar?"</strong> — É uma premissa.</span></li>
-          <li class="flex items-start space-x-2"><span class="text-teal-400 mt-1">2.</span><span><strong>"O que acontece se essa coisa nêo for verdade?"</strong> — É o risco.</span></li>
-          <li class="flex items-start space-x-2"><span class="text-teal-400 mt-1">3.</span><span><strong>"Como saberíamos se ela parou de ser verdade?"</strong> — É a observabilidade.</span></li>
-        </ul>
-        <p class="text-neutral-300 mt-3 text-sm">Se as 3 nêo estêo escritas no plano, ele tem premissas frágeis.</p>
-      </div>
-    </section>
-
-    <!-- TOPICO 4 -->
-    <section id="topico-4" class="mb-16">
-      <div class="flex items-center space-x-4 mb-6">
-        <span class="flex items-center justify-center w-12 h-12 rounded-full bg-teal-500/20 text-teal-400 font-bold text-xl">4</span>
-        <h2 class="text-2xl font-bold">⚠️ Riscos ignorados</h2>
-      </div>
-
-      <p class="text-neutral-300 mb-6 leading-relaxed">
-        Plano fraco trata risco como <strong class="text-teal-400">categoria opcional</strong>.
-        "A gente vê isso depois." Mas riscos nêo vistos nêo somem — eles aparecem em produçêo,
-        no horário em que ninguém quer trabalhar, no cliente que nêo tolera erro.
-      </p>
-
-      <div class="bg-red-900/20 rounded-xl border border-red-500/30 p-6 mb-6">
-        <h3 class="text-lg font-semibold text-red-400 mb-3 flex items-center"><span class="mr-2">🚨</span> Os 4 riscos que sempre ficam de fora</h3>
-        <ul class="space-y-3 text-neutral-300">
-          <li><strong class="text-red-400">1. Concorrência:</strong> dois usuários fazendo a mesma operaçêo ao mesmo tempo. Plano fraco assume serial.</li>
-          <li><strong class="text-red-400">2. Migraçêo de dados:</strong> o que acontece com dados antigos quando o esquema muda? Backfill? Read fallback?</li>
-          <li><strong class="text-red-400">3. Rollback:</strong> se a feature precisar ser desligada às 3h da manhê, é uma flag, um deploy reverso, ou perdemos dados?</li>
-          <li><strong class="text-red-400">4. Observabilidade:</strong> sem métricas e logs específicos, o problema só aparece quando o cliente reclama.</li>
-        </ul>
-      </div>
-
-      <div class="bg-blue-900/20 rounded-xl border border-blue-500/30 p-6 mb-6">
-        <h3 class="text-lg font-semibold text-blue-400 mb-4 flex items-center"><span class="mr-2">📋</span> Exemplo: PLAN.md sem riscos</h3>
-        <p class="text-neutral-300 mb-3">Veja o que um plano fraco escreve sobre uma feature de "notificações por email":</p>
-<pre class="code-block"><span class="c-comment"># PLAN.md (versêo fraca)</span>
+    } </script> <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Atkinson+Hyperlegible&display=swap" rel="stylesheet"> <style>body{font-family:Inter,sans-serif}.dark body{background-color:#111827}html:not(.dark) body{background-color:#f8fafc}html:not(.dark) .bg-dark-900{background-color:#fff}html:not(.dark) .bg-dark-800{background-color:#f9fafb}html:not(.dark) .bg-dark-700{background-color:#f3f4f6}html:not(.dark) .bg-dark-600{background-color:#e5e7eb}html:not(.dark) .text-neutral-100{color:#111827}html:not(.dark) .text-neutral-300{color:#4b5563}html:not(.dark) .text-neutral-400{color:#6b7280}html:not(.dark) .text-neutral-500{color:#9ca3af}html:not(.dark) .border-dark-600{border-color:#d1d5db}html:not(.dark) .border-dark-700{border-color:#e5e7eb}html:not(.dark) .text-teal-400{color:#0d9488}html:not(.dark) .bg-teal-500\/20{background-color:rgba(13,148,136,.12)}html:not(.dark) .bg-teal-500\/10{background-color:rgba(13,148,136,.08)}html:not(.dark) .border-teal-500\/30{border-color:rgba(13,148,136,.25)}html:not(.dark) .hover\:bg-teal-500\/30:hover{background-color:rgba(13,148,136,.18)}html:not(.dark) .hover\:text-teal-400:hover{color:#0d9488}html:not(.dark) .hover\:bg-teal-500\/10:hover{background-color:rgba(13,148,136,.08)}html:not(.dark) .hover\:text-blue-400:hover{color:#2563eb}html:not(.dark) .hover\:bg-blue-500\/10:hover{background-color:rgba(37,99,235,.08)}html:not(.dark) .hover\:text-purple-400:hover{color:#7c3aed}html:not(.dark) .hover\:bg-purple-500\/10:hover{background-color:rgba(124,58,237,.08)}html:not(.dark) .hover\:text-amber-400:hover{color:#6c67bd}html:not(.dark) .hover\:bg-amber-500\/10:hover{background-color:rgba(217,119,6,.08)}html:not(.dark) [class*=bg-gradient-to]{background-image:none!important}html:not(.dark) .text-primary{color:#6c67bd}html:not(.dark) .bg-primary\/10{background-color:rgba(108,103,189,.12)}html:not(.dark) .border-primary\/40{border-color:rgba(108,103,189,.35)}html:not(.dark) .border-primary\/30{border-color:rgba(161,98,7,.2)}html:not(.dark) .text-sky-400{color:#697b93}html:not(.dark) .text-yellow-400{color:#6c67bd}html:not(.dark) .hover\:text-sky-300:hover{color:#697b93}html:not(.dark) .hover\:text-yellow-300:hover{color:#6c67bd}html:not(.dark) .text-red-400{color:#b91c1c}html:not(.dark) .bg-red-900\/20{background-color:rgba(185,28,28,.08)}html:not(.dark) .border-red-500\/30{border-color:rgba(185,28,28,.25)}html:not(.dark) .text-blue-400{color:#2563eb}html:not(.dark) .bg-blue-900\/20{background-color:rgba(37,99,235,.08)}html:not(.dark) .border-blue-500\/30{border-color:rgba(37,99,235,.25)}html:not(.dark) .bg-dark-900\/95{background-color:rgba(255,255,255,.95)}pre.code-block{background-color:#0a0f1a;border:1px solid #1f2937;border-radius:.5rem;padding:1rem;overflow-x:auto;font-family:'Courier New',monospace;font-size:.85rem;line-height:1.5}html:not(.dark) pre.code-block{background-color:#f3f4f6;border-color:#d1d5db;color:#111827}.code-block .c-comment{color:#6b7280}.code-block .c-key{color:#2dd4bf}.code-block .c-str{color:#aa85b1}html:not(.dark) .code-block .c-comment{color:#6b7280}html:not(.dark) .code-block .c-key{color:#0d9488}html:not(.dark) .code-block .c-str{color:#6c67bd}@media (max-width:768px){body{font-size:15px}.container,.maxw,.wrap{padding:0 1rem}h1{font-size:1.8rem}h2{font-size:1.4rem}h3{font-size:1.2rem}.cols,.grid{grid-template-columns:1fr}.menu,.nav{flex-wrap:wrap}.btn,.cta{width:100%;text-align:center}.banner,.hero{padding:2rem 1rem}table{display:block;overflow-x:auto}pre{font-size:.8rem;overflow-x:auto}img,video{max-width:100%;height:auto}}@media (max-width:480px){body{font-size:14px}h1{font-size:1.5rem}h2{font-size:1.2rem}.cols,.grid{grid-template-columns:1fr}.btn,.cta{padding:.7rem 1rem}}@media (min-width:1200px){.container,.wrap{max-width:1100px;margin:0 auto}}/* arckhe-reading-controls */html[data-theme=papel] body{background:#F6F1E7;color:#2A2620}html[data-theme=sepia] body{background:#ECE0C9;color:#43331F}html[data-theme=escuro] body{background:#0E0D14;color:#ECE6D9}html[data-font=sans]{--serif:var(--sans)}html[data-font=hyperlegible]{--serif:"Atkinson Hyperlegible",system-ui,sans-serif;--sans:"Atkinson Hyperlegible",system-ui,sans-serif}html[data-fontscale="112"]{zoom:1.12}html[data-fontscale="125"]{zoom:1.25}html[data-fontscale="90"]{zoom:.9}html[data-font=serif] body{font-family:var(--serif,Georgia,"Times New Roman",serif)}html[data-font=sans] body{font-family:var(--sans,system-ui,Segoe UI,Roboto,sans-serif)}html[data-line-width="62"],html[data-line-width=estreito] main,html[data-line-width="62"] .wrap,html[data-line-width="62"] .container,html[data-line-width="62"] .content{max-width:54ch;margin-left:auto;margin-right:auto}html[data-line-width="70"],html[data-line-width=largo] main,html[data-line-width="70"] .wrap,html[data-line-width="70"] .container,html[data-line-width="70"] .content{max-width:78ch;margin-left:auto;margin-right:auto}.rc-panel{position:fixed;left:14px;bottom:14px;z-index:9998;display:flex;flex-wrap:wrap;gap:4px;max-width:min(560px,calc(100vw - 28px));padding:6px;border-radius:12px;background:color-mix(in srgb,var(--bg,#0E0D14) 85%,transparent);border:1px solid var(--line,#2A2637);backdrop-filter:blur(8px)}.rc-group{display:flex;overflow:hidden;border:1px solid var(--line,#2A2637);border-radius:8px}.rc-btn{background:transparent;border:0;border-right:1px solid var(--line,#2A2637);color:var(--muted,#948DA6);font:600 11px/1 var(--mono,ui-monospace,monospace);letter-spacing:.04em;padding:6px 9px;cursor:pointer}.rc-group .rc-btn:last-child{border-right:0}.rc-btn:hover{color:var(--ink,#ECE6D9);background:rgba(128,128,128,.14)}.rc-btn.is-active,.rc-btn[aria-pressed=true]{background:var(--accent,#6C67BD);color:var(--accent-ink,#FFFFFF)}@media(max-width:640px){.rc-panel{left:8px;right:8px;max-width:none}}</style> </head> <body class="bg-dark-900 text-neutral-100 min-h-screen"> <nav class="sticky top-0 z-50 bg-dark-900/95 backdrop-blur-sm border-b border-dark-600"> <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8"> <div class="flex justify-between items-center h-14"> <div class="flex items-center space-x-4"> <a href="../index.html" class="flex items-center space-x-2 text-yellow-400 hover:text-yellow-300"> <span class="text-2xl">🤖</span> <span class="font-bold text-lg hidden sm:inline">iClaudex</span> </a> <span class="text-neutral-600">|</span> <a href="https://linnoff88-dev.github.io/arckhe-ai/" target="_blank" class="text-sky-400 hover:text-sky-300 text-sm font-medium">Arckhé</a> </div> <div class="flex items-center space-x-1 sm:space-x-2"> <a href="index.html" class="px-2 py-1.5 rounded-lg text-sm font-semibold text-teal-400 bg-teal-500/10"> <span class="sm:hidden">T1</span><span class="hidden sm:inline">Fundamentos</span> </a> <a href="../trilha2-arquitetura/index.html" class="px-2 py-1.5 rounded-lg text-sm font-semibold text-neutral-400 hover:text-blue-400 hover:bg-blue-500/10 transition-colors"> <span class="sm:hidden">T2</span><span class="hidden sm:inline">Arquitetura</span> </a> <a href="../trilha3-uso/index.html" class="px-2 py-1.5 rounded-lg text-sm font-semibold text-neutral-400 hover:text-purple-400 hover:bg-purple-500/10 transition-colors"> <span class="sm:hidden">T3</span><span class="hidden sm:inline">Uso</span> </a> <a href="../trilha4-avancado/index.html" class="px-2 py-1.5 rounded-lg text-sm font-semibold text-neutral-400 hover:text-amber-400 hover:bg-amber-500/10 transition-colors"> <span class="sm:hidden">T4</span><span class="hidden sm:inline">Avançado</span> </a> <button id="theme-toggle" class="p-2 rounded-lg bg-dark-700 hover:bg-dark-600 transition-colors ml-2"> <svg id="theme-toggle-dark-icon" class="hidden w-5 h-5 text-neutral-300" fill="currentColor" viewBox="0 0 20 20"><path d="M17.293 13.293A8 8 0 016.707 2.707a8.001 8.001 0 1010.586 10.586z"></path></svg> <svg id="theme-toggle-light-icon" class="hidden w-5 h-5 text-neutral-300" fill="currentColor" viewBox="0 0 20 20"><path d="M10 2a1 1 0 011 1v1a1 1 0 11-2 0V3a1 1 0 011-1zm4 8a4 4 0 11-8 0 4 4 0 018 0zm-.464 4.95l.707.707a1 1 0 001.414-1.414l-.707-.707a1 1 0 00-1.414 1.414zm2.12-10.607a1 1 0 010 1.414l-.706.707a1 1 0 11-1.414-1.414l.707-.707a1 1 0 011.414 0zM17 11a1 1 0 100-2h-1a1 1 0 100 2h1zm-7 4a1 1 0 011 1v1a1 1 0 11-2 0v-1a1 1 0 011-1zM5.05 6.464A1 1 0 106.465 5.05l-.708-.707a1 1 0 00-1.414 1.414l.707.707zm1.414 8.486l-.707.707a1 1 0 01-1.414-1.414l.707-.707a1 1 0 011.414 1.414zM4 11a1 1 0 100-2H3a1 1 0 000 2h1z" fill-rule="evenodd" clip-rule="evenodd"></path></svg> </button> </div> </div> </div> </nav> <nav class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-4"> <div class="flex items-center space-x-2 text-sm text-neutral-400"> <a href="../index.html" class="hover:text-teal-400">Início</a> <span>/</span> <a href="index.html" class="hover:text-teal-400">Fundamentos</a> <span>/</span> <span class="text-teal-400">Módulo 1.1</span> </div> </nav> <header class="bg-gradient-to-br from-teal-900/30 via-dark-800 to-dark-800 py-12 border-b border-dark-600"> <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8"> <span class="inline-block px-3 py-1 bg-teal-500/20 text-teal-400 text-xs font-semibold rounded-full mb-4">MÓDULO 1.1</span> <h1 class="text-3xl sm:text-4xl font-bold mb-4">🚫 O problema dos planos fracos</h1> <p class="text-lg text-neutral-400 max-w-3xl"> Antes de entender o Claudex, é preciso entender o vácuo que ele preenche. Este módulo mostra por que planos fracos custam caro — e por que IA piorou o problema antes de oferecer a solução. </p> <div class="grid grid-cols-4 gap-4 mt-8 max-w-2xl"> <div class="bg-dark-800/50 rounded-lg p-3 border border-dark-600"><div class="text-xl font-bold text-teal-400">6</div><div class="text-xs text-neutral-400">Tópicos</div></div> <div class="bg-dark-800/50 rounded-lg p-3 border border-dark-600"><div class="text-xl font-bold text-teal-400">~6</div><div class="text-xs text-neutral-400">Minutos</div></div> <div class="bg-dark-800/50 rounded-lg p-3 border border-dark-600"><div class="text-xl font-bold text-teal-400">Iniciante</div><div class="text-xs text-neutral-400">Nível</div></div> <div class="bg-dark-800/50 rounded-lg p-3 border border-dark-600"><div class="text-xl font-bold text-teal-400">Conceito</div><div class="text-xs text-neutral-400">Tipo</div></div> </div> </div> </header> <main class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12"> <section id="topico-1" class="mb-16"> <div class="flex items-center space-x-4 mb-6"> <span class="flex items-center justify-center w-12 h-12 rounded-full bg-teal-500/20 text-teal-400 font-bold text-xl">1</span> <h2 class="text-2xl font-bold">⚡ IA constrói rápido demais</h2> </div> <p class="text-neutral-300 mb-6 leading-relaxed"> A IA escreve mil linhas de código no tempo em que você lê três. Parece um superpoder, mas cria uma <strong class="text-teal-400">ilusão perigosa de progresso</strong>: confunde velocidade de digitação com profundidade de pensamento. O plano por trás daquele código nem sequer foi questionado. </p> <div class="bg-gradient-to-br from-teal-900/30 to-dark-800 rounded-xl border border-teal-500/30 p-6 mb-6"> <h3 class="text-lg font-semibold text-teal-400 mb-4 flex items-center"><span class="mr-2">🎯</span> O conceito central</h3> <p class="text-neutral-300 mb-4"> Quando você pede <em>"adicione expiração a links curtos"</em> e a IA cospe 200 linhas em 15 segundos, é tentador aceitar. Mas o que ela acabou de fazer foi: </p> <ul class="space-y-2 text-neutral-300"> <li class="flex items-start space-x-2"><span class="text-teal-400 mt-1">•</span><span>Escolher um esquema de armazenamento sem perguntar nada</span></li> <li class="flex items-start space-x-2"><span class="text-teal-400 mt-1">•</span><span>Decidir o formato da data de expiração sem checar o resto do sistema</span></li> <li class="flex items-start space-x-2"><span class="text-teal-400 mt-1">•</span><span>Ignorar como links já expirados se comportam em cache</span></li> <li class="flex items-start space-x-2"><span class="text-teal-400 mt-1">•</span><span>Não pensar em rollback nem em métricas</span></li> </ul> </div> <div class="bg-blue-900/20 rounded-xl border border-blue-500/30 p-6 mb-6"> <h3 class="text-lg font-semibold text-blue-400 mb-4 flex items-center"><span class="mr-2">📊</span> Exemplo prático: o teste dos 15 segundos</h3> <p class="text-neutral-300 mb-3">Cronometre. Peça à IA o seguinte numa conversa nova:</p> <pre class="code-block"><span class="c-comment"># Pedido típico</span>
+"Crie um sistema de notificações por email para nossa app."</pre> <p class="text-neutral-300 mt-3 mb-2">Em geral, a IA entrega rápido. Mas observe o que ela <strong>não</strong> perguntou:</p> <ul class="space-y-1 text-neutral-300 text-sm"> <li>• Qual provedor SMTP? (SendGrid, SES, Postmark, próprio?)</li> <li>• O que fazer se o envio falhar? (Retry? DLQ? Silenciar?)</li> <li>• Templates editáveis ou hardcoded?</li> <li>• Como respeitar opt-out de usuários?</li> <li>• Limite de taxa por usuário?</li> </ul> <p class="text-neutral-300 mt-3">A IA deu uma resposta — mas não <em>a</em> resposta para o seu sistema.</p> </div> <div class="bg-primary/10 rounded-xl border border-primary/40 p-6 mb-6"> <h3 class="text-lg font-semibold text-primary mb-3 flex items-center"><span class="mr-2">💡</span> Dica prática</h3> <p class="text-neutral-300"> Se a IA respondeu com código antes de fazer pelo menos 3 perguntas sobre o seu contexto, o plano por trás é fraco. Não é falha da IA — é falha do processo. O Claudex existe pra forçar essas perguntas antes do código. </p> </div> </section> <section id="topico-2" class="mb-16"> <div class="flex items-center space-x-4 mb-6"> <span class="flex items-center justify-center w-12 h-12 rounded-full bg-teal-500/20 text-teal-400 font-bold text-xl">2</span> <h2 class="text-2xl font-bold">💸 O custo do retrabalho</h2> </div> <p class="text-neutral-300 mb-6 leading-relaxed"> Toda decisão fraca no plano vira <strong class="text-teal-400">correção dispendiosa na implementação</strong>. E quanto mais tarde você descobre, mais caro fica consertar — porque já tem código, testes, integrações e às vezes dados em produção amarrados àquela decisão. </p> <div class="bg-blue-900/20 rounded-xl border border-blue-500/30 p-6 mb-6"> <h3 class="text-lg font-semibold text-blue-400 mb-4 flex items-center"><span class="mr-2">📈</span> A curva clássica do custo de defeito</h3> <p class="text-neutral-300 mb-3">Pesquisa do IBM Systems Sciences Institute (clássica em engenharia de software):</p> <ul class="space-y-2 text-neutral-300"> <li>• Defeito encontrado no <strong>desenho/plano</strong>: 1× o custo</li> <li>• Defeito encontrado durante o <strong>desenvolvimento</strong>: 6.5× o custo</li> <li>• Defeito encontrado em <strong>QA/teste</strong>: 15× o custo</li> <li>• Defeito encontrado em <strong>produção</strong>: 100× o custo</li> </ul> <p class="text-neutral-300 mt-3 text-sm italic">Cada hora investida no plano economiza dezenas de horas depois.</p> </div> <div class="bg-gradient-to-br from-teal-900/30 to-dark-800 rounded-xl border border-teal-500/30 p-6 mb-6"> <h3 class="text-lg font-semibold text-teal-400 mb-4 flex items-center"><span class="mr-2">📚</span> Exemplo real: a feature de expiração</h3> <p class="text-neutral-300 mb-4"> Imagine que o time aceitou o plano superficial: "adicionar campo <code class="text-teal-400">expires_at</code> na tabela de links". Implementa em 2 horas. Tudo lindo. </p> <div class="space-y-3 text-neutral-300 text-sm"> <p><strong class="text-teal-400">Semana 1:</strong> Cliente reclama que link continua funcionando depois de expirar. Investiga. Cache CDN não respeita expiração. <strong>+1 dia</strong>.</p> <p><strong class="text-teal-400">Semana 2:</strong> Outro cliente: "preciso renovar a expiração sem trocar a URL". Plano não previu. Migration nova. <strong>+2 dias</strong>.</p> <p><strong class="text-teal-400">Semana 3:</strong> Suporte recebe tickets de "link sumiu". Não há job de soft-delete; links expirados continuam ocupando índice. <strong>+3 dias</strong>.</p> <p><strong class="text-teal-400">Mês 2:</strong> Compliance pergunta sobre LGPD: links expirados precisam ser purgados em N dias? Não há política. <strong>+1 semana</strong>.</p> </div> <p class="text-neutral-300 mt-4"> Total: <strong class="text-red-400">~2 semanas de retrabalho</strong> que um plano com 30 minutos a mais teria capturado. </p> </div> </section> <section id="topico-3" class="mb-16"> <div class="flex items-center space-x-4 mb-6"> <span class="flex items-center justify-center w-12 h-12 rounded-full bg-teal-500/20 text-teal-400 font-bold text-xl">3</span> <h2 class="text-2xl font-bold">🪤 Decisões frágeis e premissas quebradas</h2> </div> <p class="text-neutral-300 mb-6 leading-relaxed"> Toda decisão técnica carrega <strong class="text-teal-400">premissas implícitas</strong>: coisas que o autor do plano assumiu como verdade sem perceber. Quando uma dessas premissas é falsa, o plano não falha em um lugar — desaba inteiro, em cascata. </p> <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6"> <div class="bg-red-900/20 rounded-xl border border-red-500/30 p-6"> <h4 class="font-bold text-red-400 mb-4">✗ Premissa quebrada</h4> <p class="text-neutral-300 text-sm mb-3"><em>"Vamos chamar a API do parceiro de forma síncrona durante o checkout."</em></p> <p class="text-neutral-300 text-sm">Premissa implícita: a API do parceiro responde rápido. Quando ela cai ou demora 30s, o checkout inteiro trava — e a perda de receita é proporcional.</p> </div> <div class="bg-teal-500/10 rounded-xl border border-teal-500/30 p-6"> <h4 class="font-bold text-teal-400 mb-4">✓ Premissa nomeada</h4> <p class="text-neutral-300 text-sm mb-3"><em>"Assumimos disponibilidade de 99% da API parceira. Se cair: fila assíncrona com retry."</em></p> <p class="text-neutral-300 text-sm">A premissa virou contrato visível. Se ela falhar, o plano tem uma resposta. O Codex força esse tipo de explicitação.</p> </div> </div> <div class="bg-gradient-to-br from-teal-900/30 to-dark-800 rounded-xl border border-teal-500/30 p-6 mb-6"> <h3 class="text-lg font-semibold text-teal-400 mb-4 flex items-center"><span class="mr-2">🔍</span> Como identificar premissas implícitas</h3> <p class="text-neutral-300 mb-3">Leia o plano e pergunte para cada decisão técnica:</p> <ul class="space-y-2 text-neutral-300"> <li class="flex items-start space-x-2"><span class="text-teal-400 mt-1">1.</span><span><strong>"O que precisa ser verdade pra isso funcionar?"</strong> — É uma premissa.</span></li> <li class="flex items-start space-x-2"><span class="text-teal-400 mt-1">2.</span><span><strong>"O que acontece se essa coisa não for verdade?"</strong> — É o risco.</span></li> <li class="flex items-start space-x-2"><span class="text-teal-400 mt-1">3.</span><span><strong>"Como saberíamos se ela parou de ser verdade?"</strong> — É a observabilidade.</span></li> </ul> <p class="text-neutral-300 mt-3 text-sm">Se as 3 não estão escritas no plano, ele tem premissas frágeis.</p> </div> </section> <section id="topico-4" class="mb-16"> <div class="flex items-center space-x-4 mb-6"> <span class="flex items-center justify-center w-12 h-12 rounded-full bg-teal-500/20 text-teal-400 font-bold text-xl">4</span> <h2 class="text-2xl font-bold">⚠️ Riscos ignorados</h2> </div> <p class="text-neutral-300 mb-6 leading-relaxed"> Plano fraco trata risco como <strong class="text-teal-400">categoria opcional</strong>. "A gente vê isso depois." Mas riscos não vistos não somem — eles aparecem em produção, no horário em que ninguém quer trabalhar, no cliente que não tolera erro. </p> <div class="bg-red-900/20 rounded-xl border border-red-500/30 p-6 mb-6"> <h3 class="text-lg font-semibold text-red-400 mb-3 flex items-center"><span class="mr-2">🚨</span> Os 4 riscos que sempre ficam de fora</h3> <ul class="space-y-3 text-neutral-300"> <li><strong class="text-red-400">1. Concorrência:</strong> dois usuários fazendo a mesma operação ao mesmo tempo. Plano fraco assume serial.</li> <li><strong class="text-red-400">2. Migração de dados:</strong> o que acontece com dados antigos quando o esquema muda? Backfill? Read fallback?</li> <li><strong class="text-red-400">3. Rollback:</strong> se a feature precisar ser desligada às 3h da manhê, é uma flag, um deploy reverso, ou perdemos dados?</li> <li><strong class="text-red-400">4. Observabilidade:</strong> sem métricas e logs específicos, o problema só aparece quando o cliente reclama.</li> </ul> </div> <div class="bg-blue-900/20 rounded-xl border border-blue-500/30 p-6 mb-6"> <h3 class="text-lg font-semibold text-blue-400 mb-4 flex items-center"><span class="mr-2">📋</span> Exemplo: PLAN.md sem riscos</h3> <p class="text-neutral-300 mb-3">Veja o que um plano fraco escreve sobre uma feature de "notificações por email":</p> <pre class="code-block"><span class="c-comment"># PLAN.md (versão fraca)</span>
 
 <span class="c-key">## Etapas</span>
 1. Criar tabela <span class="c-str">notifications</span>
 2. Adicionar serviço <span class="c-str">EmailService</span>
 3. Disparar email no evento X
-4. Testar manualmente</pre>
-        <p class="text-neutral-300 mt-3 text-sm">Quatro linhas. Zero riscos. Zero rollback. Zero métricas. <strong>Esse plano vai falhar.</strong></p>
-      </div>
-    </section>
-
-    <!-- TOPICO 5 -->
-    <section id="topico-5" class="mb-16">
-      <div class="flex items-center space-x-4 mb-6">
-        <span class="flex items-center justify-center w-12 h-12 rounded-full bg-teal-500/20 text-teal-400 font-bold text-xl">5</span>
-        <h2 class="text-2xl font-bold">🏃 O hábito de pular planejamento</h2>
-      </div>
-
-      <p class="text-neutral-300 mb-6 leading-relaxed">
-        Existe uma força gravitacional que empurra todo time a <strong class="text-teal-400">pular o plano e ir pro código</strong>.
-        Nêo é preguiça — é viés cognitivo combinado com pressêo de prazo. Reconhecer o padrêo é
-        o primeiro passo para quebrá-lo.
-      </p>
-
-      <div class="space-y-6 mb-6">
-        <div class="flex items-start space-x-4">
-          <div class="flex-shrink-0 w-12 h-12 rounded-full bg-teal-500/20 flex items-center justify-center"><span class="text-teal-400 font-bold">1</span></div>
-          <div class="flex-1 bg-dark-800 rounded-xl p-6 border border-dark-600">
-            <h4 class="font-semibold text-white mb-2">Viés de açêo</h4>
-            <p class="text-sm text-neutral-400 mb-3">Tendência psicológica</p>
-            <p class="text-neutral-300 text-sm">Cérebros humanos preferem fazer algo a parar pensar. Fazer dá sensaçêo de progresso; pensar dá sensaçêo de paralisia. O plano vira o "depois".</p>
-          </div>
-        </div>
-        <div class="flex items-start space-x-4">
-          <div class="flex-shrink-0 w-12 h-12 rounded-full bg-teal-500/20 flex items-center justify-center"><span class="text-teal-400 font-bold">2</span></div>
-          <div class="flex-1 bg-dark-800 rounded-xl p-6 border border-dark-600">
-            <h4 class="font-semibold text-white mb-2">Pressêo de prazo</h4>
-            <p class="text-sm text-neutral-400 mb-3">Pressêo organizacional</p>
-            <p class="text-neutral-300 text-sm">Stakeholder pergunta "tá pronto?" — e responder "ainda estou planejando" parece pior do que mostrar código quebrado. Mas é o oposto.</p>
-          </div>
-        </div>
-        <div class="flex items-start space-x-4">
-          <div class="flex-shrink-0 w-12 h-12 rounded-full bg-teal-500/20 flex items-center justify-center"><span class="text-teal-400 font-bold">3</span></div>
-          <div class="flex-1 bg-dark-800 rounded-xl p-6 border border-dark-600">
-            <h4 class="font-semibold text-white mb-2">IA como acelerador do viés</h4>
-            <p class="text-sm text-neutral-400 mb-3">Novo agravante</p>
-            <p class="text-neutral-300 text-sm">Se a IA já cospe código em 15 segundos, o "plano" parece desnecessário. O Claudex existe pra restaurar o passo de pensar — sem perder a velocidade.</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- TOPICO 6 -->
-    <section id="topico-6" class="mb-16">
-      <div class="flex items-center space-x-4 mb-6">
-        <span class="flex items-center justify-center w-12 h-12 rounded-full bg-teal-500/20 text-teal-400 font-bold text-xl">6</span>
-        <h2 class="text-2xl font-bold">🩺 Sintomas de plano fraco</h2>
-      </div>
-
-      <p class="text-neutral-300 mb-6 leading-relaxed">
-        Você nêo precisa ler o plano inteiro pra saber se ele é fraco. Existe uma
-        <strong class="text-teal-400">checklist de sintomas visíveis</strong> que aparecem em
-        praticamente todo plano que vai falhar. Aprender a reconhecer essa checklist é o radar
-        prático do Claudex.
-      </p>
-
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
-        <div class="bg-red-900/20 rounded-xl border border-red-500/30 p-6">
-          <h4 class="font-bold text-red-400 mb-4">✗ Sintomas de plano fraco</h4>
-          <ul class="space-y-3 text-neutral-300 text-sm">
-            <li class="flex items-start space-x-2"><span class="text-red-400">✗</span><span>Verbos vagos: "melhorar", "otimizar", "ajustar"</span></li>
-            <li class="flex items-start space-x-2"><span class="text-red-400">✗</span><span>Sem critério de aceite mensurável</span></li>
-            <li class="flex items-start space-x-2"><span class="text-red-400">✗</span><span>Sem seçêo de rollback</span></li>
-            <li class="flex items-start space-x-2"><span class="text-red-400">✗</span><span>Sem métricas para validar sucesso</span></li>
-            <li class="flex items-start space-x-2"><span class="text-red-400">✗</span><span>Nêo menciona dependências externas</span></li>
-            <li class="flex items-start space-x-2"><span class="text-red-400">✗</span><span>Estimativas redondas demais (1 dia, 1 semana)</span></li>
-          </ul>
-        </div>
-        <div class="bg-teal-500/10 rounded-xl border border-teal-500/30 p-6">
-          <h4 class="font-bold text-teal-400 mb-4">✓ Sinais de plano forte</h4>
-          <ul class="space-y-3 text-neutral-300 text-sm">
-            <li class="flex items-start space-x-2"><span class="text-teal-400">✓</span><span>Verbos específicos: "adicionar coluna X", "criar endpoint Y"</span></li>
-            <li class="flex items-start space-x-2"><span class="text-teal-400">✓</span><span>Critério de aceite com número ou comportamento exato</span></li>
-            <li class="flex items-start space-x-2"><span class="text-teal-400">✓</span><span>Plano de rollback explícito</span></li>
-            <li class="flex items-start space-x-2"><span class="text-teal-400">✓</span><span>Métricas e dashboards listados</span></li>
-            <li class="flex items-start space-x-2"><span class="text-teal-400">✓</span><span>Dependências e versões nomeadas</span></li>
-            <li class="flex items-start space-x-2"><span class="text-teal-400">✓</span><span>Riscos explícitos com mitigaçêo</span></li>
-          </ul>
-        </div>
-      </div>
-
-      <div class="bg-blue-900/20 rounded-xl border border-blue-500/30 p-6 mb-6">
-        <h3 class="text-lg font-semibold text-blue-400 mb-4 flex items-center"><span class="mr-2">🧪</span> Teste rápido: 30 segundos pra avaliar um plano</h3>
-        <p class="text-neutral-300 mb-3">Pegue qualquer PLAN.md e responda em 30 segundos:</p>
-        <ol class="space-y-2 text-neutral-300 list-decimal list-inside">
-          <li>O plano define <strong>como saberemos que deu certo</strong>? (métrica/comportamento)</li>
-          <li>O plano define <strong>como reverter</strong> se der errado?</li>
-          <li>O plano lista <strong>pelo menos um risco</strong> com mitigaçêo?</li>
-        </ol>
-        <p class="text-neutral-300 mt-3 text-sm">3 sins → plano forte. 2 ou menos → rode <code class="text-teal-400">/claudex review</code>.</p>
-      </div>
-
-      <div class="bg-primary/10 rounded-xl border border-primary/40 p-6 mb-6">
-        <h3 class="text-lg font-semibold text-primary mb-3 flex items-center"><span class="mr-2">💡</span> Dica prática</h3>
-        <p class="text-neutral-300">
-          Imprima a checklist acima. Cole ao lado da tela. Toda vez que receber um plano da IA,
-          passe os 6 itens. Se algum estiver faltando, você acabou de evitar uma semana de
-          retrabalho com 30 segundos de inspeçêo.
-        </p>
-      </div>
-    </section>
-
-    <!-- RESUMO -->
-    <section class="mb-12">
-      <div class="bg-gradient-to-br from-teal-900/40 via-dark-800 to-dark-800 rounded-xl border border-teal-500/30 p-8">
-        <h2 class="text-2xl font-bold mb-6 flex items-center"><span class="mr-3">📌</span> Resumo do Módulo</h2>
-        <div class="space-y-4 mb-8">
-          <div class="flex items-start space-x-3"><span class="text-teal-400 mt-1">✓</span><div><strong class="text-white">IA é rápida demais</strong><span class="text-neutral-400"> — confunde velocidade com profundidade.</span></div></div>
-          <div class="flex items-start space-x-3"><span class="text-teal-400 mt-1">✓</span><div><strong class="text-white">Defeitos no plano custam 100× em produçêo</strong><span class="text-neutral-400"> — investir cedo paga muito.</span></div></div>
-          <div class="flex items-start space-x-3"><span class="text-teal-400 mt-1">✓</span><div><strong class="text-white">Premissas implícitas sêo bombas-relógio</strong><span class="text-neutral-400"> — nomeie ou explodem depois.</span></div></div>
-          <div class="flex items-start space-x-3"><span class="text-teal-400 mt-1">✓</span><div><strong class="text-white">4 riscos sempre ficam fora</strong><span class="text-neutral-400"> — concorrência, migraçêo, rollback, observabilidade.</span></div></div>
-          <div class="flex items-start space-x-3"><span class="text-teal-400 mt-1">✓</span><div><strong class="text-white">Pular plano é viés, nêo preguiça</strong><span class="text-neutral-400"> — reconhecer o padrêo é o primeiro passo pra quebrá-lo.</span></div></div>
-          <div class="flex items-start space-x-3"><span class="text-teal-400 mt-1">✓</span><div><strong class="text-white">Plano fraco tem sintomas visíveis</strong><span class="text-neutral-400"> — checklist de 6 itens diz tudo em 30 segundos.</span></div></div>
-        </div>
-        <div class="bg-dark-800/50 rounded-lg p-4 mb-8">
-          <h3 class="font-semibold text-teal-400 mb-2">Próximo Módulo:</h3>
-          <p class="text-neutral-300">1.2 — 🤖 O que é o Claudex</p>
-        </div>
-        <div class="flex flex-col sm:flex-row gap-4">
-          <a href="index.html" class="flex-1 text-center px-6 py-3 bg-dark-700 text-neutral-300 rounded-lg font-semibold hover:bg-dark-600 transition-colors">← Voltar para Trilha</a>
-          <a href="modulo-1-2.html" class="flex-1 text-center px-6 py-3 bg-teal-600 text-white rounded-lg font-semibold hover:bg-teal-500 transition-colors">Próximo Módulo →</a>
-        </div>
-      </div>
-    </section>
-
-  </main>
-
-  <footer class="border-t border-dark-600 py-8 mt-16">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 text-center text-neutral-500 text-sm">
-      <p>iClaudex — 2026</p>
-    </div>
-  </footer>
-
-  <script>
-    const themeToggle = document.getElementById('theme-toggle');
+4. Testar manualmente</pre> <p class="text-neutral-300 mt-3 text-sm">Quatro linhas. Zero riscos. Zero rollback. Zero métricas. <strong>Esse plano vai falhar.</strong></p> </div> </section> <section id="topico-5" class="mb-16"> <div class="flex items-center space-x-4 mb-6"> <span class="flex items-center justify-center w-12 h-12 rounded-full bg-teal-500/20 text-teal-400 font-bold text-xl">5</span> <h2 class="text-2xl font-bold">🏃 O hábito de pular planejamento</h2> </div> <p class="text-neutral-300 mb-6 leading-relaxed"> Existe uma força gravitacional que empurra todo time a <strong class="text-teal-400">pular o plano e ir pro código</strong>. Não é preguiça — é viés cognitivo combinado com pressão de prazo. Reconhecer o padrão é o primeiro passo para quebrá-lo. </p> <div class="space-y-6 mb-6"> <div class="flex items-start space-x-4"> <div class="flex-shrink-0 w-12 h-12 rounded-full bg-teal-500/20 flex items-center justify-center"><span class="text-teal-400 font-bold">1</span></div> <div class="flex-1 bg-dark-800 rounded-xl p-6 border border-dark-600"> <h4 class="font-semibold text-white mb-2">Viés de ação</h4> <p class="text-sm text-neutral-400 mb-3">Tendência psicológica</p> <p class="text-neutral-300 text-sm">Cérebros humanos preferem fazer algo a parar pensar. Fazer dá sensação de progresso; pensar dá sensação de paralisia. O plano vira o "depois".</p> </div> </div> <div class="flex items-start space-x-4"> <div class="flex-shrink-0 w-12 h-12 rounded-full bg-teal-500/20 flex items-center justify-center"><span class="text-teal-400 font-bold">2</span></div> <div class="flex-1 bg-dark-800 rounded-xl p-6 border border-dark-600"> <h4 class="font-semibold text-white mb-2">Pressão de prazo</h4> <p class="text-sm text-neutral-400 mb-3">Pressão organizacional</p> <p class="text-neutral-300 text-sm">Stakeholder pergunta "tá pronto?" — e responder "ainda estou planejando" parece pior do que mostrar código quebrado. Mas é o oposto.</p> </div> </div> <div class="flex items-start space-x-4"> <div class="flex-shrink-0 w-12 h-12 rounded-full bg-teal-500/20 flex items-center justify-center"><span class="text-teal-400 font-bold">3</span></div> <div class="flex-1 bg-dark-800 rounded-xl p-6 border border-dark-600"> <h4 class="font-semibold text-white mb-2">IA como acelerador do viés</h4> <p class="text-sm text-neutral-400 mb-3">Novo agravante</p> <p class="text-neutral-300 text-sm">Se a IA já cospe código em 15 segundos, o "plano" parece desnecessário. O Claudex existe pra restaurar o passo de pensar — sem perder a velocidade.</p> </div> </div> </div> </section> <section id="topico-6" class="mb-16"> <div class="flex items-center space-x-4 mb-6"> <span class="flex items-center justify-center w-12 h-12 rounded-full bg-teal-500/20 text-teal-400 font-bold text-xl">6</span> <h2 class="text-2xl font-bold">🩺 Sintomas de plano fraco</h2> </div> <p class="text-neutral-300 mb-6 leading-relaxed"> Você não precisa ler o plano inteiro pra saber se ele é fraco. Existe uma <strong class="text-teal-400">checklist de sintomas visíveis</strong> que aparecem em praticamente todo plano que vai falhar. Aprender a reconhecer essa checklist é o radar prático do Claudex. </p> <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6"> <div class="bg-red-900/20 rounded-xl border border-red-500/30 p-6"> <h4 class="font-bold text-red-400 mb-4">✗ Sintomas de plano fraco</h4> <ul class="space-y-3 text-neutral-300 text-sm"> <li class="flex items-start space-x-2"><span class="text-red-400">✗</span><span>Verbos vagos: "melhorar", "otimizar", "ajustar"</span></li> <li class="flex items-start space-x-2"><span class="text-red-400">✗</span><span>Sem critério de aceite mensurável</span></li> <li class="flex items-start space-x-2"><span class="text-red-400">✗</span><span>Sem seção de rollback</span></li> <li class="flex items-start space-x-2"><span class="text-red-400">✗</span><span>Sem métricas para validar sucesso</span></li> <li class="flex items-start space-x-2"><span class="text-red-400">✗</span><span>Não menciona dependências externas</span></li> <li class="flex items-start space-x-2"><span class="text-red-400">✗</span><span>Estimativas redondas demais (1 dia, 1 semana)</span></li> </ul> </div> <div class="bg-teal-500/10 rounded-xl border border-teal-500/30 p-6"> <h4 class="font-bold text-teal-400 mb-4">✓ Sinais de plano forte</h4> <ul class="space-y-3 text-neutral-300 text-sm"> <li class="flex items-start space-x-2"><span class="text-teal-400">✓</span><span>Verbos específicos: "adicionar coluna X", "criar endpoint Y"</span></li> <li class="flex items-start space-x-2"><span class="text-teal-400">✓</span><span>Critério de aceite com número ou comportamento exato</span></li> <li class="flex items-start space-x-2"><span class="text-teal-400">✓</span><span>Plano de rollback explícito</span></li> <li class="flex items-start space-x-2"><span class="text-teal-400">✓</span><span>Métricas e dashboards listados</span></li> <li class="flex items-start space-x-2"><span class="text-teal-400">✓</span><span>Dependências e versões nomeadas</span></li> <li class="flex items-start space-x-2"><span class="text-teal-400">✓</span><span>Riscos explícitos com mitigação</span></li> </ul> </div> </div> <div class="bg-blue-900/20 rounded-xl border border-blue-500/30 p-6 mb-6"> <h3 class="text-lg font-semibold text-blue-400 mb-4 flex items-center"><span class="mr-2">🧪</span> Teste rápido: 30 segundos pra avaliar um plano</h3> <p class="text-neutral-300 mb-3">Pegue qualquer PLAN.md e responda em 30 segundos:</p> <ol class="space-y-2 text-neutral-300 list-decimal list-inside"> <li>O plano define <strong>como saberemos que deu certo</strong>? (métrica/comportamento)</li> <li>O plano define <strong>como reverter</strong> se der errado?</li> <li>O plano lista <strong>pelo menos um risco</strong> com mitigação?</li> </ol> <p class="text-neutral-300 mt-3 text-sm">3 sins → plano forte. 2 ou menos → rode <code class="text-teal-400">/claudex review</code>.</p> </div> <div class="bg-primary/10 rounded-xl border border-primary/40 p-6 mb-6"> <h3 class="text-lg font-semibold text-primary mb-3 flex items-center"><span class="mr-2">💡</span> Dica prática</h3> <p class="text-neutral-300"> Imprima a checklist acima. Cole ao lado da tela. Toda vez que receber um plano da IA, passe os 6 itens. Se algum estiver faltando, você acabou de evitar uma semana de retrabalho com 30 segundos de inspeção. </p> </div> </section> <section class="mb-12"> <div class="bg-gradient-to-br from-teal-900/40 via-dark-800 to-dark-800 rounded-xl border border-teal-500/30 p-8"> <h2 class="text-2xl font-bold mb-6 flex items-center"><span class="mr-3">📌</span> Resumo do Módulo</h2> <div class="space-y-4 mb-8"> <div class="flex items-start space-x-3"><span class="text-teal-400 mt-1">✓</span><div><strong class="text-white">IA é rápida demais</strong><span class="text-neutral-400"> — confunde velocidade com profundidade.</span></div></div> <div class="flex items-start space-x-3"><span class="text-teal-400 mt-1">✓</span><div><strong class="text-white">Defeitos no plano custam 100× em produção</strong><span class="text-neutral-400"> — investir cedo paga muito.</span></div></div> <div class="flex items-start space-x-3"><span class="text-teal-400 mt-1">✓</span><div><strong class="text-white">Premissas implícitas são bombas-relógio</strong><span class="text-neutral-400"> — nomeie ou explodem depois.</span></div></div> <div class="flex items-start space-x-3"><span class="text-teal-400 mt-1">✓</span><div><strong class="text-white">4 riscos sempre ficam fora</strong><span class="text-neutral-400"> — concorrência, migração, rollback, observabilidade.</span></div></div> <div class="flex items-start space-x-3"><span class="text-teal-400 mt-1">✓</span><div><strong class="text-white">Pular plano é viés, não preguiça</strong><span class="text-neutral-400"> — reconhecer o padrão é o primeiro passo pra quebrá-lo.</span></div></div> <div class="flex items-start space-x-3"><span class="text-teal-400 mt-1">✓</span><div><strong class="text-white">Plano fraco tem sintomas visíveis</strong><span class="text-neutral-400"> — checklist de 6 itens diz tudo em 30 segundos.</span></div></div> </div> <div class="bg-dark-800/50 rounded-lg p-4 mb-8"> <h3 class="font-semibold text-teal-400 mb-2">Próximo Módulo:</h3> <p class="text-neutral-300">1.2 — 🤖 O que é o Claudex</p> </div> <div class="flex flex-col sm:flex-row gap-4"> <a href="index.html" class="flex-1 text-center px-6 py-3 bg-dark-700 text-neutral-300 rounded-lg font-semibold hover:bg-dark-600 transition-colors">← Voltar para Trilha</a> <a href="modulo-1-2.html" class="flex-1 text-center px-6 py-3 bg-teal-600 text-white rounded-lg font-semibold hover:bg-teal-500 transition-colors">Próximo Módulo →</a> </div> </div> </section> </main> <footer class="border-t border-dark-600 py-8 mt-16"> <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 text-center text-neutral-500 text-sm"> <p>iClaudex — 2026</p> </div> </footer> <script> const themeToggle = document.getElementById('theme-toggle');
     const themeToggleDarkIcon = document.getElementById('theme-toggle-dark-icon');
     const themeToggleLightIcon = document.getElementById('theme-toggle-light-icon');
     const html = document.documentElement;
@@ -493,7 +57,45 @@
       themeToggleLightIcon.classList.toggle('hidden');
       html.classList.toggle('dark');
       localStorage.setItem('theme', html.classList.contains('dark') ? 'dark' : 'light');
+    }); </script> <script> (function () {
+  try {
+    var DEF = { theme: 'papel', font: 'serif', fontScale: 100, lineWidth: 66 };
+    var p = {};
+    try { var raw = localStorage.getItem('arckhe.prefs');
+      if (raw) { var j = JSON.parse(raw); if (j && typeof j === 'object') p = j; } } catch (e) {}
+    var html = document.documentElement;
+    function set(k, v) { p[k] = v; try { localStorage.setItem('arckhe.prefs', JSON.stringify(p)); } catch (e) {} apply(); }
+    function apply() {
+      var t = p.theme || DEF.theme; if (t === 'dark') t = 'escuro';
+      var f = p.font || DEF.font; var s = p.fontScale || DEF.fontScale; var w = p.lineWidth || DEF.lineWidth;
+      html.setAttribute('data-theme', t);
+      try { html.style.colorScheme = (t === 'escuro') ? 'dark' : 'light'; } catch (e) {}
+      html.setAttribute('data-font', f);
+      html.setAttribute('data-fontscale', String(s));
+      html.setAttribute('data-line-width', String(w));
+      var sel = '[data-arckhe-set-theme],[data-arckhe-set-font],[data-arckhe-set-fontscale],[data-arckhe-set-linewidth]';
+      document.querySelectorAll(sel).forEach(function (b) {
+        var key, val;
+        if (b.hasAttribute('data-arckhe-set-theme')) { key = 'theme'; val = b.getAttribute('data-arckhe-set-theme'); }
+        else if (b.hasAttribute('data-arckhe-set-font')) { key = 'font'; val = b.getAttribute('data-arckhe-set-font'); }
+        else if (b.hasAttribute('data-arckhe-set-fontscale')) { key = 'fontScale'; val = b.getAttribute('data-arckhe-set-fontscale'); }
+        else { key = 'lineWidth'; val = b.getAttribute('data-arckhe-set-linewidth'); }
+        var cur = p[key] != null ? String(p[key]) : String(DEF[key]);
+        if (key === 'theme' && cur === 'dark') cur = 'escuro';
+        var on = cur === String(val);
+        b.setAttribute('aria-pressed', on ? 'true' : 'false');
+        b.classList.toggle('is-active', on);
+      });
+    }
+    document.addEventListener('click', function (e) {
+      var b = e.target.closest('[data-arckhe-set-theme],[data-arckhe-set-font],[data-arckhe-set-fontscale],[data-arckhe-set-linewidth]');
+      if (!b) return;
+      if (b.hasAttribute('data-arckhe-set-theme')) set('theme', b.getAttribute('data-arckhe-set-theme'));
+      else if (b.hasAttribute('data-arckhe-set-font')) set('font', b.getAttribute('data-arckhe-set-font'));
+      else if (b.hasAttribute('data-arckhe-set-fontscale')) set('fontScale', +b.getAttribute('data-arckhe-set-fontscale'));
+      else set('lineWidth', +b.getAttribute('data-arckhe-set-linewidth'));
     });
-  </script>
-</body>
-</html>
+    apply();
+  } catch (err) {}
+})(); </script>
+</body> </html> 

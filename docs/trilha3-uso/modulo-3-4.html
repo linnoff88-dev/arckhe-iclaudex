@@ -1,159 +1,82 @@
-<!DOCTYPE html>
-<html lang="pt-BR" class="dark">
-<head>
-<link rel="icon" href="/capa/favicon.ico" type="image/x-icon">
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Módulo 3.4 — Outros comandos | iClaudex</title>
-<script src="https://cdn.tailwindcss.com"></script>
-<script>tailwind.config={darkMode:'class',theme:{extend:{colors:{primary:'#6C67BD',dark:{900:'#111827',800:'#1f2937',700:'#374151',600:'#4b5563'}}}}}</script>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<style>
-body{font-family:'Inter',sans-serif}.dark body{background-color:#111827}
-html:not(.dark) body{background-color:#f8fafc}html:not(.dark) .bg-dark-900{background-color:#fff}html:not(.dark) .bg-dark-800{background-color:#f9fafb}html:not(.dark) .bg-dark-700{background-color:#f3f4f6}html:not(.dark) .bg-dark-600{background-color:#e5e7eb}
-html:not(.dark) .text-neutral-100{color:#111827}html:not(.dark) .text-neutral-300{color:#4b5563}html:not(.dark) .text-neutral-400{color:#6b7280}html:not(.dark) .text-neutral-500{color:#9ca3af}
-html:not(.dark) .border-dark-600{border-color:#d1d5db}html:not(.dark) .border-dark-700{border-color:#e5e7eb}
-html:not(.dark) .text-purple-400{color:#7c3aed}html:not(.dark) .bg-purple-500\/20{background-color:rgba(124,58,237,.12)}html:not(.dark) .bg-purple-500\/10{background-color:rgba(124,58,237,.08)}html:not(.dark) .border-purple-500\/30{border-color:rgba(124,58,237,.25)}html:not(.dark) .bg-purple-900\/20{background-color:rgba(124,58,237,.08)}
-html:not(.dark) .hover\:bg-purple-500\/30:hover{background-color:rgba(124,58,237,.18)}html:not(.dark) .hover\:text-purple-400:hover{color:#7c3aed}html:not(.dark) .hover\:bg-purple-500\/10:hover{background-color:rgba(124,58,237,.08)}
-html:not(.dark) .hover\:text-teal-400:hover{color:#0d9488}html:not(.dark) .hover\:bg-teal-500\/10:hover{background-color:rgba(13,148,136,.08)}
-html:not(.dark) .hover\:text-blue-400:hover{color:#2563eb}html:not(.dark) .hover\:bg-blue-500\/10:hover{background-color:rgba(37,99,235,.08)}
-html:not(.dark) .hover\:text-amber-400:hover{color:#6C67BD}html:not(.dark) .hover\:bg-amber-500\/10:hover{background-color:rgba(217,119,6,.08)}
-html:not(.dark) [class*="bg-gradient-to"]{background-image:none!important}
-html:not(.dark) .text-primary{color:#6C67BD}html:not(.dark) .bg-primary\/10{background-color:rgba(161,98,7,.08)}html:not(.dark) .border-primary\/40{border-color:rgba(161,98,7,.25)}
-html:not(.dark) .text-sky-400{color:#697B93}html:not(.dark) .text-yellow-400{color:#6C67BD}html:not(.dark) .hover\:text-sky-300:hover{color:#697B93}html:not(.dark) .hover\:text-yellow-300:hover{color:#6C67BD}
-html:not(.dark) .text-red-400{color:#b91c1c}html:not(.dark) .bg-red-900\/20{background-color:rgba(185,28,28,.08)}html:not(.dark) .border-red-500\/30{border-color:rgba(185,28,28,.25)}
-html:not(.dark) .bg-dark-900\/95{background-color:rgba(255,255,255,.95)}
-pre.code-block{background-color:#0a0f1a;border:1px solid #1f2937;border-radius:.5rem;padding:1rem;overflow-x:auto;font-family:'Courier New',monospace;font-size:.85rem;line-height:1.5}
-html:not(.dark) pre.code-block{background-color:#f3f4f6;border-color:#d1d5db;color:#111827}
-.code-block .c-comment{color:#6b7280}.code-block .c-key{color:#c084fc}html:not(.dark) .code-block .c-key{color:#7c3aed}
-
-/* === ARCKHÉ Responsive === */
-@media (max-width: 768px) {
-    body { font-size: 15px; }
-    .wrap, .container, .maxw { padding: 0 1rem; }
-    h1 { font-size: 1.8rem; }
-    h2 { font-size: 1.4rem; }
-    h3 { font-size: 1.2rem; }
-    .grid, .cols { grid-template-columns: 1fr; }
-    .nav, .menu { flex-wrap: wrap; }
-    .btn, .cta { width: 100%; text-align: center; }
-    .hero, .banner { padding: 2rem 1rem; }
-    table { display: block; overflow-x: auto; }
-    pre { font-size: 0.8rem; overflow-x: auto; }
-    img, video { max-width: 100%; height: auto; }
-}
-@media (max-width: 480px) {
-    body { font-size: 14px; }
-    h1 { font-size: 1.5rem; }
-    h2 { font-size: 1.2rem; }
-    .grid, .cols { grid-template-columns: 1fr; }
-    .btn, .cta { padding: 0.7rem 1rem; }
-}
-@media (min-width: 1200px) {
-    .wrap, .container { max-width: 1100px; margin: 0 auto; }
-}
-/* Viewport meta (se não existir) */
-
-</style>
-</head>
-<body class="bg-dark-900 text-neutral-100 min-h-screen">
-<nav class="sticky top-0 z-50 bg-dark-900/95 backdrop-blur-sm border-b border-dark-600"><div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8"><div class="flex justify-between items-center h-14"><div class="flex items-center space-x-4"><a href="../index.html" class="flex items-center space-x-2 text-yellow-400 hover:text-yellow-300"><span class="text-2xl">🤖</span><span class="font-bold text-lg hidden sm:inline">iClaudex</span></a><span class="text-neutral-600">|</span><a href="https://linnoff88-dev.github.io/arckhe-ai/" target="_blank" class="text-sky-400 hover:text-sky-300 text-sm font-medium">ARCKHÉ AI</a></div><div class="flex items-center space-x-1 sm:space-x-2"><a href="../trilha1-fundamentos/index.html" class="px-2 py-1.5 rounded-lg text-sm font-semibold text-neutral-400 hover:text-teal-400 hover:bg-teal-500/10 transition-colors"><span class="sm:hidden">T1</span><span class="hidden sm:inline">Fundamentos</span></a><a href="../trilha2-arquitetura/index.html" class="px-2 py-1.5 rounded-lg text-sm font-semibold text-neutral-400 hover:text-blue-400 hover:bg-blue-500/10 transition-colors"><span class="sm:hidden">T2</span><span class="hidden sm:inline">Arquitetura</span></a><a href="index.html" class="px-2 py-1.5 rounded-lg text-sm font-semibold text-purple-400 bg-purple-500/10"><span class="sm:hidden">T3</span><span class="hidden sm:inline">Uso</span></a><a href="../trilha4-avancado/index.html" class="px-2 py-1.5 rounded-lg text-sm font-semibold text-neutral-400 hover:text-amber-400 hover:bg-amber-500/10 transition-colors"><span class="sm:hidden">T4</span><span class="hidden sm:inline">Avançado</span></a><button id="theme-toggle" class="p-2 rounded-lg bg-dark-700 hover:bg-dark-600 transition-colors ml-2"><svg id="theme-toggle-dark-icon" class="hidden w-5 h-5 text-neutral-300" fill="currentColor" viewBox="0 0 20 20"><path d="M17.293 13.293A8 8 0 016.707 2.707a8.001 8.001 0 1010.586 10.586z"></path></svg><svg id="theme-toggle-light-icon" class="hidden w-5 h-5 text-neutral-300" fill="currentColor" viewBox="0 0 20 20"><path d="M10 2a1 1 0 011 1v1a1 1 0 11-2 0V3a1 1 0 011-1zm4 8a4 4 0 11-8 0 4 4 0 018 0zm-.464 4.95l.707.707a1 1 0 001.414-1.414l-.707-.707a1 1 0 00-1.414 1.414zm2.12-10.607a1 1 0 010 1.414l-.706.707a1 1 0 11-1.414-1.414l.707-.707a1 1 0 011.414 0zM17 11a1 1 0 100-2h-1a1 1 0 100 2h1zm-7 4a1 1 0 011 1v1a1 1 0 11-2 0v-1a1 1 0 011-1zM5.05 6.464A1 1 0 106.465 5.05l-.708-.707a1 1 0 00-1.414 1.414l.707.707zm1.414 8.486l-.707.707a1 1 0 01-1.414-1.414l.707-.707a1 1 0 011.414 1.414zM4 11a1 1 0 100-2H3a1 1 0 000 2h1z" fill-rule="evenodd" clip-rule="evenodd"></path></svg></button></div></div></div></nav>
-
-<nav class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-4"><div class="flex items-center space-x-2 text-sm text-neutral-400"><a href="../index.html" class="hover:text-purple-400">Início</a><span>/</span><a href="index.html" class="hover:text-purple-400">Uso</a><span>/</span><span class="text-purple-400">Módulo 3.4</span></div></nav>
-
-<header class="bg-gradient-to-br from-purple-900/30 via-dark-800 to-dark-800 py-12 border-b border-dark-600"><div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8"><span class="inline-block px-3 py-1 bg-purple-500/20 text-purple-400 text-xs font-semibold rounded-full mb-4">MÓDULO 3.4</span><h1 class="text-3xl sm:text-4xl font-bold mb-4">⌨️ Os outros comandos</h1><p class="text-lg text-neutral-400 max-w-3xl">Além de <code>plan</code>, há 5 comandos auxiliares. Cada um cobre um caso específico — saber qual usar economiza tokens e tempo.</p></div></header>
-
-<main class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
-
-<section class="mb-16"><div class="flex items-center space-x-4 mb-6"><span class="flex items-center justify-center w-12 h-12 rounded-full bg-purple-500/20 text-purple-400 font-bold text-xl">1</span><h2 class="text-2xl font-bold">🔍 /claudex review @PLAN.md</h2></div>
-<p class="text-neutral-300 mb-4"><strong class="text-purple-400">Quando usar:</strong> você já tem um PLAN.md (gerado por outra fonte ou manualmente). Quer que o Codex audite mas sem alterar o arquivo.</p>
-<div class="bg-purple-900/20 rounded-xl border border-purple-500/30 p-6 mb-6">
-<pre class="code-block">/claudex review @PLAN.md</pre>
-<p class="text-neutral-300 mt-3 text-sm">Codex gera findings.md com observações. Plano original nêo é modificado. Use quando <strong>quer opiniêo</strong> mas pretende decidir manualmente o que mudar.</p>
-</div>
-<p class="text-neutral-300 text-sm"><strong class="text-purple-400">Custo:</strong> menor que <code>plan</code>, pois nêo há rodadas iterativas — só uma revisêo.</p>
-</section>
-
-<section class="mb-16"><div class="flex items-center space-x-4 mb-6"><span class="flex items-center justify-center w-12 h-12 rounded-full bg-purple-500/20 text-purple-400 font-bold text-xl">2</span><h2 class="text-2xl font-bold">🛑 /claudex cancel</h2></div>
-<p class="text-neutral-300 mb-4"><strong class="text-purple-400">Quando usar:</strong> ciclo em andamento foi mal pensado, prompt inicial estava ruim, ou simplesmente nêo vale gastar mais tokens.</p>
-<div class="bg-purple-900/20 rounded-xl border border-purple-500/30 p-6 mb-6">
-<pre class="code-block">/claudex cancel</pre>
-<p class="text-neutral-300 mt-3 text-sm">Para imediatamente. Hook libera o lock, escreve "user_canceled" no decision_signal e retorna ALLOW. Você pode iniciar um novo ciclo sem aguardar.</p>
-</div>
-<p class="text-neutral-300 text-sm"><strong class="text-purple-400">Difere de /rollback:</strong> cancel preserva os arquivos parciais (PLAN.md, findings.md já gerados). Nêo apaga nada.</p>
-</section>
-
-<section class="mb-16"><div class="flex items-center space-x-4 mb-6"><span class="flex items-center justify-center w-12 h-12 rounded-full bg-purple-500/20 text-purple-400 font-bold text-xl">3</span><h2 class="text-2xl font-bold">🔄 /claudex restart</h2></div>
-<p class="text-neutral-300 mb-4"><strong class="text-purple-400">Quando usar:</strong> ciclo travou no meio, mas o tópico ainda é válido. Você quer reiniciar do passo 1 sem mudar a descriçêo.</p>
-<div class="bg-purple-900/20 rounded-xl border border-purple-500/30 p-6 mb-6">
-<pre class="code-block">/claudex restart</pre>
-<p class="text-neutral-300 mt-3 text-sm">Limpa state.yaml, mantém o tópico armazenado, reinicia da rodada 1. Útil quando algo deu errado mas você nêo quer redescrever o problema.</p>
-</div>
-</section>
-
-<section class="mb-16"><div class="flex items-center space-x-4 mb-6"><span class="flex items-center justify-center w-12 h-12 rounded-full bg-purple-500/20 text-purple-400 font-bold text-xl">4</span><h2 class="text-2xl font-bold">🧹 /claudex rollback</h2></div>
-<p class="text-neutral-300 mb-4"><strong class="text-purple-400">Quando usar:</strong> limpeza pesada. Apaga tudo de <code>.claude/claudex/</code> exceto a configuraçêo. Útil quando o estado ficou inconsistente.</p>
-<div class="bg-red-900/20 rounded-xl border border-red-500/30 p-6 mb-6">
-<pre class="code-block">/claudex rollback   <span class="c-key"># pede confirmaçêo</span></pre>
-<p class="text-neutral-300 mt-3 text-sm"><strong class="text-red-400">Atençêo:</strong> apaga PLAN.md, findings-round-*.md, state.yaml, log.txt. Use só quando outras opções nêo funcionaram.</p>
-</div>
-</section>
-
-<section class="mb-16"><div class="flex items-center space-x-4 mb-6"><span class="flex items-center justify-center w-12 h-12 rounded-full bg-purple-500/20 text-purple-400 font-bold text-xl">5</span><h2 class="text-2xl font-bold">📊 /claudex status</h2></div>
-<p class="text-neutral-300 mb-4"><strong class="text-purple-400">Quando usar:</strong> você nêo lembra em que fase do ciclo está, ou quer ver progresso sem aguardar a sumarizaçêo final.</p>
-<div class="bg-purple-900/20 rounded-xl border border-purple-500/30 p-6 mb-6">
-<pre class="code-block">$ /claudex status
+<!DOCTYPE html> <html lang="pt-BR" class="dark"> <head> <script> (function () {
+    try {
+      var html = document.documentElement;
+      var DEF = { theme: 'papel', font: 'serif', fontScale: 100, lineWidth: 66 };
+      var p = clone(DEF);
+      function clone(o) { var r = {}; for (var x in o) r[x] = o[x]; return r; }
+      try {
+        var raw = localStorage.getItem('arckhe.prefs');
+        if (raw) {
+          var parsed = JSON.parse(raw);
+          if (parsed && typeof parsed === 'object') {
+            for (var k in DEF) if (parsed[k] != null) p[k] = parsed[k];
+          }
+        }
+      } catch (e) { p = clone(DEF); }
+      var THEMES = { 'papel': { attr: 'papel', cs: 'light' }, 'sepia': { attr: 'sepia', cs: 'light' }, 'escuro': { attr: 'escuro', cs: 'dark' }, 'dark': { attr: 'escuro', cs: 'dark' } };
+      var t = THEMES[p.theme] || THEMES['papel'];
+      html.setAttribute('data-theme', t.attr);
+      html.style.colorScheme = t.cs;
+      var font = (p.font === 'sans' || p.font === 'hyperlegible') ? p.font : 'serif';
+      html.setAttribute('data-font', font);
+      var s = html.style;
+      var scale = (+p.fontScale || 100);
+      s.setProperty('--fontscale', scale + '%');
+      html.setAttribute('data-fontscale', String(scale));
+      var lw = (+p.lineWidth || 66);
+      s.setProperty('--measure', lw + 'ch');
+      html.setAttribute('data-line-width', lw <= 62 ? 'estreito' : (lw >= 70 ? 'largo' : 'medio'));
+    } catch (err) {
+      try { document.documentElement.setAttribute('data-theme', 'papel'); document.documentElement.style.colorScheme = 'light'; } catch (e) {}
+    }
+  })(); </script> <link rel="icon" href="/capa/favicon.ico" type="image/x-icon"> <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Módulo 3.4 — Outros comandos | iClaudex</title> <script src="https://cdn.tailwindcss.com"></script> <script>tailwind.config={darkMode:'class',theme:{extend:{colors:{primary:'#6C67BD',dark:{900:'#111827',800:'#1f2937',700:'#374151',600:'#4b5563'}}}}}</script> <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Atkinson+Hyperlegible&display=swap" rel="stylesheet"> <style>body{font-family:Inter,sans-serif}.dark body{background-color:#111827}html:not(.dark) body{background-color:#f8fafc}html:not(.dark) .bg-dark-900{background-color:#fff}html:not(.dark) .bg-dark-800{background-color:#f9fafb}html:not(.dark) .bg-dark-700{background-color:#f3f4f6}html:not(.dark) .bg-dark-600{background-color:#e5e7eb}html:not(.dark) .text-neutral-100{color:#111827}html:not(.dark) .text-neutral-300{color:#4b5563}html:not(.dark) .text-neutral-400{color:#6b7280}html:not(.dark) .text-neutral-500{color:#9ca3af}html:not(.dark) .border-dark-600{border-color:#d1d5db}html:not(.dark) .border-dark-700{border-color:#e5e7eb}html:not(.dark) .text-purple-400{color:#7c3aed}html:not(.dark) .bg-purple-500\/20{background-color:rgba(124,58,237,.12)}html:not(.dark) .bg-purple-500\/10{background-color:rgba(124,58,237,.08)}html:not(.dark) .border-purple-500\/30{border-color:rgba(124,58,237,.25)}html:not(.dark) .bg-purple-900\/20{background-color:rgba(124,58,237,.08)}html:not(.dark) .hover\:bg-purple-500\/30:hover{background-color:rgba(124,58,237,.18)}html:not(.dark) .hover\:text-purple-400:hover{color:#7c3aed}html:not(.dark) .hover\:bg-purple-500\/10:hover{background-color:rgba(124,58,237,.08)}html:not(.dark) .hover\:text-teal-400:hover{color:#0d9488}html:not(.dark) .hover\:bg-teal-500\/10:hover{background-color:rgba(13,148,136,.08)}html:not(.dark) .hover\:text-blue-400:hover{color:#2563eb}html:not(.dark) .hover\:bg-blue-500\/10:hover{background-color:rgba(37,99,235,.08)}html:not(.dark) .hover\:text-amber-400:hover{color:#6c67bd}html:not(.dark) .hover\:bg-amber-500\/10:hover{background-color:rgba(217,119,6,.08)}html:not(.dark) [class*=bg-gradient-to]{background-image:none!important}html:not(.dark) .text-primary{color:#6c67bd}html:not(.dark) .bg-primary\/10{background-color:rgba(161,98,7,.08)}html:not(.dark) .border-primary\/40{border-color:rgba(161,98,7,.25)}html:not(.dark) .text-sky-400{color:#697b93}html:not(.dark) .text-yellow-400{color:#6c67bd}html:not(.dark) .hover\:text-sky-300:hover{color:#697b93}html:not(.dark) .hover\:text-yellow-300:hover{color:#6c67bd}html:not(.dark) .text-red-400{color:#b91c1c}html:not(.dark) .bg-red-900\/20{background-color:rgba(185,28,28,.08)}html:not(.dark) .border-red-500\/30{border-color:rgba(185,28,28,.25)}html:not(.dark) .bg-dark-900\/95{background-color:rgba(255,255,255,.95)}pre.code-block{background-color:#0a0f1a;border:1px solid #1f2937;border-radius:.5rem;padding:1rem;overflow-x:auto;font-family:'Courier New',monospace;font-size:.85rem;line-height:1.5}html:not(.dark) pre.code-block{background-color:#f3f4f6;border-color:#d1d5db;color:#111827}.code-block .c-comment{color:#6b7280}.code-block .c-key{color:#c084fc}html:not(.dark) .code-block .c-key{color:#7c3aed}@media (max-width:768px){body{font-size:15px}.container,.maxw,.wrap{padding:0 1rem}h1{font-size:1.8rem}h2{font-size:1.4rem}h3{font-size:1.2rem}.cols,.grid{grid-template-columns:1fr}.menu,.nav{flex-wrap:wrap}.btn,.cta{width:100%;text-align:center}.banner,.hero{padding:2rem 1rem}table{display:block;overflow-x:auto}pre{font-size:.8rem;overflow-x:auto}img,video{max-width:100%;height:auto}}@media (max-width:480px){body{font-size:14px}h1{font-size:1.5rem}h2{font-size:1.2rem}.cols,.grid{grid-template-columns:1fr}.btn,.cta{padding:.7rem 1rem}}@media (min-width:1200px){.container,.wrap{max-width:1100px;margin:0 auto}}/* arckhe-reading-controls */html[data-theme=papel] body{background:#F6F1E7;color:#2A2620}html[data-theme=sepia] body{background:#ECE0C9;color:#43331F}html[data-theme=escuro] body{background:#0E0D14;color:#ECE6D9}html[data-font=sans]{--serif:var(--sans)}html[data-font=hyperlegible]{--serif:"Atkinson Hyperlegible",system-ui,sans-serif;--sans:"Atkinson Hyperlegible",system-ui,sans-serif}html[data-fontscale="112"]{zoom:1.12}html[data-fontscale="125"]{zoom:1.25}html[data-fontscale="90"]{zoom:.9}html[data-font=serif] body{font-family:var(--serif,Georgia,"Times New Roman",serif)}html[data-font=sans] body{font-family:var(--sans,system-ui,Segoe UI,Roboto,sans-serif)}html[data-line-width="62"],html[data-line-width=estreito] main,html[data-line-width="62"] .wrap,html[data-line-width="62"] .container,html[data-line-width="62"] .content{max-width:54ch;margin-left:auto;margin-right:auto}html[data-line-width="70"],html[data-line-width=largo] main,html[data-line-width="70"] .wrap,html[data-line-width="70"] .container,html[data-line-width="70"] .content{max-width:78ch;margin-left:auto;margin-right:auto}.rc-panel{position:fixed;left:14px;bottom:14px;z-index:9998;display:flex;flex-wrap:wrap;gap:4px;max-width:min(560px,calc(100vw - 28px));padding:6px;border-radius:12px;background:color-mix(in srgb,var(--bg,#0E0D14) 85%,transparent);border:1px solid var(--line,#2A2637);backdrop-filter:blur(8px)}.rc-group{display:flex;overflow:hidden;border:1px solid var(--line,#2A2637);border-radius:8px}.rc-btn{background:transparent;border:0;border-right:1px solid var(--line,#2A2637);color:var(--muted,#948DA6);font:600 11px/1 var(--mono,ui-monospace,monospace);letter-spacing:.04em;padding:6px 9px;cursor:pointer}.rc-group .rc-btn:last-child{border-right:0}.rc-btn:hover{color:var(--ink,#ECE6D9);background:rgba(128,128,128,.14)}.rc-btn.is-active,.rc-btn[aria-pressed=true]{background:var(--accent,#6C67BD);color:var(--accent-ink,#FFFFFF)}@media(max-width:640px){.rc-panel{left:8px;right:8px;max-width:none}}</style> </head> <body class="bg-dark-900 text-neutral-100 min-h-screen"> <nav class="sticky top-0 z-50 bg-dark-900/95 backdrop-blur-sm border-b border-dark-600"><div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8"><div class="flex justify-between items-center h-14"><div class="flex items-center space-x-4"><a href="../index.html" class="flex items-center space-x-2 text-yellow-400 hover:text-yellow-300"><span class="text-2xl">🤖</span><span class="font-bold text-lg hidden sm:inline">iClaudex</span></a><span class="text-neutral-600">|</span><a href="https://linnoff88-dev.github.io/arckhe-ai/" target="_blank" class="text-sky-400 hover:text-sky-300 text-sm font-medium">Arckhé</a></div><div class="flex items-center space-x-1 sm:space-x-2"><a href="../trilha1-fundamentos/index.html" class="px-2 py-1.5 rounded-lg text-sm font-semibold text-neutral-400 hover:text-teal-400 hover:bg-teal-500/10 transition-colors"><span class="sm:hidden">T1</span><span class="hidden sm:inline">Fundamentos</span></a><a href="../trilha2-arquitetura/index.html" class="px-2 py-1.5 rounded-lg text-sm font-semibold text-neutral-400 hover:text-blue-400 hover:bg-blue-500/10 transition-colors"><span class="sm:hidden">T2</span><span class="hidden sm:inline">Arquitetura</span></a><a href="index.html" class="px-2 py-1.5 rounded-lg text-sm font-semibold text-purple-400 bg-purple-500/10"><span class="sm:hidden">T3</span><span class="hidden sm:inline">Uso</span></a><a href="../trilha4-avancado/index.html" class="px-2 py-1.5 rounded-lg text-sm font-semibold text-neutral-400 hover:text-amber-400 hover:bg-amber-500/10 transition-colors"><span class="sm:hidden">T4</span><span class="hidden sm:inline">Avançado</span></a><button id="theme-toggle" class="p-2 rounded-lg bg-dark-700 hover:bg-dark-600 transition-colors ml-2"><svg id="theme-toggle-dark-icon" class="hidden w-5 h-5 text-neutral-300" fill="currentColor" viewBox="0 0 20 20"><path d="M17.293 13.293A8 8 0 016.707 2.707a8.001 8.001 0 1010.586 10.586z"></path></svg><svg id="theme-toggle-light-icon" class="hidden w-5 h-5 text-neutral-300" fill="currentColor" viewBox="0 0 20 20"><path d="M10 2a1 1 0 011 1v1a1 1 0 11-2 0V3a1 1 0 011-1zm4 8a4 4 0 11-8 0 4 4 0 018 0zm-.464 4.95l.707.707a1 1 0 001.414-1.414l-.707-.707a1 1 0 00-1.414 1.414zm2.12-10.607a1 1 0 010 1.414l-.706.707a1 1 0 11-1.414-1.414l.707-.707a1 1 0 011.414 0zM17 11a1 1 0 100-2h-1a1 1 0 100 2h1zm-7 4a1 1 0 011 1v1a1 1 0 11-2 0v-1a1 1 0 011-1zM5.05 6.464A1 1 0 106.465 5.05l-.708-.707a1 1 0 00-1.414 1.414l.707.707zm1.414 8.486l-.707.707a1 1 0 01-1.414-1.414l.707-.707a1 1 0 011.414 1.414zM4 11a1 1 0 100-2H3a1 1 0 000 2h1z" fill-rule="evenodd" clip-rule="evenodd"></path></svg></button></div></div></div></nav> <nav class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-4"><div class="flex items-center space-x-2 text-sm text-neutral-400"><a href="../index.html" class="hover:text-purple-400">Início</a><span>/</span><a href="index.html" class="hover:text-purple-400">Uso</a><span>/</span><span class="text-purple-400">Módulo 3.4</span></div></nav> <header class="bg-gradient-to-br from-purple-900/30 via-dark-800 to-dark-800 py-12 border-b border-dark-600"><div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8"><span class="inline-block px-3 py-1 bg-purple-500/20 text-purple-400 text-xs font-semibold rounded-full mb-4">MÓDULO 3.4</span><h1 class="text-3xl sm:text-4xl font-bold mb-4">⌨️ Os outros comandos</h1><p class="text-lg text-neutral-400 max-w-3xl">Além de <code>plan</code>, há 5 comandos auxiliares. Cada um cobre um caso específico — saber qual usar economiza tokens e tempo.</p></div></header> <main class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12"> <section class="mb-16"><div class="flex items-center space-x-4 mb-6"><span class="flex items-center justify-center w-12 h-12 rounded-full bg-purple-500/20 text-purple-400 font-bold text-xl">1</span><h2 class="text-2xl font-bold">🔍 /claudex review @PLAN.md</h2></div> <p class="text-neutral-300 mb-4"><strong class="text-purple-400">Quando usar:</strong> você já tem um PLAN.md (gerado por outra fonte ou manualmente). Quer que o Codex audite mas sem alterar o arquivo.</p> <div class="bg-purple-900/20 rounded-xl border border-purple-500/30 p-6 mb-6"> <pre class="code-block">/claudex review @PLAN.md</pre> <p class="text-neutral-300 mt-3 text-sm">Codex gera findings.md com observações. Plano original não é modificado. Use quando <strong>quer opinião</strong> mas pretende decidir manualmente o que mudar.</p> </div> <p class="text-neutral-300 text-sm"><strong class="text-purple-400">Custo:</strong> menor que <code>plan</code>, pois não há rodadas iterativas — só uma revisão.</p> </section> <section class="mb-16"><div class="flex items-center space-x-4 mb-6"><span class="flex items-center justify-center w-12 h-12 rounded-full bg-purple-500/20 text-purple-400 font-bold text-xl">2</span><h2 class="text-2xl font-bold">🛑 /claudex cancel</h2></div> <p class="text-neutral-300 mb-4"><strong class="text-purple-400">Quando usar:</strong> ciclo em andamento foi mal pensado, prompt inicial estava ruim, ou simplesmente não vale gastar mais tokens.</p> <div class="bg-purple-900/20 rounded-xl border border-purple-500/30 p-6 mb-6"> <pre class="code-block">/claudex cancel</pre> <p class="text-neutral-300 mt-3 text-sm">Para imediatamente. Hook libera o lock, escreve "user_canceled" no decision_signal e retorna ALLOW. Você pode iniciar um novo ciclo sem aguardar.</p> </div> <p class="text-neutral-300 text-sm"><strong class="text-purple-400">Difere de /rollback:</strong> cancel preserva os arquivos parciais (PLAN.md, findings.md já gerados). Não apaga nada.</p> </section> <section class="mb-16"><div class="flex items-center space-x-4 mb-6"><span class="flex items-center justify-center w-12 h-12 rounded-full bg-purple-500/20 text-purple-400 font-bold text-xl">3</span><h2 class="text-2xl font-bold">🔄 /claudex restart</h2></div> <p class="text-neutral-300 mb-4"><strong class="text-purple-400">Quando usar:</strong> ciclo travou no meio, mas o tópico ainda é válido. Você quer reiniciar do passo 1 sem mudar a descrição.</p> <div class="bg-purple-900/20 rounded-xl border border-purple-500/30 p-6 mb-6"> <pre class="code-block">/claudex restart</pre> <p class="text-neutral-300 mt-3 text-sm">Limpa state.yaml, mantém o tópico armazenado, reinicia da rodada 1. Útil quando algo deu errado mas você não quer redescrever o problema.</p> </div> </section> <section class="mb-16"><div class="flex items-center space-x-4 mb-6"><span class="flex items-center justify-center w-12 h-12 rounded-full bg-purple-500/20 text-purple-400 font-bold text-xl">4</span><h2 class="text-2xl font-bold">🧹 /claudex rollback</h2></div> <p class="text-neutral-300 mb-4"><strong class="text-purple-400">Quando usar:</strong> limpeza pesada. Apaga tudo de <code>.claude/claudex/</code> exceto a configuração. Útil quando o estado ficou inconsistente.</p> <div class="bg-red-900/20 rounded-xl border border-red-500/30 p-6 mb-6"> <pre class="code-block">/claudex rollback   <span class="c-key"># pede confirmação</span></pre> <p class="text-neutral-300 mt-3 text-sm"><strong class="text-red-400">Atenção:</strong> apaga PLAN.md, findings-round-*.md, state.yaml, log.txt. Use só quando outras opções não funcionaram.</p> </div> </section> <section class="mb-16"><div class="flex items-center space-x-4 mb-6"><span class="flex items-center justify-center w-12 h-12 rounded-full bg-purple-500/20 text-purple-400 font-bold text-xl">5</span><h2 class="text-2xl font-bold">📊 /claudex status</h2></div> <p class="text-neutral-300 mb-4"><strong class="text-purple-400">Quando usar:</strong> você não lembra em que fase do ciclo está, ou quer ver progresso sem aguardar a sumarização final.</p> <div class="bg-purple-900/20 rounded-xl border border-purple-500/30 p-6 mb-6"> <pre class="code-block">$ /claudex status
 
 Modo: plan
 Fase: reviewing
 Rodada: 2 de 3
-Tópico: "adicionar expiraçêo para links curtos"
+Tópico: "adicionar expiração para links curtos"
 Achados R1: 6 (2 alto, 2 médio, 2 baixo) — 5 integrados
 Achados R2: em andamento
-Tempo decorrido: 4min 12s</pre>
-</div>
-<p class="text-neutral-300">Comando "leve" — só lê state.yaml, nêo dispara nada. Pode rodar a qualquer momento.</p>
-</section>
-
-<section class="mb-16"><div class="flex items-center space-x-4 mb-6"><span class="flex items-center justify-center w-12 h-12 rounded-full bg-purple-500/20 text-purple-400 font-bold text-xl">6</span><h2 class="text-2xl font-bold">🩺 /claudex doctor</h2></div>
-<p class="text-neutral-300 mb-4">Já apresentado no Módulo 3.1. <strong class="text-purple-400">Quando usar:</strong> em qualquer suspeita de erro de ambiente — antes de começar, ou quando algo nêo funcionou como esperado.</p>
-<div class="bg-purple-900/20 rounded-xl border border-purple-500/30 p-6 mb-6">
-<pre class="code-block">/claudex doctor              <span class="c-key"># diagnóstico padrêo</span>
-/claudex doctor --verbose    <span class="c-key"># cada check com detalhe</span></pre>
-</div>
-<p class="text-neutral-300">Pode ser chamado <strong class="text-purple-400">durante um ciclo</strong> sem interromper. Diagnostica sem alterar nada.</p>
-
-<div class="bg-blue-900/20 rounded-xl border border-blue-500/30 p-6 mt-6">
-<h3 class="text-lg font-semibold text-blue-400 mb-3">📋 Tabela rápida de referência</h3>
-<table class="w-full text-sm">
-<thead><tr class="border-b border-dark-600 text-left"><th class="py-2 text-blue-400">Comando</th><th class="py-2 text-blue-400">Quando</th><th class="py-2 text-blue-400">Apaga arquivos?</th></tr></thead>
-<tbody class="text-neutral-300">
-<tr class="border-b border-dark-600/50"><td class="py-2"><code>plan</code></td><td class="py-2">Criar plano novo</td><td class="py-2">nêo</td></tr>
-<tr class="border-b border-dark-600/50"><td class="py-2"><code>review</code></td><td class="py-2">Auditar plano existente</td><td class="py-2">nêo</td></tr>
-<tr class="border-b border-dark-600/50"><td class="py-2"><code>cancel</code></td><td class="py-2">Parar ciclo em andamento</td><td class="py-2">nêo</td></tr>
-<tr class="border-b border-dark-600/50"><td class="py-2"><code>restart</code></td><td class="py-2">Reiniciar ciclo travado</td><td class="py-2">parcial (state.yaml)</td></tr>
-<tr class="border-b border-dark-600/50"><td class="py-2"><code>rollback</code></td><td class="py-2">Limpeza completa</td><td class="py-2">SIM (com confirmaçêo)</td></tr>
-<tr class="border-b border-dark-600/50"><td class="py-2"><code>status</code></td><td class="py-2">Ver progresso</td><td class="py-2">nêo</td></tr>
-<tr><td class="py-2"><code>doctor</code></td><td class="py-2">Diagnóstico ambiente</td><td class="py-2">nêo</td></tr>
-</tbody>
-</table>
-</div>
-</section>
-
-<section class="mb-12"><div class="bg-gradient-to-br from-purple-900/40 via-dark-800 to-dark-800 rounded-xl border border-purple-500/30 p-8">
-<h2 class="text-2xl font-bold mb-6 flex items-center"><span class="mr-3">📌</span> Resumo</h2>
-<div class="space-y-3 mb-8">
-<div class="flex items-start space-x-3"><span class="text-purple-400 mt-1">✓</span><div><strong class="text-white">/review</strong><span class="text-neutral-400"> — auditar plano existente, nêo modifica.</span></div></div>
-<div class="flex items-start space-x-3"><span class="text-purple-400 mt-1">✓</span><div><strong class="text-white">/cancel</strong><span class="text-neutral-400"> — para ciclo, preserva arquivos.</span></div></div>
-<div class="flex items-start space-x-3"><span class="text-purple-400 mt-1">✓</span><div><strong class="text-white">/restart</strong><span class="text-neutral-400"> — reinicia mantendo tópico.</span></div></div>
-<div class="flex items-start space-x-3"><span class="text-purple-400 mt-1">✓</span><div><strong class="text-white">/rollback</strong><span class="text-neutral-400"> — limpeza pesada, apaga tudo.</span></div></div>
-<div class="flex items-start space-x-3"><span class="text-purple-400 mt-1">✓</span><div><strong class="text-white">/status</strong><span class="text-neutral-400"> — leve, mostra fase atual sem afetar nada.</span></div></div>
-<div class="flex items-start space-x-3"><span class="text-purple-400 mt-1">✓</span><div><strong class="text-white">/doctor</strong><span class="text-neutral-400"> — diagnóstico de ambiente, qualquer hora.</span></div></div>
-</div>
-<div class="bg-dark-800/50 rounded-lg p-4 mb-8"><h3 class="font-semibold text-purple-400 mb-2">Próximo Módulo:</h3><p class="text-neutral-300">3.5 — 📁 Usando arquivos de escopo</p></div>
-<div class="flex flex-col sm:flex-row gap-4"><a href="modulo-3-3.html" class="flex-1 text-center px-6 py-3 bg-dark-700 text-neutral-300 rounded-lg font-semibold hover:bg-dark-600 transition-colors">← Anterior</a><a href="modulo-3-5.html" class="flex-1 text-center px-6 py-3 bg-purple-600 text-white rounded-lg font-semibold hover:bg-purple-500 transition-colors">Próximo →</a></div>
-</div></section>
-
-</main>
-<footer class="border-t border-dark-600 py-8 mt-16"><div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 text-center text-neutral-500 text-sm"><p>iClaudex — 2026</p></div></footer>
-<script>const tt=document.getElementById('theme-toggle'),td=document.getElementById('theme-toggle-dark-icon'),tl=document.getElementById('theme-toggle-light-icon'),h=document.documentElement;if(localStorage.getItem('theme')==='light'){td.classList.remove('hidden');h.classList.remove('dark')}else{tl.classList.remove('hidden')}tt.addEventListener('click',()=>{td.classList.toggle('hidden');tl.classList.toggle('hidden');h.classList.toggle('dark');localStorage.setItem('theme',h.classList.contains('dark')?'dark':'light')});</script>
-</body>
-</html>
+Tempo decorrido: 4min 12s</pre> </div> <p class="text-neutral-300">Comando "leve" — só lê state.yaml, não dispara nada. Pode rodar a qualquer momento.</p> </section> <section class="mb-16"><div class="flex items-center space-x-4 mb-6"><span class="flex items-center justify-center w-12 h-12 rounded-full bg-purple-500/20 text-purple-400 font-bold text-xl">6</span><h2 class="text-2xl font-bold">🩺 /claudex doctor</h2></div> <p class="text-neutral-300 mb-4">Já apresentado no Módulo 3.1. <strong class="text-purple-400">Quando usar:</strong> em qualquer suspeita de erro de ambiente — antes de começar, ou quando algo não funcionou como esperado.</p> <div class="bg-purple-900/20 rounded-xl border border-purple-500/30 p-6 mb-6"> <pre class="code-block">/claudex doctor              <span class="c-key"># diagnóstico padrão</span>
+/claudex doctor --verbose    <span class="c-key"># cada check com detalhe</span></pre> </div> <p class="text-neutral-300">Pode ser chamado <strong class="text-purple-400">durante um ciclo</strong> sem interromper. Diagnostica sem alterar nada.</p> <div class="bg-blue-900/20 rounded-xl border border-blue-500/30 p-6 mt-6"> <h3 class="text-lg font-semibold text-blue-400 mb-3">📋 Tabela rápida de referência</h3> <table class="w-full text-sm"> <thead><tr class="border-b border-dark-600 text-left"><th class="py-2 text-blue-400">Comando</th><th class="py-2 text-blue-400">Quando</th><th class="py-2 text-blue-400">Apaga arquivos?</th></tr></thead> <tbody class="text-neutral-300"> <tr class="border-b border-dark-600/50"><td class="py-2"><code>plan</code></td><td class="py-2">Criar plano novo</td><td class="py-2">não</td></tr> <tr class="border-b border-dark-600/50"><td class="py-2"><code>review</code></td><td class="py-2">Auditar plano existente</td><td class="py-2">não</td></tr> <tr class="border-b border-dark-600/50"><td class="py-2"><code>cancel</code></td><td class="py-2">Parar ciclo em andamento</td><td class="py-2">não</td></tr> <tr class="border-b border-dark-600/50"><td class="py-2"><code>restart</code></td><td class="py-2">Reiniciar ciclo travado</td><td class="py-2">parcial (state.yaml)</td></tr> <tr class="border-b border-dark-600/50"><td class="py-2"><code>rollback</code></td><td class="py-2">Limpeza completa</td><td class="py-2">SIM (com confirmação)</td></tr> <tr class="border-b border-dark-600/50"><td class="py-2"><code>status</code></td><td class="py-2">Ver progresso</td><td class="py-2">não</td></tr> <tr><td class="py-2"><code>doctor</code></td><td class="py-2">Diagnóstico ambiente</td><td class="py-2">não</td></tr> </tbody> </table> </div> </section> <section class="mb-12"><div class="bg-gradient-to-br from-purple-900/40 via-dark-800 to-dark-800 rounded-xl border border-purple-500/30 p-8"> <h2 class="text-2xl font-bold mb-6 flex items-center"><span class="mr-3">📌</span> Resumo</h2> <div class="space-y-3 mb-8"> <div class="flex items-start space-x-3"><span class="text-purple-400 mt-1">✓</span><div><strong class="text-white">/review</strong><span class="text-neutral-400"> — auditar plano existente, não modifica.</span></div></div> <div class="flex items-start space-x-3"><span class="text-purple-400 mt-1">✓</span><div><strong class="text-white">/cancel</strong><span class="text-neutral-400"> — para ciclo, preserva arquivos.</span></div></div> <div class="flex items-start space-x-3"><span class="text-purple-400 mt-1">✓</span><div><strong class="text-white">/restart</strong><span class="text-neutral-400"> — reinicia mantendo tópico.</span></div></div> <div class="flex items-start space-x-3"><span class="text-purple-400 mt-1">✓</span><div><strong class="text-white">/rollback</strong><span class="text-neutral-400"> — limpeza pesada, apaga tudo.</span></div></div> <div class="flex items-start space-x-3"><span class="text-purple-400 mt-1">✓</span><div><strong class="text-white">/status</strong><span class="text-neutral-400"> — leve, mostra fase atual sem afetar nada.</span></div></div> <div class="flex items-start space-x-3"><span class="text-purple-400 mt-1">✓</span><div><strong class="text-white">/doctor</strong><span class="text-neutral-400"> — diagnóstico de ambiente, qualquer hora.</span></div></div> </div> <div class="bg-dark-800/50 rounded-lg p-4 mb-8"><h3 class="font-semibold text-purple-400 mb-2">Próximo Módulo:</h3><p class="text-neutral-300">3.5 — 📁 Usando arquivos de escopo</p></div> <div class="flex flex-col sm:flex-row gap-4"><a href="modulo-3-3.html" class="flex-1 text-center px-6 py-3 bg-dark-700 text-neutral-300 rounded-lg font-semibold hover:bg-dark-600 transition-colors">← Anterior</a><a href="modulo-3-5.html" class="flex-1 text-center px-6 py-3 bg-purple-600 text-white rounded-lg font-semibold hover:bg-purple-500 transition-colors">Próximo →</a></div> </div></section> </main> <footer class="border-t border-dark-600 py-8 mt-16"><div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 text-center text-neutral-500 text-sm"><p>iClaudex — 2026</p></div></footer> <script>const tt=document.getElementById('theme-toggle'),td=document.getElementById('theme-toggle-dark-icon'),tl=document.getElementById('theme-toggle-light-icon'),h=document.documentElement;if(localStorage.getItem('theme')==='light'){td.classList.remove('hidden');h.classList.remove('dark')}else{tl.classList.remove('hidden')}tt.addEventListener('click',()=>{td.classList.toggle('hidden');tl.classList.toggle('hidden');h.classList.toggle('dark');localStorage.setItem('theme',h.classList.contains('dark')?'dark':'light')});</script> <script> (function () {
+  try {
+    var DEF = { theme: 'papel', font: 'serif', fontScale: 100, lineWidth: 66 };
+    var p = {};
+    try { var raw = localStorage.getItem('arckhe.prefs');
+      if (raw) { var j = JSON.parse(raw); if (j && typeof j === 'object') p = j; } } catch (e) {}
+    var html = document.documentElement;
+    function set(k, v) { p[k] = v; try { localStorage.setItem('arckhe.prefs', JSON.stringify(p)); } catch (e) {} apply(); }
+    function apply() {
+      var t = p.theme || DEF.theme; if (t === 'dark') t = 'escuro';
+      var f = p.font || DEF.font; var s = p.fontScale || DEF.fontScale; var w = p.lineWidth || DEF.lineWidth;
+      html.setAttribute('data-theme', t);
+      try { html.style.colorScheme = (t === 'escuro') ? 'dark' : 'light'; } catch (e) {}
+      html.setAttribute('data-font', f);
+      html.setAttribute('data-fontscale', String(s));
+      html.setAttribute('data-line-width', String(w));
+      var sel = '[data-arckhe-set-theme],[data-arckhe-set-font],[data-arckhe-set-fontscale],[data-arckhe-set-linewidth]';
+      document.querySelectorAll(sel).forEach(function (b) {
+        var key, val;
+        if (b.hasAttribute('data-arckhe-set-theme')) { key = 'theme'; val = b.getAttribute('data-arckhe-set-theme'); }
+        else if (b.hasAttribute('data-arckhe-set-font')) { key = 'font'; val = b.getAttribute('data-arckhe-set-font'); }
+        else if (b.hasAttribute('data-arckhe-set-fontscale')) { key = 'fontScale'; val = b.getAttribute('data-arckhe-set-fontscale'); }
+        else { key = 'lineWidth'; val = b.getAttribute('data-arckhe-set-linewidth'); }
+        var cur = p[key] != null ? String(p[key]) : String(DEF[key]);
+        if (key === 'theme' && cur === 'dark') cur = 'escuro';
+        var on = cur === String(val);
+        b.setAttribute('aria-pressed', on ? 'true' : 'false');
+        b.classList.toggle('is-active', on);
+      });
+    }
+    document.addEventListener('click', function (e) {
+      var b = e.target.closest('[data-arckhe-set-theme],[data-arckhe-set-font],[data-arckhe-set-fontscale],[data-arckhe-set-linewidth]');
+      if (!b) return;
+      if (b.hasAttribute('data-arckhe-set-theme')) set('theme', b.getAttribute('data-arckhe-set-theme'));
+      else if (b.hasAttribute('data-arckhe-set-font')) set('font', b.getAttribute('data-arckhe-set-font'));
+      else if (b.hasAttribute('data-arckhe-set-fontscale')) set('fontScale', +b.getAttribute('data-arckhe-set-fontscale'));
+      else set('lineWidth', +b.getAttribute('data-arckhe-set-linewidth'));
+    });
+    apply();
+  } catch (err) {}
+})(); </script>
+</body> </html> 

@@ -1,170 +1,38 @@
-<!DOCTYPE html>
-<html lang="pt-BR" class="dark">
-<head>
-<link rel="icon" href="/capa/favicon.ico" type="image/x-icon">
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Módulo 1.3 — O ciclo em 5 passos | iClaudex</title>
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    tailwind.config = { darkMode: 'class', theme: { extend: { colors: { primary: '#6C67BD', dark: { 900: '#111827', 800: '#1f2937', 700: '#374151', 600: '#4b5563' } } } } }
-  </script>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <style>
-    body { font-family: 'Inter', sans-serif; }
-    .dark body { background-color: #111827; }
-    html:not(.dark) body { background-color: #f8fafc; }
-    html:not(.dark) .bg-dark-900 { background-color: #ffffff; }
-    html:not(.dark) .bg-dark-800 { background-color: #f9fafb; }
-    html:not(.dark) .bg-dark-700 { background-color: #f3f4f6; }
-    html:not(.dark) .bg-dark-600 { background-color: #e5e7eb; }
-    html:not(.dark) .text-neutral-100 { color: #111827; }
-    html:not(.dark) .text-neutral-300 { color: #4b5563; }
-    html:not(.dark) .text-neutral-400 { color: #6b7280; }
-    html:not(.dark) .text-neutral-500 { color: #9ca3af; }
-    html:not(.dark) .border-dark-600 { border-color: #d1d5db; }
-    html:not(.dark) .border-dark-700 { border-color: #e5e7eb; }
-    html:not(.dark) .text-teal-400 { color: #0d9488; }
-    html:not(.dark) .bg-teal-500\/20 { background-color: rgba(13, 148, 136, 0.12); }
-    html:not(.dark) .bg-teal-500\/10 { background-color: rgba(13, 148, 136, 0.08); }
-    html:not(.dark) .border-teal-500\/30 { border-color: rgba(13, 148, 136, 0.25); }
-    html:not(.dark) .hover\:bg-teal-500\/30:hover { background-color: rgba(13, 148, 136, 0.18); }
-    html:not(.dark) .hover\:text-teal-400:hover { color: #0d9488; }
-    html:not(.dark) .hover\:bg-teal-500\/10:hover { background-color: rgba(13, 148, 136, 0.08); }
-    html:not(.dark) .hover\:text-blue-400:hover { color: #2563eb; }
-    html:not(.dark) .hover\:bg-blue-500\/10:hover { background-color: rgba(37, 99, 235, 0.08); }
-    html:not(.dark) .hover\:text-purple-400:hover { color: #7c3aed; }
-    html:not(.dark) .hover\:bg-purple-500\/10:hover { background-color: rgba(124, 58, 237, 0.08); }
-    html:not(.dark) .hover\:text-amber-400:hover { color: #6C67BD; }
-    html:not(.dark) .hover\:bg-amber-500\/10:hover { background-color: rgba(217, 119, 6, 0.08); }
-    html:not(.dark) [class*="bg-gradient-to"] { background-image: none !important; }
-    html:not(.dark) .text-primary { color: #6C67BD; }
-    html:not(.dark) .bg-primary\/10 { background-color: rgba(108, 103, 189, 0.12); }
-    html:not(.dark) .border-primary\/40 { border-color: rgba(108, 103, 189, 0.35); }
-    html:not(.dark) .text-sky-400 { color: #697B93; }
-    html:not(.dark) .text-yellow-400 { color: #6C67BD; }
-    html:not(.dark) .hover\:text-sky-300:hover { color: #697B93; }
-    html:not(.dark) .hover\:text-yellow-300:hover { color: #6C67BD; }
-    html:not(.dark) .text-red-400 { color: #b91c1c; }
-    html:not(.dark) .bg-red-900\/20 { background-color: rgba(185, 28, 28, 0.08); }
-    html:not(.dark) .border-red-500\/30 { border-color: rgba(185, 28, 28, 0.25); }
-    html:not(.dark) .text-blue-400 { color: #2563eb; }
-    html:not(.dark) .bg-blue-900\/20 { background-color: rgba(37, 99, 235, 0.08); }
-    html:not(.dark) .border-blue-500\/30 { border-color: rgba(37, 99, 235, 0.25); }
-    html:not(.dark) .bg-dark-900\/95 { background-color: rgba(255, 255, 255, 0.95); }
-    pre.code-block { background-color: #0a0f1a; border: 1px solid #1f2937; border-radius: 0.5rem; padding: 1rem; overflow-x: auto; font-family: 'Courier New', monospace; font-size: 0.85rem; line-height: 1.5; }
-    html:not(.dark) pre.code-block { background-color: #f3f4f6; border-color: #d1d5db; color: #111827; }
-    .code-block .c-comment { color: #6b7280; }
-    .code-block .c-key { color: #2dd4bf; }
-    .code-block .c-str { color: #AA85B1; }
-    html:not(.dark) .code-block .c-key { color: #0d9488; }
-    html:not(.dark) .code-block .c-str { color: #6C67BD; }
-  
-/* === ARCKHÉ Responsive === */
-@media (max-width: 768px) {
-    body { font-size: 15px; }
-    .wrap, .container, .maxw { padding: 0 1rem; }
-    h1 { font-size: 1.8rem; }
-    h2 { font-size: 1.4rem; }
-    h3 { font-size: 1.2rem; }
-    .grid, .cols { grid-template-columns: 1fr; }
-    .nav, .menu { flex-wrap: wrap; }
-    .btn, .cta { width: 100%; text-align: center; }
-    .hero, .banner { padding: 2rem 1rem; }
-    table { display: block; overflow-x: auto; }
-    pre { font-size: 0.8rem; overflow-x: auto; }
-    img, video { max-width: 100%; height: auto; }
-}
-@media (max-width: 480px) {
-    body { font-size: 14px; }
-    h1 { font-size: 1.5rem; }
-    h2 { font-size: 1.2rem; }
-    .grid, .cols { grid-template-columns: 1fr; }
-    .btn, .cta { padding: 0.7rem 1rem; }
-}
-@media (min-width: 1200px) {
-    .wrap, .container { max-width: 1100px; margin: 0 auto; }
-}
-/* Viewport meta (se não existir) */
-
-</style>
-</head>
-<body class="bg-dark-900 text-neutral-100 min-h-screen">
-
-  <nav class="sticky top-0 z-50 bg-dark-900/95 backdrop-blur-sm border-b border-dark-600">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="flex justify-between items-center h-14">
-        <div class="flex items-center space-x-4">
-          <a href="../index.html" class="flex items-center space-x-2 text-yellow-400 hover:text-yellow-300"><span class="text-2xl">🤖</span><span class="font-bold text-lg hidden sm:inline">iClaudex</span></a>
-          <span class="text-neutral-600">|</span>
-          <a href="https://linnoff88-dev.github.io/arckhe-ai/" target="_blank" class="text-sky-400 hover:text-sky-300 text-sm font-medium">ARCKHÉ AI</a>
-        </div>
-        <div class="flex items-center space-x-1 sm:space-x-2">
-          <a href="index.html" class="px-2 py-1.5 rounded-lg text-sm font-semibold text-teal-400 bg-teal-500/10"><span class="sm:hidden">T1</span><span class="hidden sm:inline">Fundamentos</span></a>
-          <a href="../trilha2-arquitetura/index.html" class="px-2 py-1.5 rounded-lg text-sm font-semibold text-neutral-400 hover:text-blue-400 hover:bg-blue-500/10 transition-colors"><span class="sm:hidden">T2</span><span class="hidden sm:inline">Arquitetura</span></a>
-          <a href="../trilha3-uso/index.html" class="px-2 py-1.5 rounded-lg text-sm font-semibold text-neutral-400 hover:text-purple-400 hover:bg-purple-500/10 transition-colors"><span class="sm:hidden">T3</span><span class="hidden sm:inline">Uso</span></a>
-          <a href="../trilha4-avancado/index.html" class="px-2 py-1.5 rounded-lg text-sm font-semibold text-neutral-400 hover:text-amber-400 hover:bg-amber-500/10 transition-colors"><span class="sm:hidden">T4</span><span class="hidden sm:inline">Avançado</span></a>
-          <button id="theme-toggle" class="p-2 rounded-lg bg-dark-700 hover:bg-dark-600 transition-colors ml-2">
-            <svg id="theme-toggle-dark-icon" class="hidden w-5 h-5 text-neutral-300" fill="currentColor" viewBox="0 0 20 20"><path d="M17.293 13.293A8 8 0 016.707 2.707a8.001 8.001 0 1010.586 10.586z"></path></svg>
-            <svg id="theme-toggle-light-icon" class="hidden w-5 h-5 text-neutral-300" fill="currentColor" viewBox="0 0 20 20"><path d="M10 2a1 1 0 011 1v1a1 1 0 11-2 0V3a1 1 0 011-1zm4 8a4 4 0 11-8 0 4 4 0 018 0zm-.464 4.95l.707.707a1 1 0 001.414-1.414l-.707-.707a1 1 0 00-1.414 1.414zm2.12-10.607a1 1 0 010 1.414l-.706.707a1 1 0 11-1.414-1.414l.707-.707a1 1 0 011.414 0zM17 11a1 1 0 100-2h-1a1 1 0 100 2h1zm-7 4a1 1 0 011 1v1a1 1 0 11-2 0v-1a1 1 0 011-1zM5.05 6.464A1 1 0 106.465 5.05l-.708-.707a1 1 0 00-1.414 1.414l.707.707zm1.414 8.486l-.707.707a1 1 0 01-1.414-1.414l.707-.707a1 1 0 011.414 1.414zM4 11a1 1 0 100-2H3a1 1 0 000 2h1z" fill-rule="evenodd" clip-rule="evenodd"></path></svg>
-          </button>
-        </div>
-      </div>
-    </div>
-  </nav>
-
-  <nav class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
-    <div class="flex items-center space-x-2 text-sm text-neutral-400">
-      <a href="../index.html" class="hover:text-teal-400">Início</a><span>/</span>
-      <a href="index.html" class="hover:text-teal-400">Fundamentos</a><span>/</span>
-      <span class="text-teal-400">Módulo 1.3</span>
-    </div>
-  </nav>
-
-  <header class="bg-gradient-to-br from-teal-900/30 via-dark-800 to-dark-800 py-12 border-b border-dark-600">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-      <span class="inline-block px-3 py-1 bg-teal-500/20 text-teal-400 text-xs font-semibold rounded-full mb-4">MÓDULO 1.3</span>
-      <h1 class="text-3xl sm:text-4xl font-bold mb-4">🔄 O ciclo em 5 passos</h1>
-      <p class="text-lg text-neutral-400 max-w-3xl mb-6">
-        Rascunho → Avaliar → Revisar → Repetir → Pronto. O coraçêo do Claudex em uma figura só.
-        Aqui você fixa o modelo mental que vai usar pra sempre.
-      </p>
-      <div class="grid grid-cols-4 gap-4 mt-4 max-w-2xl">
-        <div class="bg-dark-800/50 rounded-lg p-3 border border-dark-600"><div class="text-xl font-bold text-teal-400">6</div><div class="text-xs text-neutral-400">Tópicos</div></div>
-        <div class="bg-dark-800/50 rounded-lg p-3 border border-dark-600"><div class="text-xl font-bold text-teal-400">~7</div><div class="text-xs text-neutral-400">Minutos</div></div>
-        <div class="bg-dark-800/50 rounded-lg p-3 border border-dark-600"><div class="text-xl font-bold text-teal-400">Iniciante</div><div class="text-xs text-neutral-400">Nível</div></div>
-        <div class="bg-dark-800/50 rounded-lg p-3 border border-dark-600"><div class="text-xl font-bold text-teal-400">Visual</div><div class="text-xs text-neutral-400">Tipo</div></div>
-      </div>
-    </div>
-  </header>
-
-  <main class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
-
-    <!-- IMAGEM HERO DO CICLO -->
-    <div class="mb-16 bg-dark-800 rounded-xl border border-dark-600 p-6">
-      <img src="../images/ciclo.png" alt="O ciclo do Claudex" class="w-full rounded-lg">
-      <p class="text-center text-sm text-neutral-500 mt-4">Os 5 passos do ciclo: Rascunho → Avaliar → Revisar → Repetir → Pronto</p>
-    </div>
-
-    <!-- TOPICO 1 -->
-    <section id="topico-1" class="mb-16">
-      <div class="flex items-center space-x-4 mb-6">
-        <span class="flex items-center justify-center w-12 h-12 rounded-full bg-teal-500/20 text-teal-400 font-bold text-xl">1</span>
-        <h2 class="text-2xl font-bold">📝 Rascunho — Claude escreve PLAN.md</h2>
-      </div>
-
-      <p class="text-neutral-300 mb-6 leading-relaxed">
-        O ciclo começa com você invocando <code class="text-teal-400">/claudex plan</code> e
-        descrevendo o que quer construir. Claude lê seu pedido (e arquivos de escopo, se passados)
-        e gera a primeira versêo do <strong class="text-teal-400">PLAN.md</strong>.
-      </p>
-
-      <div class="bg-blue-900/20 rounded-xl border border-blue-500/30 p-6 mb-6">
-        <h3 class="text-lg font-semibold text-blue-400 mb-4 flex items-center"><span class="mr-2">📄</span> Como o PLAN.md inicial se parece</h3>
-<pre class="code-block"><span class="c-comment"># PLAN.md (rascunho — antes da revisêo)</span>
+<!DOCTYPE html> <html lang="pt-BR" class="dark"> <head> <script> (function () {
+    try {
+      var html = document.documentElement;
+      var DEF = { theme: 'papel', font: 'serif', fontScale: 100, lineWidth: 66 };
+      var p = clone(DEF);
+      function clone(o) { var r = {}; for (var x in o) r[x] = o[x]; return r; }
+      try {
+        var raw = localStorage.getItem('arckhe.prefs');
+        if (raw) {
+          var parsed = JSON.parse(raw);
+          if (parsed && typeof parsed === 'object') {
+            for (var k in DEF) if (parsed[k] != null) p[k] = parsed[k];
+          }
+        }
+      } catch (e) { p = clone(DEF); }
+      var THEMES = { 'papel': { attr: 'papel', cs: 'light' }, 'sepia': { attr: 'sepia', cs: 'light' }, 'escuro': { attr: 'escuro', cs: 'dark' }, 'dark': { attr: 'escuro', cs: 'dark' } };
+      var t = THEMES[p.theme] || THEMES['papel'];
+      html.setAttribute('data-theme', t.attr);
+      html.style.colorScheme = t.cs;
+      var font = (p.font === 'sans' || p.font === 'hyperlegible') ? p.font : 'serif';
+      html.setAttribute('data-font', font);
+      var s = html.style;
+      var scale = (+p.fontScale || 100);
+      s.setProperty('--fontscale', scale + '%');
+      html.setAttribute('data-fontscale', String(scale));
+      var lw = (+p.lineWidth || 66);
+      s.setProperty('--measure', lw + 'ch');
+      html.setAttribute('data-line-width', lw <= 62 ? 'estreito' : (lw >= 70 ? 'largo' : 'medio'));
+    } catch (err) {
+      try { document.documentElement.setAttribute('data-theme', 'papel'); document.documentElement.style.colorScheme = 'light'; } catch (e) {}
+    }
+  })(); </script> <link rel="icon" href="/capa/favicon.ico" type="image/x-icon"> <meta charset="UTF-8"> <meta name="viewport" content="width=device-width,initial-scale=1"> <title>Módulo 1.3 — O ciclo em 5 passos | iClaudex</title> <script src="https://cdn.tailwindcss.com"></script> <script> tailwind.config = { darkMode: 'class', theme: { extend: { colors: { primary: '#6C67BD', dark: { 900: '#111827', 800: '#1f2937', 700: '#374151', 600: '#4b5563' } } } } } </script> <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Atkinson+Hyperlegible&display=swap" rel="stylesheet"> <style>body{font-family:Inter,sans-serif}.dark body{background-color:#111827}html:not(.dark) body{background-color:#f8fafc}html:not(.dark) .bg-dark-900{background-color:#fff}html:not(.dark) .bg-dark-800{background-color:#f9fafb}html:not(.dark) .bg-dark-700{background-color:#f3f4f6}html:not(.dark) .bg-dark-600{background-color:#e5e7eb}html:not(.dark) .text-neutral-100{color:#111827}html:not(.dark) .text-neutral-300{color:#4b5563}html:not(.dark) .text-neutral-400{color:#6b7280}html:not(.dark) .text-neutral-500{color:#9ca3af}html:not(.dark) .border-dark-600{border-color:#d1d5db}html:not(.dark) .border-dark-700{border-color:#e5e7eb}html:not(.dark) .text-teal-400{color:#0d9488}html:not(.dark) .bg-teal-500\/20{background-color:rgba(13,148,136,.12)}html:not(.dark) .bg-teal-500\/10{background-color:rgba(13,148,136,.08)}html:not(.dark) .border-teal-500\/30{border-color:rgba(13,148,136,.25)}html:not(.dark) .hover\:bg-teal-500\/30:hover{background-color:rgba(13,148,136,.18)}html:not(.dark) .hover\:text-teal-400:hover{color:#0d9488}html:not(.dark) .hover\:bg-teal-500\/10:hover{background-color:rgba(13,148,136,.08)}html:not(.dark) .hover\:text-blue-400:hover{color:#2563eb}html:not(.dark) .hover\:bg-blue-500\/10:hover{background-color:rgba(37,99,235,.08)}html:not(.dark) .hover\:text-purple-400:hover{color:#7c3aed}html:not(.dark) .hover\:bg-purple-500\/10:hover{background-color:rgba(124,58,237,.08)}html:not(.dark) .hover\:text-amber-400:hover{color:#6c67bd}html:not(.dark) .hover\:bg-amber-500\/10:hover{background-color:rgba(217,119,6,.08)}html:not(.dark) [class*=bg-gradient-to]{background-image:none!important}html:not(.dark) .text-primary{color:#6c67bd}html:not(.dark) .bg-primary\/10{background-color:rgba(108,103,189,.12)}html:not(.dark) .border-primary\/40{border-color:rgba(108,103,189,.35)}html:not(.dark) .text-sky-400{color:#697b93}html:not(.dark) .text-yellow-400{color:#6c67bd}html:not(.dark) .hover\:text-sky-300:hover{color:#697b93}html:not(.dark) .hover\:text-yellow-300:hover{color:#6c67bd}html:not(.dark) .text-red-400{color:#b91c1c}html:not(.dark) .bg-red-900\/20{background-color:rgba(185,28,28,.08)}html:not(.dark) .border-red-500\/30{border-color:rgba(185,28,28,.25)}html:not(.dark) .text-blue-400{color:#2563eb}html:not(.dark) .bg-blue-900\/20{background-color:rgba(37,99,235,.08)}html:not(.dark) .border-blue-500\/30{border-color:rgba(37,99,235,.25)}html:not(.dark) .bg-dark-900\/95{background-color:rgba(255,255,255,.95)}pre.code-block{background-color:#0a0f1a;border:1px solid #1f2937;border-radius:.5rem;padding:1rem;overflow-x:auto;font-family:'Courier New',monospace;font-size:.85rem;line-height:1.5}html:not(.dark) pre.code-block{background-color:#f3f4f6;border-color:#d1d5db;color:#111827}.code-block .c-comment{color:#6b7280}.code-block .c-key{color:#2dd4bf}.code-block .c-str{color:#aa85b1}html:not(.dark) .code-block .c-key{color:#0d9488}html:not(.dark) .code-block .c-str{color:#6c67bd}@media (max-width:768px){body{font-size:15px}.container,.maxw,.wrap{padding:0 1rem}h1{font-size:1.8rem}h2{font-size:1.4rem}h3{font-size:1.2rem}.cols,.grid{grid-template-columns:1fr}.menu,.nav{flex-wrap:wrap}.btn,.cta{width:100%;text-align:center}.banner,.hero{padding:2rem 1rem}table{display:block;overflow-x:auto}pre{font-size:.8rem;overflow-x:auto}img,video{max-width:100%;height:auto}}@media (max-width:480px){body{font-size:14px}h1{font-size:1.5rem}h2{font-size:1.2rem}.cols,.grid{grid-template-columns:1fr}.btn,.cta{padding:.7rem 1rem}}@media (min-width:1200px){.container,.wrap{max-width:1100px;margin:0 auto}}/* arckhe-reading-controls */html[data-theme=papel] body{background:#F6F1E7;color:#2A2620}html[data-theme=sepia] body{background:#ECE0C9;color:#43331F}html[data-theme=escuro] body{background:#0E0D14;color:#ECE6D9}html[data-font=sans]{--serif:var(--sans)}html[data-font=hyperlegible]{--serif:"Atkinson Hyperlegible",system-ui,sans-serif;--sans:"Atkinson Hyperlegible",system-ui,sans-serif}html[data-fontscale="112"]{zoom:1.12}html[data-fontscale="125"]{zoom:1.25}html[data-fontscale="90"]{zoom:.9}html[data-font=serif] body{font-family:var(--serif,Georgia,"Times New Roman",serif)}html[data-font=sans] body{font-family:var(--sans,system-ui,Segoe UI,Roboto,sans-serif)}html[data-line-width="62"],html[data-line-width=estreito] main,html[data-line-width="62"] .wrap,html[data-line-width="62"] .container,html[data-line-width="62"] .content{max-width:54ch;margin-left:auto;margin-right:auto}html[data-line-width="70"],html[data-line-width=largo] main,html[data-line-width="70"] .wrap,html[data-line-width="70"] .container,html[data-line-width="70"] .content{max-width:78ch;margin-left:auto;margin-right:auto}.rc-panel{position:fixed;left:14px;bottom:14px;z-index:9998;display:flex;flex-wrap:wrap;gap:4px;max-width:min(560px,calc(100vw - 28px));padding:6px;border-radius:12px;background:color-mix(in srgb,var(--bg,#0E0D14) 85%,transparent);border:1px solid var(--line,#2A2637);backdrop-filter:blur(8px)}.rc-group{display:flex;overflow:hidden;border:1px solid var(--line,#2A2637);border-radius:8px}.rc-btn{background:transparent;border:0;border-right:1px solid var(--line,#2A2637);color:var(--muted,#948DA6);font:600 11px/1 var(--mono,ui-monospace,monospace);letter-spacing:.04em;padding:6px 9px;cursor:pointer}.rc-group .rc-btn:last-child{border-right:0}.rc-btn:hover{color:var(--ink,#ECE6D9);background:rgba(128,128,128,.14)}.rc-btn.is-active,.rc-btn[aria-pressed=true]{background:var(--accent,#6C67BD);color:var(--accent-ink,#FFFFFF)}@media(max-width:640px){.rc-panel{left:8px;right:8px;max-width:none}}</style> </head> <body class="bg-dark-900 text-neutral-100 min-h-screen"> <nav class="sticky top-0 z-50 bg-dark-900/95 backdrop-blur-sm border-b border-dark-600"> <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8"> <div class="flex justify-between items-center h-14"> <div class="flex items-center space-x-4"> <a href="../index.html" class="flex items-center space-x-2 text-yellow-400 hover:text-yellow-300"><span class="text-2xl">🤖</span><span class="font-bold text-lg hidden sm:inline">iClaudex</span></a> <span class="text-neutral-600">|</span> <a href="https://linnoff88-dev.github.io/arckhe-ai/" target="_blank" class="text-sky-400 hover:text-sky-300 text-sm font-medium">Arckhé</a> </div> <div class="flex items-center space-x-1 sm:space-x-2"> <a href="index.html" class="px-2 py-1.5 rounded-lg text-sm font-semibold text-teal-400 bg-teal-500/10"><span class="sm:hidden">T1</span><span class="hidden sm:inline">Fundamentos</span></a> <a href="../trilha2-arquitetura/index.html" class="px-2 py-1.5 rounded-lg text-sm font-semibold text-neutral-400 hover:text-blue-400 hover:bg-blue-500/10 transition-colors"><span class="sm:hidden">T2</span><span class="hidden sm:inline">Arquitetura</span></a> <a href="../trilha3-uso/index.html" class="px-2 py-1.5 rounded-lg text-sm font-semibold text-neutral-400 hover:text-purple-400 hover:bg-purple-500/10 transition-colors"><span class="sm:hidden">T3</span><span class="hidden sm:inline">Uso</span></a> <a href="../trilha4-avancado/index.html" class="px-2 py-1.5 rounded-lg text-sm font-semibold text-neutral-400 hover:text-amber-400 hover:bg-amber-500/10 transition-colors"><span class="sm:hidden">T4</span><span class="hidden sm:inline">Avançado</span></a> <button id="theme-toggle" class="p-2 rounded-lg bg-dark-700 hover:bg-dark-600 transition-colors ml-2"> <svg id="theme-toggle-dark-icon" class="hidden w-5 h-5 text-neutral-300" fill="currentColor" viewBox="0 0 20 20"><path d="M17.293 13.293A8 8 0 016.707 2.707a8.001 8.001 0 1010.586 10.586z"></path></svg> <svg id="theme-toggle-light-icon" class="hidden w-5 h-5 text-neutral-300" fill="currentColor" viewBox="0 0 20 20"><path d="M10 2a1 1 0 011 1v1a1 1 0 11-2 0V3a1 1 0 011-1zm4 8a4 4 0 11-8 0 4 4 0 018 0zm-.464 4.95l.707.707a1 1 0 001.414-1.414l-.707-.707a1 1 0 00-1.414 1.414zm2.12-10.607a1 1 0 010 1.414l-.706.707a1 1 0 11-1.414-1.414l.707-.707a1 1 0 011.414 0zM17 11a1 1 0 100-2h-1a1 1 0 100 2h1zm-7 4a1 1 0 011 1v1a1 1 0 11-2 0v-1a1 1 0 011-1zM5.05 6.464A1 1 0 106.465 5.05l-.708-.707a1 1 0 00-1.414 1.414l.707.707zm1.414 8.486l-.707.707a1 1 0 01-1.414-1.414l.707-.707a1 1 0 011.414 1.414zM4 11a1 1 0 100-2H3a1 1 0 000 2h1z" fill-rule="evenodd" clip-rule="evenodd"></path></svg> </button> </div> </div> </div> </nav> <nav class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-4"> <div class="flex items-center space-x-2 text-sm text-neutral-400"> <a href="../index.html" class="hover:text-teal-400">Início</a><span>/</span> <a href="index.html" class="hover:text-teal-400">Fundamentos</a><span>/</span> <span class="text-teal-400">Módulo 1.3</span> </div> </nav> <header class="bg-gradient-to-br from-teal-900/30 via-dark-800 to-dark-800 py-12 border-b border-dark-600"> <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8"> <span class="inline-block px-3 py-1 bg-teal-500/20 text-teal-400 text-xs font-semibold rounded-full mb-4">MÓDULO 1.3</span> <h1 class="text-3xl sm:text-4xl font-bold mb-4">🔄 O ciclo em 5 passos</h1> <p class="text-lg text-neutral-400 max-w-3xl mb-6"> Rascunho → Avaliar → Revisar → Repetir → Pronto. O coração do Claudex em uma figura só. Aqui você fixa o modelo mental que vai usar pra sempre. </p> <div class="grid grid-cols-4 gap-4 mt-4 max-w-2xl"> <div class="bg-dark-800/50 rounded-lg p-3 border border-dark-600"><div class="text-xl font-bold text-teal-400">6</div><div class="text-xs text-neutral-400">Tópicos</div></div> <div class="bg-dark-800/50 rounded-lg p-3 border border-dark-600"><div class="text-xl font-bold text-teal-400">~7</div><div class="text-xs text-neutral-400">Minutos</div></div> <div class="bg-dark-800/50 rounded-lg p-3 border border-dark-600"><div class="text-xl font-bold text-teal-400">Iniciante</div><div class="text-xs text-neutral-400">Nível</div></div> <div class="bg-dark-800/50 rounded-lg p-3 border border-dark-600"><div class="text-xl font-bold text-teal-400">Visual</div><div class="text-xs text-neutral-400">Tipo</div></div> </div> </div> </header> <main class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12"> <div class="mb-16 bg-dark-800 rounded-xl border border-dark-600 p-6"> <img src="../images/ciclo.png" alt="O ciclo do Claudex" class="w-full rounded-lg"> <p class="text-center text-sm text-neutral-500 mt-4">Os 5 passos do ciclo: Rascunho → Avaliar → Revisar → Repetir → Pronto</p> </div> <section id="topico-1" class="mb-16"> <div class="flex items-center space-x-4 mb-6"> <span class="flex items-center justify-center w-12 h-12 rounded-full bg-teal-500/20 text-teal-400 font-bold text-xl">1</span> <h2 class="text-2xl font-bold">📝 Rascunho — Claude escreve PLAN.md</h2> </div> <p class="text-neutral-300 mb-6 leading-relaxed"> O ciclo começa com você invocando <code class="text-teal-400">/claudex plan</code> e descrevendo o que quer construir. Claude lê seu pedido (e arquivos de escopo, se passados) e gera a primeira versão do <strong class="text-teal-400">PLAN.md</strong>. </p> <div class="bg-blue-900/20 rounded-xl border border-blue-500/30 p-6 mb-6"> <h3 class="text-lg font-semibold text-blue-400 mb-4 flex items-center"><span class="mr-2">📄</span> Como o PLAN.md inicial se parece</h3> <pre class="code-block"><span class="c-comment"># PLAN.md (rascunho — antes da revisão)</span>
 
 <span class="c-key">## Objetivo</span>
-Adicionar expiraçêo para links curtos.
+Adicionar expiração para links curtos.
 
 <span class="c-key">## Abordagem</span>
 - Adicionar coluna <span class="c-str">expires_at</span> na tabela <span class="c-str">links</span>
@@ -178,81 +46,31 @@ Adicionar expiraçêo para links curtos.
 4. Testes (2h)
 
 <span class="c-key">## Riscos</span>
-- Nenhum identificado.</pre>
-        <p class="text-neutral-300 mt-3 text-sm">É um rascunho. Funcional, mas vago. Sem rollback, sem observabilidade, sem critério de aceite mensurável. <strong>É exatamente isso que o ciclo vai endurecer.</strong></p>
-      </div>
-
-      <div class="bg-gradient-to-br from-teal-900/30 to-dark-800 rounded-xl border border-teal-500/30 p-6 mb-6">
-        <h3 class="text-lg font-semibold text-teal-400 mb-4 flex items-center"><span class="mr-2">💡</span> O que importa nesta fase</h3>
-        <p class="text-neutral-300 mb-3">O rascunho NêO precisa ser perfeito. Ele só precisa ser:</p>
-        <ul class="space-y-2 text-neutral-300">
-          <li class="flex items-start space-x-2"><span class="text-teal-400 mt-1">•</span><span><strong>Completo o suficiente</strong> pra Codex conseguir criticar — sem buracos óbvios</span></li>
-          <li class="flex items-start space-x-2"><span class="text-teal-400 mt-1">•</span><span><strong>Específico no objetivo</strong> — vago aqui = vago em todas as rodadas</span></li>
-          <li class="flex items-start space-x-2"><span class="text-teal-400 mt-1">•</span><span><strong>Honesto sobre o que sabe</strong> — se nêo sabe, escreve "a investigar"</span></li>
-        </ul>
-      </div>
-    </section>
-
-    <!-- TOPICO 2 -->
-    <section id="topico-2" class="mb-16">
-      <div class="flex items-center space-x-4 mb-6">
-        <span class="flex items-center justify-center w-12 h-12 rounded-full bg-teal-500/20 text-teal-400 font-bold text-xl">2</span>
-        <h2 class="text-2xl font-bold">🔬 Avaliaçêo — Codex critica</h2>
-      </div>
-
-      <p class="text-neutral-300 mb-6 leading-relaxed">
-        Codex recebe o PLAN.md e uma <strong class="text-teal-400">persona específica</strong>
-        (engenheiro sênior, segurança, ou Ops/SRE). Lê o plano com olho cético e gera achados
-        classificados por severidade. Nêo escreve código, nêo altera o plano — só lista problemas.
-      </p>
-
-      <div class="bg-blue-900/20 rounded-xl border border-blue-500/30 p-6 mb-6">
-        <h3 class="text-lg font-semibold text-blue-400 mb-4 flex items-center"><span class="mr-2">📋</span> findings-round-1.md (Engenheiro Sênior)</h3>
-<pre class="code-block"><span class="c-comment"># Rodada 1 — Engenheiro Sênior</span>
+- Nenhum identificado.</pre> <p class="text-neutral-300 mt-3 text-sm">É um rascunho. Funcional, mas vago. Sem rollback, sem observabilidade, sem critério de aceite mensurável. <strong>É exatamente isso que o ciclo vai endurecer.</strong></p> </div> <div class="bg-gradient-to-br from-teal-900/30 to-dark-800 rounded-xl border border-teal-500/30 p-6 mb-6"> <h3 class="text-lg font-semibold text-teal-400 mb-4 flex items-center"><span class="mr-2">💡</span> O que importa nesta fase</h3> <p class="text-neutral-300 mb-3">O rascunho Não precisa ser perfeito. Ele só precisa ser:</p> <ul class="space-y-2 text-neutral-300"> <li class="flex items-start space-x-2"><span class="text-teal-400 mt-1">•</span><span><strong>Completo o suficiente</strong> pra Codex conseguir criticar — sem buracos óbvios</span></li> <li class="flex items-start space-x-2"><span class="text-teal-400 mt-1">•</span><span><strong>Específico no objetivo</strong> — vago aqui = vago em todas as rodadas</span></li> <li class="flex items-start space-x-2"><span class="text-teal-400 mt-1">•</span><span><strong>Honesto sobre o que sabe</strong> — se não sabe, escreve "a investigar"</span></li> </ul> </div> </section> <section id="topico-2" class="mb-16"> <div class="flex items-center space-x-4 mb-6"> <span class="flex items-center justify-center w-12 h-12 rounded-full bg-teal-500/20 text-teal-400 font-bold text-xl">2</span> <h2 class="text-2xl font-bold">🔬 Avaliação — Codex critica</h2> </div> <p class="text-neutral-300 mb-6 leading-relaxed"> Codex recebe o PLAN.md e uma <strong class="text-teal-400">persona específica</strong> (engenheiro sênior, segurança, ou Ops/SRE). Lê o plano com olho cético e gera achados classificados por severidade. Não escreve código, não altera o plano — só lista problemas. </p> <div class="bg-blue-900/20 rounded-xl border border-blue-500/30 p-6 mb-6"> <h3 class="text-lg font-semibold text-blue-400 mb-4 flex items-center"><span class="mr-2">📋</span> findings-round-1.md (Engenheiro Sênior)</h3> <pre class="code-block"><span class="c-comment"># Rodada 1 — Engenheiro Sênior</span>
 <span class="c-comment"># Foco: design, premissas, decisões técnicas</span>
 
 <span class="c-key">## Alto</span>
-- O plano nêo trata links já criados antes da feature.
+- O plano não trata links já criados antes da feature.
   Backfill obrigatório: que <span class="c-str">expires_at</span> esses links recebem?
-  NULL? Padrêo de 30d? Permanente?
+  NULL? Padrão de 30d? Permanente?
 - 404 vs 410: link expirado e link inexistente devem dar
   status diferentes para suporte conseguir distinguir.
 
 <span class="c-key">## Médio</span>
-- Cache de CDN nêo mencionado. TTL típico de 24h significa
+- Cache de CDN não mencionado. TTL típico de 24h significa
   link expirado vai continuar respondendo da CDN por 1 dia
   inteiro depois de expirar.
 - Estimativa "Job de limpeza (1h)" é otimista. Job que mexe
-  em produçêo precisa de batch + lock + métrica = 4h mínimo.
+  em produção precisa de batch + lock + métrica = 4h mínimo.
 
 <span class="c-key">## Baixo</span>
 - Considerar adicionar <span class="c-str">expired_at</span> (timestamp de quando
   foi marcado expirado) para auditoria.
-- Migration sem rollback descrito.</pre>
-        <p class="text-neutral-300 mt-3 text-sm">3 críticas reais que economizariam dias de retrabalho. E isso é só a Rodada 1 — ainda vêo entrar Segurança e Ops/SRE.</p>
-      </div>
-    </section>
-
-    <!-- TOPICO 3 -->
-    <section id="topico-3" class="mb-16">
-      <div class="flex items-center space-x-4 mb-6">
-        <span class="flex items-center justify-center w-12 h-12 rounded-full bg-teal-500/20 text-teal-400 font-bold text-xl">3</span>
-        <h2 class="text-2xl font-bold">🛠️ Revisêo — Claude integra os achados</h2>
-      </div>
-
-      <p class="text-neutral-300 mb-6 leading-relaxed">
-        Claude lê o <code class="text-teal-400">findings-round-1.md</code>, decide o que
-        integrar, o que descartar (com justificativa) e <strong class="text-teal-400">reescreve
-        o PLAN.md</strong>. O plano sai mais grosso, mais específico, mais defensável.
-      </p>
-
-      <div class="bg-gradient-to-br from-teal-900/30 to-dark-800 rounded-xl border border-teal-500/30 p-6 mb-6">
-        <h3 class="text-lg font-semibold text-teal-400 mb-4 flex items-center"><span class="mr-2">📈</span> PLAN.md depois da Rodada 1</h3>
-<pre class="code-block"><span class="c-comment"># PLAN.md (após rodada 1)</span>
+- Migration sem rollback descrito.</pre> <p class="text-neutral-300 mt-3 text-sm">3 críticas reais que economizariam dias de retrabalho. E isso é só a Rodada 1 — ainda vão entrar Segurança e Ops/SRE.</p> </div> </section> <section id="topico-3" class="mb-16"> <div class="flex items-center space-x-4 mb-6"> <span class="flex items-center justify-center w-12 h-12 rounded-full bg-teal-500/20 text-teal-400 font-bold text-xl">3</span> <h2 class="text-2xl font-bold">🛠️ Revisão — Claude integra os achados</h2> </div> <p class="text-neutral-300 mb-6 leading-relaxed"> Claude lê o <code class="text-teal-400">findings-round-1.md</code>, decide o que integrar, o que descartar (com justificativa) e <strong class="text-teal-400">reescreve o PLAN.md</strong>. O plano sai mais grosso, mais específico, mais defensável. </p> <div class="bg-gradient-to-br from-teal-900/30 to-dark-800 rounded-xl border border-teal-500/30 p-6 mb-6"> <h3 class="text-lg font-semibold text-teal-400 mb-4 flex items-center"><span class="mr-2">📈</span> PLAN.md depois da Rodada 1</h3> <pre class="code-block"><span class="c-comment"># PLAN.md (após rodada 1)</span>
 
 <span class="c-key">## Objetivo</span>
-Adicionar expiraçêo para links curtos com:
-- distinçêo entre "expirado" e "nêo existe"
+Adicionar expiração para links curtos com:
+- distinção entre "expirado" e "não existe"
 - compatibilidade com cache de CDN
 
 <span class="c-key">## Decisões</span>
@@ -271,67 +89,9 @@ Adicionar expiraçêo para links curtos com:
 
 <span class="c-key">## Riscos</span>
 - CDN com TTL alto pode servir conteúdo expirado (mitigado: TTL reduzido)
-- Job mal configurado pode varrer demais (mitigado: batch + lock)</pre>
-        <p class="text-neutral-300 mt-3 text-sm">Note: o plano cresceu — mas <strong>cresceu onde precisava</strong>. Cada parágrafo novo veio de um achado real do Codex.</p>
-      </div>
-    </section>
+- Job mal configurado pode varrer demais (mitigado: batch + lock)</pre> <p class="text-neutral-300 mt-3 text-sm">Note: o plano cresceu — mas <strong>cresceu onde precisava</strong>. Cada parágrafo novo veio de um achado real do Codex.</p> </div> </section> <section id="topico-4" class="mb-16"> <div class="flex items-center space-x-4 mb-6"> <span class="flex items-center justify-center w-12 h-12 rounded-full bg-teal-500/20 text-teal-400 font-bold text-xl">4</span> <h2 class="text-2xl font-bold">🔁 Repetição — N rodadas</h2> </div> <p class="text-neutral-300 mb-6 leading-relaxed"> O ciclo se repete. Cada rodada usa uma <strong class="text-teal-400">persona diferente</strong> — o mesmo plano é lido por 3 pares de olhos com critérios distintos. É isso que torna o resultado robusto. </p> <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6"> <div class="bg-dark-800 rounded-xl border border-dark-600 p-5"> <div class="text-teal-400 font-bold mb-2">RODADA 1</div> <h4 class="font-semibold mb-2">👴 Engenheiro Sênior</h4> <p class="text-neutral-400 text-sm">Foco: design, premissas, decisões técnicas, dependências mal explicadas.</p> </div> <div class="bg-dark-800 rounded-xl border border-dark-600 p-5"> <div class="text-teal-400 font-bold mb-2">RODADA 2</div> <h4 class="font-semibold mb-2">🔐 Segurança</h4> <p class="text-neutral-400 text-sm">Foco: autenticação, condições de corrida, perda de dados, vazamento.</p> </div> <div class="bg-dark-800 rounded-xl border border-dark-600 p-5"> <div class="text-teal-400 font-bold mb-2">RODADA 3</div> <h4 class="font-semibold mb-2">⚙️ Ops / SRE</h4> <p class="text-neutral-400 text-sm">Foco: rollback, observabilidade, métricas, deploy, recuperação.</p> </div> </div> <div class="bg-primary/10 rounded-xl border border-primary/40 p-6 mb-6"> <h3 class="text-lg font-semibold text-primary mb-3 flex items-center"><span class="mr-2">💡</span> Por que rotacionar</h3> <p class="text-neutral-300 mb-3">A mesma persona em 3 rodadas encontra os mesmos tipos de problema. <strong>Personas diferentes encontram problemas diferentes.</strong></p> <p class="text-neutral-300">Engenheiro pega design fraco. Segurança pega corrida. Ops/SRE pega deploy. Sem rotação, você cobre 1/3 do espectro.</p> </div> </section> <section id="topico-5" class="mb-16"> <div class="flex items-center space-x-4 mb-6"> <span class="flex items-center justify-center w-12 h-12 rounded-full bg-teal-500/20 text-teal-400 font-bold text-xl">5</span> <h2 class="text-2xl font-bold">🔒 Plano travado — pronto pra execução</h2> </div> <p class="text-neutral-300 mb-6 leading-relaxed"> Atingidas as N rodadas (padrão 3), o ciclo encerra. O plano fica <strong class="text-teal-400">travado</strong> — daí o Claude pode usar pra implementar com confiança. A <strong>fase de sumarização</strong> mostra o que aconteceu. </p> <div class="bg-blue-900/20 rounded-xl border border-blue-500/30 p-6 mb-6"> <h3 class="text-lg font-semibold text-blue-400 mb-4 flex items-center"><span class="mr-2">📊</span> Output da sumarização final</h3> <pre class="code-block"><span class="c-comment"># Sumário do ciclo Claudex</span>
 
-    <!-- TOPICO 4 -->
-    <section id="topico-4" class="mb-16">
-      <div class="flex items-center space-x-4 mb-6">
-        <span class="flex items-center justify-center w-12 h-12 rounded-full bg-teal-500/20 text-teal-400 font-bold text-xl">4</span>
-        <h2 class="text-2xl font-bold">🔁 Repetiçêo — N rodadas</h2>
-      </div>
-
-      <p class="text-neutral-300 mb-6 leading-relaxed">
-        O ciclo se repete. Cada rodada usa uma <strong class="text-teal-400">persona
-        diferente</strong> — o mesmo plano é lido por 3 pares de olhos com critérios distintos.
-        É isso que torna o resultado robusto.
-      </p>
-
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
-        <div class="bg-dark-800 rounded-xl border border-dark-600 p-5">
-          <div class="text-teal-400 font-bold mb-2">RODADA 1</div>
-          <h4 class="font-semibold mb-2">👴 Engenheiro Sênior</h4>
-          <p class="text-neutral-400 text-sm">Foco: design, premissas, decisões técnicas, dependências mal explicadas.</p>
-        </div>
-        <div class="bg-dark-800 rounded-xl border border-dark-600 p-5">
-          <div class="text-teal-400 font-bold mb-2">RODADA 2</div>
-          <h4 class="font-semibold mb-2">🔐 Segurança</h4>
-          <p class="text-neutral-400 text-sm">Foco: autenticaçêo, condições de corrida, perda de dados, vazamento.</p>
-        </div>
-        <div class="bg-dark-800 rounded-xl border border-dark-600 p-5">
-          <div class="text-teal-400 font-bold mb-2">RODADA 3</div>
-          <h4 class="font-semibold mb-2">⚙️ Ops / SRE</h4>
-          <p class="text-neutral-400 text-sm">Foco: rollback, observabilidade, métricas, deploy, recuperaçêo.</p>
-        </div>
-      </div>
-
-      <div class="bg-primary/10 rounded-xl border border-primary/40 p-6 mb-6">
-        <h3 class="text-lg font-semibold text-primary mb-3 flex items-center"><span class="mr-2">💡</span> Por que rotacionar</h3>
-        <p class="text-neutral-300 mb-3">A mesma persona em 3 rodadas encontra os mesmos tipos de problema. <strong>Personas diferentes encontram problemas diferentes.</strong></p>
-        <p class="text-neutral-300">Engenheiro pega design fraco. Segurança pega corrida. Ops/SRE pega deploy. Sem rotaçêo, você cobre 1/3 do espectro.</p>
-      </div>
-    </section>
-
-    <!-- TOPICO 5 -->
-    <section id="topico-5" class="mb-16">
-      <div class="flex items-center space-x-4 mb-6">
-        <span class="flex items-center justify-center w-12 h-12 rounded-full bg-teal-500/20 text-teal-400 font-bold text-xl">5</span>
-        <h2 class="text-2xl font-bold">🔒 Plano travado — pronto pra execuçêo</h2>
-      </div>
-
-      <p class="text-neutral-300 mb-6 leading-relaxed">
-        Atingidas as N rodadas (padrêo 3), o ciclo encerra. O plano fica
-        <strong class="text-teal-400">travado</strong> — daí o Claude pode usar pra implementar
-        com confiança. A <strong>fase de sumarizaçêo</strong> mostra o que aconteceu.
-      </p>
-
-      <div class="bg-blue-900/20 rounded-xl border border-blue-500/30 p-6 mb-6">
-        <h3 class="text-lg font-semibold text-blue-400 mb-4 flex items-center"><span class="mr-2">📊</span> Output da sumarizaçêo final</h3>
-<pre class="code-block"><span class="c-comment"># Sumário do ciclo Claudex</span>
-
-<span class="c-key">Plano:</span> "adicionar expiraçêo para links curtos"
+<span class="c-key">Plano:</span> "adicionar expiração para links curtos"
 <span class="c-key">Rodadas:</span> 3 de 3 concluídas
 <span class="c-key">Tempo total:</span> 8min 42s
 
@@ -343,87 +103,11 @@ Adicionar expiraçêo para links curtos com:
 <span class="c-key">Total:</span> 14 achados — 13 integrados, 1 descartado com nota
 
 <span class="c-key">PLAN.md:</span>
-  Versêo inicial: 22 linhas, 4 seções
-  Versêo final:   58 linhas, 7 seções
-  Crescimento útil: rollback, observabilidade, mitigaçêo CDN
+  Versão inicial: 22 linhas, 4 seções
+  Versão final:   58 linhas, 7 seções
+  Crescimento útil: rollback, observabilidade, mitigação CDN
 
-<span class="c-key">Status:</span> ✅ PLANO TRAVADO — pronto para execuçêo</pre>
-        <p class="text-neutral-300 mt-3 text-sm">Sem isso, o ciclo terminaria em silêncio e você nêo saberia se foi útil ou nêo. A sumarizaçêo dá clareza e confiança.</p>
-      </div>
-    </section>
-
-    <!-- TOPICO 6 -->
-    <section id="topico-6" class="mb-16">
-      <div class="flex items-center space-x-4 mb-6">
-        <span class="flex items-center justify-center w-12 h-12 rounded-full bg-teal-500/20 text-teal-400 font-bold text-xl">6</span>
-        <h2 class="text-2xl font-bold">🖼️ Visualizando o ciclo completo</h2>
-      </div>
-
-      <p class="text-neutral-300 mb-6 leading-relaxed">
-        Tendo visto cada passo isoladamente, agora <strong class="text-teal-400">monte a imagem
-        mental completa</strong>. É essa figura que você vai carregar pra sempre quando ouvir a
-        palavra "Claudex".
-      </p>
-
-      <div class="bg-dark-800 rounded-xl border border-dark-600 p-6 mb-6">
-        <img src="../images/ciclo.png" alt="O ciclo completo do Claudex" class="w-full rounded-lg">
-      </div>
-
-      <div class="bg-gradient-to-br from-teal-900/30 to-dark-800 rounded-xl border border-teal-500/30 p-6 mb-6">
-        <h3 class="text-lg font-semibold text-teal-400 mb-4 flex items-center"><span class="mr-2">🧠</span> Como descrever em uma frase</h3>
-        <p class="text-neutral-100 text-lg leading-relaxed mb-4 italic">
-          "Claude rascunha, Codex critica, Claude revisa, ciclo repete por 3 rodadas com personas
-          diferentes, e o plano sai travado pra execuçêo."
-        </p>
-        <p class="text-neutral-400 text-sm">
-          Decore. Use ela quando alguém te perguntar como Claudex funciona — em 30 segundos você
-          mostrou o ciclo todo, com personas, encerramento e propósito.
-        </p>
-      </div>
-
-      <div class="bg-primary/10 rounded-xl border border-primary/40 p-6 mb-6">
-        <h3 class="text-lg font-semibold text-primary mb-3 flex items-center"><span class="mr-2">💡</span> Dica prática</h3>
-        <p class="text-neutral-300">
-          Se você ainda nêo conseguiu desenhar o ciclo numa folha de papel, volta nos tópicos 1 a
-          5. O ciclo é <em>têo</em> central no Claudex que entender por completo aqui economiza
-          horas nos próximos módulos e nas trilhas seguintes.
-        </p>
-      </div>
-    </section>
-
-    <!-- RESUMO -->
-    <section class="mb-12">
-      <div class="bg-gradient-to-br from-teal-900/40 via-dark-800 to-dark-800 rounded-xl border border-teal-500/30 p-8">
-        <h2 class="text-2xl font-bold mb-6 flex items-center"><span class="mr-3">📌</span> Resumo do Módulo</h2>
-        <div class="space-y-4 mb-8">
-          <div class="flex items-start space-x-3"><span class="text-teal-400 mt-1">✓</span><div><strong class="text-white">Passo 1 — Rascunho</strong><span class="text-neutral-400"> — Claude gera PLAN.md inicial. Nêo precisa ser perfeito; precisa ser honesto.</span></div></div>
-          <div class="flex items-start space-x-3"><span class="text-teal-400 mt-1">✓</span><div><strong class="text-white">Passo 2 — Avaliaçêo</strong><span class="text-neutral-400"> — Codex critica com persona, gera findings-round-N.md por severidade.</span></div></div>
-          <div class="flex items-start space-x-3"><span class="text-teal-400 mt-1">✓</span><div><strong class="text-white">Passo 3 — Revisêo</strong><span class="text-neutral-400"> — Claude lê os achados e reescreve o PLAN.md.</span></div></div>
-          <div class="flex items-start space-x-3"><span class="text-teal-400 mt-1">✓</span><div><strong class="text-white">Passo 4 — Repetiçêo</strong><span class="text-neutral-400"> — 3 rodadas, 3 personas (Engenheiro, Segurança, Ops/SRE).</span></div></div>
-          <div class="flex items-start space-x-3"><span class="text-teal-400 mt-1">✓</span><div><strong class="text-white">Passo 5 — Plano travado</strong><span class="text-neutral-400"> — sumarizaçêo mostra o que mudou e libera execuçêo.</span></div></div>
-          <div class="flex items-start space-x-3"><span class="text-teal-400 mt-1">✓</span><div><strong class="text-white">A frase central</strong><span class="text-neutral-400"> — "rascunha, critica, revisa, repete, trava". Decore.</span></div></div>
-        </div>
-        <div class="bg-dark-800/50 rounded-lg p-4 mb-8">
-          <h3 class="font-semibold text-teal-400 mb-2">Próximo Módulo:</h3>
-          <p class="text-neutral-300">1.4 — ⚖️ Por que Claude + Codex juntos</p>
-        </div>
-        <div class="flex flex-col sm:flex-row gap-4">
-          <a href="modulo-1-2.html" class="flex-1 text-center px-6 py-3 bg-dark-700 text-neutral-300 rounded-lg font-semibold hover:bg-dark-600 transition-colors">← Módulo Anterior</a>
-          <a href="modulo-1-4.html" class="flex-1 text-center px-6 py-3 bg-teal-600 text-white rounded-lg font-semibold hover:bg-teal-500 transition-colors">Próximo Módulo →</a>
-        </div>
-      </div>
-    </section>
-
-  </main>
-
-  <footer class="border-t border-dark-600 py-8 mt-16">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 text-center text-neutral-500 text-sm">
-      <p>iClaudex — 2026</p>
-    </div>
-  </footer>
-
-  <script>
-    const themeToggle = document.getElementById('theme-toggle');
+<span class="c-key">Status:</span> ✅ PLANO TRAVADO — pronto para execução</pre> <p class="text-neutral-300 mt-3 text-sm">Sem isso, o ciclo terminaria em silêncio e você não saberia se foi útil ou não. A sumarização dá clareza e confiança.</p> </div> </section> <section id="topico-6" class="mb-16"> <div class="flex items-center space-x-4 mb-6"> <span class="flex items-center justify-center w-12 h-12 rounded-full bg-teal-500/20 text-teal-400 font-bold text-xl">6</span> <h2 class="text-2xl font-bold">🖼️ Visualizando o ciclo completo</h2> </div> <p class="text-neutral-300 mb-6 leading-relaxed"> Tendo visto cada passo isoladamente, agora <strong class="text-teal-400">monte a imagem mental completa</strong>. É essa figura que você vai carregar pra sempre quando ouvir a palavra "Claudex". </p> <div class="bg-dark-800 rounded-xl border border-dark-600 p-6 mb-6"> <img src="../images/ciclo.png" alt="O ciclo completo do Claudex" class="w-full rounded-lg"> </div> <div class="bg-gradient-to-br from-teal-900/30 to-dark-800 rounded-xl border border-teal-500/30 p-6 mb-6"> <h3 class="text-lg font-semibold text-teal-400 mb-4 flex items-center"><span class="mr-2">🧠</span> Como descrever em uma frase</h3> <p class="text-neutral-100 text-lg leading-relaxed mb-4 italic"> "Claude rascunha, Codex critica, Claude revisa, ciclo repete por 3 rodadas com personas diferentes, e o plano sai travado pra execução." </p> <p class="text-neutral-400 text-sm"> Decore. Use ela quando alguém te perguntar como Claudex funciona — em 30 segundos você mostrou o ciclo todo, com personas, encerramento e propósito. </p> </div> <div class="bg-primary/10 rounded-xl border border-primary/40 p-6 mb-6"> <h3 class="text-lg font-semibold text-primary mb-3 flex items-center"><span class="mr-2">💡</span> Dica prática</h3> <p class="text-neutral-300"> Se você ainda não conseguiu desenhar o ciclo numa folha de papel, volta nos tópicos 1 a 5. O ciclo é <em>tão</em> central no Claudex que entender por completo aqui economiza horas nos próximos módulos e nas trilhas seguintes. </p> </div> </section> <section class="mb-12"> <div class="bg-gradient-to-br from-teal-900/40 via-dark-800 to-dark-800 rounded-xl border border-teal-500/30 p-8"> <h2 class="text-2xl font-bold mb-6 flex items-center"><span class="mr-3">📌</span> Resumo do Módulo</h2> <div class="space-y-4 mb-8"> <div class="flex items-start space-x-3"><span class="text-teal-400 mt-1">✓</span><div><strong class="text-white">Passo 1 — Rascunho</strong><span class="text-neutral-400"> — Claude gera PLAN.md inicial. Não precisa ser perfeito; precisa ser honesto.</span></div></div> <div class="flex items-start space-x-3"><span class="text-teal-400 mt-1">✓</span><div><strong class="text-white">Passo 2 — Avaliação</strong><span class="text-neutral-400"> — Codex critica com persona, gera findings-round-N.md por severidade.</span></div></div> <div class="flex items-start space-x-3"><span class="text-teal-400 mt-1">✓</span><div><strong class="text-white">Passo 3 — Revisão</strong><span class="text-neutral-400"> — Claude lê os achados e reescreve o PLAN.md.</span></div></div> <div class="flex items-start space-x-3"><span class="text-teal-400 mt-1">✓</span><div><strong class="text-white">Passo 4 — Repetição</strong><span class="text-neutral-400"> — 3 rodadas, 3 personas (Engenheiro, Segurança, Ops/SRE).</span></div></div> <div class="flex items-start space-x-3"><span class="text-teal-400 mt-1">✓</span><div><strong class="text-white">Passo 5 — Plano travado</strong><span class="text-neutral-400"> — sumarização mostra o que mudou e libera execução.</span></div></div> <div class="flex items-start space-x-3"><span class="text-teal-400 mt-1">✓</span><div><strong class="text-white">A frase central</strong><span class="text-neutral-400"> — "rascunha, critica, revisa, repete, trava". Decore.</span></div></div> </div> <div class="bg-dark-800/50 rounded-lg p-4 mb-8"> <h3 class="font-semibold text-teal-400 mb-2">Próximo Módulo:</h3> <p class="text-neutral-300">1.4 — ⚖️ Por que Claude + Codex juntos</p> </div> <div class="flex flex-col sm:flex-row gap-4"> <a href="modulo-1-2.html" class="flex-1 text-center px-6 py-3 bg-dark-700 text-neutral-300 rounded-lg font-semibold hover:bg-dark-600 transition-colors">← Módulo Anterior</a> <a href="modulo-1-4.html" class="flex-1 text-center px-6 py-3 bg-teal-600 text-white rounded-lg font-semibold hover:bg-teal-500 transition-colors">Próximo Módulo →</a> </div> </div> </section> </main> <footer class="border-t border-dark-600 py-8 mt-16"> <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 text-center text-neutral-500 text-sm"> <p>iClaudex — 2026</p> </div> </footer> <script> const themeToggle = document.getElementById('theme-toggle');
     const themeToggleDarkIcon = document.getElementById('theme-toggle-dark-icon');
     const themeToggleLightIcon = document.getElementById('theme-toggle-light-icon');
     const html = document.documentElement;
@@ -434,7 +118,45 @@ Adicionar expiraçêo para links curtos com:
       themeToggleLightIcon.classList.toggle('hidden');
       html.classList.toggle('dark');
       localStorage.setItem('theme', html.classList.contains('dark') ? 'dark' : 'light');
+    }); </script> <script> (function () {
+  try {
+    var DEF = { theme: 'papel', font: 'serif', fontScale: 100, lineWidth: 66 };
+    var p = {};
+    try { var raw = localStorage.getItem('arckhe.prefs');
+      if (raw) { var j = JSON.parse(raw); if (j && typeof j === 'object') p = j; } } catch (e) {}
+    var html = document.documentElement;
+    function set(k, v) { p[k] = v; try { localStorage.setItem('arckhe.prefs', JSON.stringify(p)); } catch (e) {} apply(); }
+    function apply() {
+      var t = p.theme || DEF.theme; if (t === 'dark') t = 'escuro';
+      var f = p.font || DEF.font; var s = p.fontScale || DEF.fontScale; var w = p.lineWidth || DEF.lineWidth;
+      html.setAttribute('data-theme', t);
+      try { html.style.colorScheme = (t === 'escuro') ? 'dark' : 'light'; } catch (e) {}
+      html.setAttribute('data-font', f);
+      html.setAttribute('data-fontscale', String(s));
+      html.setAttribute('data-line-width', String(w));
+      var sel = '[data-arckhe-set-theme],[data-arckhe-set-font],[data-arckhe-set-fontscale],[data-arckhe-set-linewidth]';
+      document.querySelectorAll(sel).forEach(function (b) {
+        var key, val;
+        if (b.hasAttribute('data-arckhe-set-theme')) { key = 'theme'; val = b.getAttribute('data-arckhe-set-theme'); }
+        else if (b.hasAttribute('data-arckhe-set-font')) { key = 'font'; val = b.getAttribute('data-arckhe-set-font'); }
+        else if (b.hasAttribute('data-arckhe-set-fontscale')) { key = 'fontScale'; val = b.getAttribute('data-arckhe-set-fontscale'); }
+        else { key = 'lineWidth'; val = b.getAttribute('data-arckhe-set-linewidth'); }
+        var cur = p[key] != null ? String(p[key]) : String(DEF[key]);
+        if (key === 'theme' && cur === 'dark') cur = 'escuro';
+        var on = cur === String(val);
+        b.setAttribute('aria-pressed', on ? 'true' : 'false');
+        b.classList.toggle('is-active', on);
+      });
+    }
+    document.addEventListener('click', function (e) {
+      var b = e.target.closest('[data-arckhe-set-theme],[data-arckhe-set-font],[data-arckhe-set-fontscale],[data-arckhe-set-linewidth]');
+      if (!b) return;
+      if (b.hasAttribute('data-arckhe-set-theme')) set('theme', b.getAttribute('data-arckhe-set-theme'));
+      else if (b.hasAttribute('data-arckhe-set-font')) set('font', b.getAttribute('data-arckhe-set-font'));
+      else if (b.hasAttribute('data-arckhe-set-fontscale')) set('fontScale', +b.getAttribute('data-arckhe-set-fontscale'));
+      else set('lineWidth', +b.getAttribute('data-arckhe-set-linewidth'));
     });
-  </script>
-</body>
-</html>
+    apply();
+  } catch (err) {}
+})(); </script>
+</body> </html> 

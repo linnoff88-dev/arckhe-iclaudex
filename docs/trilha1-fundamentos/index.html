@@ -1,13 +1,35 @@
-<!DOCTYPE html>
-<html lang="pt-BR" class="dark">
-<head>
-<link rel="icon" href="/capa/favicon.ico" type="image/x-icon">
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Trilha 1 — Fundamentos | iClaudex</title>
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    tailwind.config = {
+<!DOCTYPE html> <html lang="pt-BR" class="dark"> <head> <script> (function () {
+    try {
+      var html = document.documentElement;
+      var DEF = { theme: 'papel', font: 'serif', fontScale: 100, lineWidth: 66 };
+      var p = clone(DEF);
+      function clone(o) { var r = {}; for (var x in o) r[x] = o[x]; return r; }
+      try {
+        var raw = localStorage.getItem('arckhe.prefs');
+        if (raw) {
+          var parsed = JSON.parse(raw);
+          if (parsed && typeof parsed === 'object') {
+            for (var k in DEF) if (parsed[k] != null) p[k] = parsed[k];
+          }
+        }
+      } catch (e) { p = clone(DEF); }
+      var THEMES = { 'papel': { attr: 'papel', cs: 'light' }, 'sepia': { attr: 'sepia', cs: 'light' }, 'escuro': { attr: 'escuro', cs: 'dark' }, 'dark': { attr: 'escuro', cs: 'dark' } };
+      var t = THEMES[p.theme] || THEMES['papel'];
+      html.setAttribute('data-theme', t.attr);
+      html.style.colorScheme = t.cs;
+      var font = (p.font === 'sans' || p.font === 'hyperlegible') ? p.font : 'serif';
+      html.setAttribute('data-font', font);
+      var s = html.style;
+      var scale = (+p.fontScale || 100);
+      s.setProperty('--fontscale', scale + '%');
+      html.setAttribute('data-fontscale', String(scale));
+      var lw = (+p.lineWidth || 66);
+      s.setProperty('--measure', lw + 'ch');
+      html.setAttribute('data-line-width', lw <= 62 ? 'estreito' : (lw >= 70 ? 'largo' : 'medio'));
+    } catch (err) {
+      try { document.documentElement.setAttribute('data-theme', 'papel'); document.documentElement.style.colorScheme = 'light'; } catch (e) {}
+    }
+  })(); </script> <link rel="icon" href="/capa/favicon.ico" type="image/x-icon"> <meta charset="UTF-8"> <meta name="viewport" content="width=device-width,initial-scale=1"> <title>Trilha 1 — Fundamentos | iClaudex</title> <script src="https://cdn.tailwindcss.com"></script> <script> tailwind.config = {
       darkMode: 'class',
       theme: {
         extend: {
@@ -17,742 +39,7 @@
           }
         }
       }
-    }
-  </script>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <style>
-    body { font-family: 'Inter', sans-serif; }
-    .dark body { background-color: #111827; }
-    .topic-explanation { display: none; }
-    .topic-explanation.active { display: block; }
-
-    /* Light mode - base */
-    html:not(.dark) body { background-color: #f8fafc; }
-    html:not(.dark) .bg-dark-900 { background-color: #ffffff; }
-    html:not(.dark) .bg-dark-800 { background-color: #f9fafb; }
-    html:not(.dark) .bg-dark-700 { background-color: #f3f4f6; }
-    html:not(.dark) .bg-dark-600 { background-color: #e5e7eb; }
-    html:not(.dark) .text-neutral-100 { color: #111827; }
-    html:not(.dark) .text-neutral-300 { color: #4b5563; }
-    html:not(.dark) .text-neutral-400 { color: #6b7280; }
-    html:not(.dark) .text-neutral-500 { color: #9ca3af; }
-    html:not(.dark) .border-dark-600 { border-color: #d1d5db; }
-    html:not(.dark) .border-dark-700 { border-color: #e5e7eb; }
-
-    /* Light mode - cores trilha teal (T1) */
-    html:not(.dark) .text-teal-400 { color: #0d9488; }
-    html:not(.dark) .bg-teal-500\/20 { background-color: rgba(13, 148, 136, 0.12); }
-    html:not(.dark) .bg-teal-500\/10 { background-color: rgba(13, 148, 136, 0.08); }
-    html:not(.dark) .border-teal-500\/30 { border-color: rgba(13, 148, 136, 0.25); }
-    html:not(.dark) .hover\:bg-teal-500\/30:hover { background-color: rgba(13, 148, 136, 0.18); }
-    html:not(.dark) .hover\:text-teal-400:hover { color: #0d9488; }
-    html:not(.dark) .hover\:bg-teal-500\/10:hover { background-color: rgba(13, 148, 136, 0.08); }
-
-    /* Light mode - cores das outras trilhas no nav */
-    html:not(.dark) .hover\:text-blue-400:hover { color: #2563eb; }
-    html:not(.dark) .hover\:bg-blue-500\/10:hover { background-color: rgba(37, 99, 235, 0.08); }
-    html:not(.dark) .hover\:text-purple-400:hover { color: #7c3aed; }
-    html:not(.dark) .hover\:bg-purple-500\/10:hover { background-color: rgba(124, 58, 237, 0.08); }
-    html:not(.dark) .hover\:text-amber-400:hover { color: #6C67BD; }
-    html:not(.dark) .hover\:bg-amber-500\/10:hover { background-color: rgba(217, 119, 6, 0.08); }
-
-    /* Light mode - remove gradientes */
-    html:not(.dark) [class*="bg-gradient-to"] { background-image: none !important; }
-
-    /* Light mode - cores especiais */
-    html:not(.dark) .text-primary { color: #6C67BD; }
-    html:not(.dark) .bg-primary\/10 { background-color: rgba(108, 103, 189, 0.12); }
-    html:not(.dark) .border-primary\/40 { border-color: rgba(108, 103, 189, 0.35); }
-    html:not(.dark) .text-sky-400 { color: #697B93; }
-    html:not(.dark) .text-yellow-400 { color: #6C67BD; }
-    html:not(.dark) .hover\:text-sky-300:hover { color: #697B93; }
-    html:not(.dark) .hover\:text-yellow-300:hover { color: #6C67BD; }
-
-    /* Light mode - nav */
-    html:not(.dark) .bg-dark-900\/95 { background-color: rgba(255, 255, 255, 0.95); }
-  
-/* === ARCKHÉ Responsive === */
-@media (max-width: 768px) {
-    body { font-size: 15px; }
-    .wrap, .container, .maxw { padding: 0 1rem; }
-    h1 { font-size: 1.8rem; }
-    h2 { font-size: 1.4rem; }
-    h3 { font-size: 1.2rem; }
-    .grid, .cols { grid-template-columns: 1fr; }
-    .nav, .menu { flex-wrap: wrap; }
-    .btn, .cta { width: 100%; text-align: center; }
-    .hero, .banner { padding: 2rem 1rem; }
-    table { display: block; overflow-x: auto; }
-    pre { font-size: 0.8rem; overflow-x: auto; }
-    img, video { max-width: 100%; height: auto; }
-}
-@media (max-width: 480px) {
-    body { font-size: 14px; }
-    h1 { font-size: 1.5rem; }
-    h2 { font-size: 1.2rem; }
-    .grid, .cols { grid-template-columns: 1fr; }
-    .btn, .cta { padding: 0.7rem 1rem; }
-}
-@media (min-width: 1200px) {
-    .wrap, .container { max-width: 1100px; margin: 0 auto; }
-}
-/* Viewport meta (se não existir) */
-
-</style>
-</head>
-<body class="bg-dark-900 text-neutral-100 min-h-screen">
-
-  <!-- NAVIGATION -->
-  <nav class="sticky top-0 z-50 bg-dark-900/95 backdrop-blur-sm border-b border-dark-600">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="flex justify-between items-center h-14">
-        <div class="flex items-center space-x-4">
-          <a href="../index.html" class="flex items-center space-x-2 text-yellow-400 hover:text-yellow-300">
-            <span class="text-2xl">🤖</span>
-            <span class="font-bold text-lg hidden sm:inline">iClaudex</span>
-          </a>
-          <span class="text-neutral-600">|</span>
-          <a href="https://linnoff88-dev.github.io/arckhe-ai/" target="_blank" class="text-sky-400 hover:text-sky-300 text-sm font-medium">ARCKHÉ AI</a>
-        </div>
-
-        <div class="flex items-center space-x-1 sm:space-x-2">
-          <a href="index.html" class="px-2 py-1.5 rounded-lg text-sm font-semibold text-teal-400 bg-teal-500/10">
-            <span class="sm:hidden">T1</span>
-            <span class="hidden sm:inline">Fundamentos</span>
-          </a>
-          <a href="../trilha2-arquitetura/index.html" class="px-2 py-1.5 rounded-lg text-sm font-semibold text-neutral-400 hover:text-blue-400 hover:bg-blue-500/10 transition-colors">
-            <span class="sm:hidden">T2</span>
-            <span class="hidden sm:inline">Arquitetura</span>
-          </a>
-          <a href="../trilha3-uso/index.html" class="px-2 py-1.5 rounded-lg text-sm font-semibold text-neutral-400 hover:text-purple-400 hover:bg-purple-500/10 transition-colors">
-            <span class="sm:hidden">T3</span>
-            <span class="hidden sm:inline">Uso</span>
-          </a>
-          <a href="../trilha4-avancado/index.html" class="px-2 py-1.5 rounded-lg text-sm font-semibold text-neutral-400 hover:text-amber-400 hover:bg-amber-500/10 transition-colors">
-            <span class="sm:hidden">T4</span>
-            <span class="hidden sm:inline">Avançado</span>
-          </a>
-
-          <button id="theme-toggle" class="p-2 rounded-lg bg-dark-700 hover:bg-dark-600 transition-colors ml-2">
-            <svg id="theme-toggle-dark-icon" class="hidden w-5 h-5 text-neutral-300" fill="currentColor" viewBox="0 0 20 20">
-              <path d="M17.293 13.293A8 8 0 016.707 2.707a8.001 8.001 0 1010.586 10.586z"></path>
-            </svg>
-            <svg id="theme-toggle-light-icon" class="hidden w-5 h-5 text-neutral-300" fill="currentColor" viewBox="0 0 20 20">
-              <path d="M10 2a1 1 0 011 1v1a1 1 0 11-2 0V3a1 1 0 011-1zm4 8a4 4 0 11-8 0 4 4 0 018 0zm-.464 4.95l.707.707a1 1 0 001.414-1.414l-.707-.707a1 1 0 00-1.414 1.414zm2.12-10.607a1 1 0 010 1.414l-.706.707a1 1 0 11-1.414-1.414l.707-.707a1 1 0 011.414 0zM17 11a1 1 0 100-2h-1a1 1 0 100 2h1zm-7 4a1 1 0 011 1v1a1 1 0 11-2 0v-1a1 1 0 011-1zM5.05 6.464A1 1 0 106.465 5.05l-.708-.707a1 1 0 00-1.414 1.414l.707.707zm1.414 8.486l-.707.707a1 1 0 01-1.414-1.414l.707-.707a1 1 0 011.414 1.414zM4 11a1 1 0 100-2H3a1 1 0 000 2h1z" fill-rule="evenodd" clip-rule="evenodd"></path>
-            </svg>
-          </button>
-        </div>
-      </div>
-    </div>
-  </nav>
-
-  <!-- HEADER -->
-  <header class="bg-gradient-to-br from-teal-900/30 via-dark-800 to-dark-800 py-12 border-b border-dark-600">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-      <span class="inline-block px-3 py-1 bg-teal-500/20 text-teal-400 text-xs font-semibold rounded-full mb-4">
-        TRILHA 1 — FUNDAMENTOS
-      </span>
-      <h1 class="text-3xl sm:text-4xl font-bold mb-4">🌱 Entendendo o Claudex do zero</h1>
-      <p class="text-lg text-neutral-400 max-w-3xl">
-        Aprenda o que é o Claudex, por que ele existe e como ele transforma planos fracos em planos
-        prontos para execuçêo. Sem código, sem instalaçêo — só conceito sólido.
-      </p>
-
-      <div class="grid grid-cols-4 gap-4 mt-8 max-w-2xl">
-        <div class="bg-dark-800/50 rounded-lg p-3 border border-dark-600">
-          <div class="text-xl font-bold text-teal-400">5</div>
-          <div class="text-xs text-neutral-400">Módulos</div>
-        </div>
-        <div class="bg-dark-800/50 rounded-lg p-3 border border-dark-600">
-          <div class="text-xl font-bold text-teal-400">30</div>
-          <div class="text-xs text-neutral-400">Tópicos</div>
-        </div>
-        <div class="bg-dark-800/50 rounded-lg p-3 border border-dark-600">
-          <div class="text-xl font-bold text-teal-400">~30 min</div>
-          <div class="text-xs text-neutral-400">Duraçêo</div>
-        </div>
-        <div class="bg-dark-800/50 rounded-lg p-3 border border-dark-600">
-          <div class="text-xl font-bold text-teal-400">Iniciante</div>
-          <div class="text-xs text-neutral-400">Nível</div>
-        </div>
-      </div>
-    </div>
-  </header>
-
-  <!-- NAVEGACAO RAPIDA -->
-  <section class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 border-b border-dark-600">
-    <h2 class="text-xl font-bold mb-4">🚀 Navegaçêo rápida</h2>
-    <p class="text-neutral-400 text-sm mb-6">Vá direto ao módulo que te interessa.</p>
-    <div class="grid grid-cols-2 md:grid-cols-5 gap-3">
-      <a href="modulo-1-1.html" class="group bg-dark-800 rounded-lg border border-dark-600 hover:border-teal-500/50 p-4 transition-all">
-        <div class="text-teal-400 font-bold text-sm mb-1">1.1</div>
-        <div class="text-2xl mb-1">🚫</div>
-        <div class="text-xs font-medium group-hover:text-teal-400 transition-colors leading-tight">Planos fracos</div>
-      </a>
-      <a href="modulo-1-2.html" class="group bg-dark-800 rounded-lg border border-dark-600 hover:border-teal-500/50 p-4 transition-all">
-        <div class="text-teal-400 font-bold text-sm mb-1">1.2</div>
-        <div class="text-2xl mb-1">🤖</div>
-        <div class="text-xs font-medium group-hover:text-teal-400 transition-colors leading-tight">O que é o Claudex</div>
-      </a>
-      <a href="modulo-1-3.html" class="group bg-dark-800 rounded-lg border border-dark-600 hover:border-teal-500/50 p-4 transition-all">
-        <div class="text-teal-400 font-bold text-sm mb-1">1.3</div>
-        <div class="text-2xl mb-1">🔄</div>
-        <div class="text-xs font-medium group-hover:text-teal-400 transition-colors leading-tight">Ciclo em 5 passos</div>
-      </a>
-      <a href="modulo-1-4.html" class="group bg-dark-800 rounded-lg border border-dark-600 hover:border-teal-500/50 p-4 transition-all">
-        <div class="text-teal-400 font-bold text-sm mb-1">1.4</div>
-        <div class="text-2xl mb-1">⚖️</div>
-        <div class="text-xs font-medium group-hover:text-teal-400 transition-colors leading-tight">Claude + Codex juntos</div>
-      </a>
-      <a href="modulo-1-5.html" class="group bg-dark-800 rounded-lg border border-dark-600 hover:border-teal-500/50 p-4 transition-all">
-        <div class="text-teal-400 font-bold text-sm mb-1">1.5</div>
-        <div class="text-2xl mb-1">🎯</div>
-        <div class="text-xs font-medium group-hover:text-teal-400 transition-colors leading-tight">Quando usar</div>
-      </a>
-    </div>
-  </section>
-
-  <!-- MODULOS -->
-  <main class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
-
-    <h2 class="text-2xl font-bold mb-8">📚 Conteúdo detalhado</h2>
-
-    <!-- MODULO 1.1 -->
-    <div class="bg-dark-800 rounded-xl border border-dark-600 mb-6">
-      <div class="p-6 border-b border-dark-600">
-        <div class="flex items-center justify-between mb-2">
-          <span class="text-teal-400 font-bold">1.1</span>
-          <span class="text-xs text-neutral-500">~6 min</span>
-        </div>
-        <h3 class="text-2xl font-bold mb-2">🚫 O problema dos planos fracos</h3>
-        <p class="text-neutral-400 text-sm">Por que IA constrói rápido demais e por que isso custa caro.</p>
-      </div>
-      <div class="divide-y divide-dark-600">
-        <div class="topic-item">
-          <button onclick="toggleTopic(this)" class="w-full px-6 py-4 flex items-center space-x-3 hover:bg-dark-700/50 transition-colors text-left">
-            <span class="w-6 h-6 rounded-full bg-teal-500/20 text-teal-400 text-sm font-bold flex items-center justify-center flex-shrink-0">1</span>
-            <span class="text-lg">⚡</span>
-            <div><span class="font-medium">IA constrói rápido demais</span><span class="text-neutral-500 text-sm ml-2">- velocidade vira armadilha</span></div>
-          </button>
-          <div class="topic-explanation px-6 pb-4"><div class="bg-dark-700/50 rounded-lg p-4 space-y-3 ml-9">
-            <div><span class="text-teal-400 font-semibold">O que é:</span><p class="text-neutral-300 text-sm">A IA gera código têo rápido que o plano por trás nêo recebe escrutínio.</p></div>
-            <div><span class="text-teal-400 font-semibold">Por que aprender:</span><p class="text-neutral-300 text-sm">Saber que velocidade nêo é sinal de qualidade evita decisões precipitadas.</p></div>
-            <div><span class="text-teal-400 font-semibold">Conceitos-chave:</span><p class="text-neutral-300 text-sm">Velocidade × profundidade · ilusêo de progresso · o custo de pular planejamento.</p></div>
-          </div></div>
-        </div>
-        <div class="topic-item">
-          <button onclick="toggleTopic(this)" class="w-full px-6 py-4 flex items-center space-x-3 hover:bg-dark-700/50 transition-colors text-left">
-            <span class="w-6 h-6 rounded-full bg-teal-500/20 text-teal-400 text-sm font-bold flex items-center justify-center flex-shrink-0">2</span>
-            <span class="text-lg">💸</span>
-            <div><span class="font-medium">O custo do retrabalho</span><span class="text-neutral-500 text-sm ml-2">- consertar tarde sai caro</span></div>
-          </button>
-          <div class="topic-explanation px-6 pb-4"><div class="bg-dark-700/50 rounded-lg p-4 space-y-3 ml-9">
-            <div><span class="text-teal-400 font-semibold">O que é:</span><p class="text-neutral-300 text-sm">Toda decisêo fraca no plano vira correçêo dispendiosa na implementaçêo.</p></div>
-            <div><span class="text-teal-400 font-semibold">Por que aprender:</span><p class="text-neutral-300 text-sm">Você passa a investir tempo cedo, onde corrigir custa pouco.</p></div>
-            <div><span class="text-teal-400 font-semibold">Conceitos-chave:</span><p class="text-neutral-300 text-sm">Curva de custo de defeito · prevençêo × correçêo · multiplicador de erro.</p></div>
-          </div></div>
-        </div>
-        <div class="topic-item">
-          <button onclick="toggleTopic(this)" class="w-full px-6 py-4 flex items-center space-x-3 hover:bg-dark-700/50 transition-colors text-left">
-            <span class="w-6 h-6 rounded-full bg-teal-500/20 text-teal-400 text-sm font-bold flex items-center justify-center flex-shrink-0">3</span>
-            <span class="text-lg">🪤</span>
-            <div><span class="font-medium">Decisões frágeis e premissas quebradas</span><span class="text-neutral-500 text-sm ml-2">- a base que cede</span></div>
-          </button>
-          <div class="topic-explanation px-6 pb-4"><div class="bg-dark-700/50 rounded-lg p-4 space-y-3 ml-9">
-            <div><span class="text-teal-400 font-semibold">O que é:</span><p class="text-neutral-300 text-sm">Quando o plano assume coisas que nêo sêo verdade, todo o resto desaba.</p></div>
-            <div><span class="text-teal-400 font-semibold">Por que aprender:</span><p class="text-neutral-300 text-sm">Identificar premissas frágeis cedo é a maior alavanca de qualidade.</p></div>
-            <div><span class="text-teal-400 font-semibold">Conceitos-chave:</span><p class="text-neutral-300 text-sm">Premissa implícita · validaçêo prévia · efeito cascata.</p></div>
-          </div></div>
-        </div>
-        <div class="topic-item">
-          <button onclick="toggleTopic(this)" class="w-full px-6 py-4 flex items-center space-x-3 hover:bg-dark-700/50 transition-colors text-left">
-            <span class="w-6 h-6 rounded-full bg-teal-500/20 text-teal-400 text-sm font-bold flex items-center justify-center flex-shrink-0">4</span>
-            <span class="text-lg">⚠️</span>
-            <div><span class="font-medium">Riscos ignorados</span><span class="text-neutral-500 text-sm ml-2">- o que nêo se vê</span></div>
-          </button>
-          <div class="topic-explanation px-6 pb-4"><div class="bg-dark-700/50 rounded-lg p-4 space-y-3 ml-9">
-            <div><span class="text-teal-400 font-semibold">O que é:</span><p class="text-neutral-300 text-sm">Riscos de segurança, dados e operaçêo que nem entram no plano inicial.</p></div>
-            <div><span class="text-teal-400 font-semibold">Por que aprender:</span><p class="text-neutral-300 text-sm">Riscos nêo nomeados no plano viram incidentes em produçêo.</p></div>
-            <div><span class="text-teal-400 font-semibold">Conceitos-chave:</span><p class="text-neutral-300 text-sm">Risco oculto × risco mapeado · superfície de ataque · perda silenciosa.</p></div>
-          </div></div>
-        </div>
-        <div class="topic-item">
-          <button onclick="toggleTopic(this)" class="w-full px-6 py-4 flex items-center space-x-3 hover:bg-dark-700/50 transition-colors text-left">
-            <span class="w-6 h-6 rounded-full bg-teal-500/20 text-teal-400 text-sm font-bold flex items-center justify-center flex-shrink-0">5</span>
-            <span class="text-lg">🏃</span>
-            <div><span class="font-medium">O hábito de pular planejamento</span><span class="text-neutral-500 text-sm ml-2">- por que todo mundo cai nele</span></div>
-          </button>
-          <div class="topic-explanation px-6 pb-4"><div class="bg-dark-700/50 rounded-lg p-4 space-y-3 ml-9">
-            <div><span class="text-teal-400 font-semibold">O que é:</span><p class="text-neutral-300 text-sm">A tendência humana e organizacional de pular para a execuçêo.</p></div>
-            <div><span class="text-teal-400 font-semibold">Por que aprender:</span><p class="text-neutral-300 text-sm">Reconhecer o padrêo é o primeiro passo para quebrá-lo.</p></div>
-            <div><span class="text-teal-400 font-semibold">Conceitos-chave:</span><p class="text-neutral-300 text-sm">Viés de açêo · pressêo de prazo · falsa sensaçêo de progresso.</p></div>
-          </div></div>
-        </div>
-        <div class="topic-item">
-          <button onclick="toggleTopic(this)" class="w-full px-6 py-4 flex items-center space-x-3 hover:bg-dark-700/50 transition-colors text-left">
-            <span class="w-6 h-6 rounded-full bg-teal-500/20 text-teal-400 text-sm font-bold flex items-center justify-center flex-shrink-0">6</span>
-            <span class="text-lg">🩺</span>
-            <div><span class="font-medium">Sintomas de plano fraco</span><span class="text-neutral-500 text-sm ml-2">- como diagnosticar antes</span></div>
-          </button>
-          <div class="topic-explanation px-6 pb-4"><div class="bg-dark-700/50 rounded-lg p-4 space-y-3 ml-9">
-            <div><span class="text-teal-400 font-semibold">O que é:</span><p class="text-neutral-300 text-sm">Sinais visíveis que mostram quando um plano nêo vai aguentar.</p></div>
-            <div><span class="text-teal-400 font-semibold">Por que aprender:</span><p class="text-neutral-300 text-sm">Você consegue rejeitar planos ruins antes de virarem código.</p></div>
-            <div><span class="text-teal-400 font-semibold">Conceitos-chave:</span><p class="text-neutral-300 text-sm">Vagueza · ausência de rollback · falta de critério de sucesso.</p></div>
-          </div></div>
-        </div>
-      </div>
-      <div class="p-4 bg-dark-700/30 flex justify-start space-x-3">
-        <button onclick="openModal('modal-1-1')" class="px-4 py-2 text-sm bg-dark-600 hover:bg-dark-500 rounded-lg transition-colors">Ver em Modal</button>
-        <a href="modulo-1-1.html" class="px-4 py-2 text-sm bg-teal-600 hover:bg-teal-500 text-white rounded-lg transition-colors">Ver Completo</a>
-      </div>
-    </div>
-
-    <!-- MODULO 1.2 -->
-    <div class="bg-dark-800 rounded-xl border border-dark-600 mb-6">
-      <div class="p-6 border-b border-dark-600">
-        <div class="flex items-center justify-between mb-2">
-          <span class="text-teal-400 font-bold">1.2</span>
-          <span class="text-xs text-neutral-500">~6 min</span>
-        </div>
-        <h3 class="text-2xl font-bold mb-2">🤖 O que é o Claudex</h3>
-        <p class="text-neutral-400 text-sm">A definiçêo em uma frase, a dupla Claude+Codex e a filosofia central.</p>
-      </div>
-      <div class="divide-y divide-dark-600">
-        <div class="topic-item">
-          <button onclick="toggleTopic(this)" class="w-full px-6 py-4 flex items-center space-x-3 hover:bg-dark-700/50 transition-colors text-left">
-            <span class="w-6 h-6 rounded-full bg-teal-500/20 text-teal-400 text-sm font-bold flex items-center justify-center flex-shrink-0">1</span>
-            <span class="text-lg">🎯</span>
-            <div><span class="font-medium">Definiçêo em uma frase</span><span class="text-neutral-500 text-sm ml-2">- o que é, em curto</span></div>
-          </button>
-          <div class="topic-explanation px-6 pb-4"><div class="bg-dark-700/50 rounded-lg p-4 space-y-3 ml-9">
-            <div><span class="text-teal-400 font-semibold">O que é:</span><p class="text-neutral-300 text-sm">Claudex é um comando que coloca Claude e Codex em ciclo de revisêo antes de executar.</p></div>
-            <div><span class="text-teal-400 font-semibold">Por que aprender:</span><p class="text-neutral-300 text-sm">A frase central guia toda a expectativa sobre o que o Claudex entrega.</p></div>
-            <div><span class="text-teal-400 font-semibold">Conceitos-chave:</span><p class="text-neutral-300 text-sm">Comando slash · ciclo de revisêo · plano antes de execuçêo.</p></div>
-          </div></div>
-        </div>
-        <div class="topic-item">
-          <button onclick="toggleTopic(this)" class="w-full px-6 py-4 flex items-center space-x-3 hover:bg-dark-700/50 transition-colors text-left">
-            <span class="w-6 h-6 rounded-full bg-teal-500/20 text-teal-400 text-sm font-bold flex items-center justify-center flex-shrink-0">2</span>
-            <span class="text-lg">👥</span>
-            <div><span class="font-medium">A dupla Claude + Codex</span><span class="text-neutral-500 text-sm ml-2">- dois modelos, um time</span></div>
-          </button>
-          <div class="topic-explanation px-6 pb-4"><div class="bg-dark-700/50 rounded-lg p-4 space-y-3 ml-9">
-            <div><span class="text-teal-400 font-semibold">O que é:</span><p class="text-neutral-300 text-sm">Claude planeja, Codex critica. Cada um joga o papel onde brilha mais.</p></div>
-            <div><span class="text-teal-400 font-semibold">Por que aprender:</span><p class="text-neutral-300 text-sm">Entender a divisêo de papéis é a chave para confiar no resultado.</p></div>
-            <div><span class="text-teal-400 font-semibold">Conceitos-chave:</span><p class="text-neutral-300 text-sm">Planejador × revisor · especializaçêo · complementaridade.</p></div>
-          </div></div>
-        </div>
-        <div class="topic-item">
-          <button onclick="toggleTopic(this)" class="w-full px-6 py-4 flex items-center space-x-3 hover:bg-dark-700/50 transition-colors text-left">
-            <span class="w-6 h-6 rounded-full bg-teal-500/20 text-teal-400 text-sm font-bold flex items-center justify-center flex-shrink-0">3</span>
-            <span class="text-lg">🧠</span>
-            <div><span class="font-medium">Por que dois modelos</span><span class="text-neutral-500 text-sm ml-2">- nêo bastaria um?</span></div>
-          </button>
-          <div class="topic-explanation px-6 pb-4"><div class="bg-dark-700/50 rounded-lg p-4 space-y-3 ml-9">
-            <div><span class="text-teal-400 font-semibold">O que é:</span><p class="text-neutral-300 text-sm">Um modelo só revisa o próprio trabalho com viés. Dois criam pressêo real.</p></div>
-            <div><span class="text-teal-400 font-semibold">Por que aprender:</span><p class="text-neutral-300 text-sm">Você entende por que o ciclo gera planos melhores do que prompts duplos.</p></div>
-            <div><span class="text-teal-400 font-semibold">Conceitos-chave:</span><p class="text-neutral-300 text-sm">Revisêo adversarial · viés do autor · perspectiva externa.</p></div>
-          </div></div>
-        </div>
-        <div class="topic-item">
-          <button onclick="toggleTopic(this)" class="w-full px-6 py-4 flex items-center space-x-3 hover:bg-dark-700/50 transition-colors text-left">
-            <span class="w-6 h-6 rounded-full bg-teal-500/20 text-teal-400 text-sm font-bold flex items-center justify-center flex-shrink-0">4</span>
-            <span class="text-lg">🔍</span>
-            <div><span class="font-medium">O que o Codex faz</span><span class="text-neutral-500 text-sm ml-2">- só insights, sem código</span></div>
-          </button>
-          <div class="topic-explanation px-6 pb-4"><div class="bg-dark-700/50 rounded-lg p-4 space-y-3 ml-9">
-            <div><span class="text-teal-400 font-semibold">O que é:</span><p class="text-neutral-300 text-sm">Codex lê o plano, encontra problemas e aponta. Nêo escreve código.</p></div>
-            <div><span class="text-teal-400 font-semibold">Por que aprender:</span><p class="text-neutral-300 text-sm">Saber o limite do Codex evita expectativas erradas e custo desnecessário.</p></div>
-            <div><span class="text-teal-400 font-semibold">Conceitos-chave:</span><p class="text-neutral-300 text-sm">Findings · severidade · revisêo sem implementaçêo.</p></div>
-          </div></div>
-        </div>
-        <div class="topic-item">
-          <button onclick="toggleTopic(this)" class="w-full px-6 py-4 flex items-center space-x-3 hover:bg-dark-700/50 transition-colors text-left">
-            <span class="w-6 h-6 rounded-full bg-teal-500/20 text-teal-400 text-sm font-bold flex items-center justify-center flex-shrink-0">5</span>
-            <span class="text-lg">✏️</span>
-            <div><span class="font-medium">O que o Claude faz</span><span class="text-neutral-500 text-sm ml-2">- escreve, integra, executa</span></div>
-          </button>
-          <div class="topic-explanation px-6 pb-4"><div class="bg-dark-700/50 rounded-lg p-4 space-y-3 ml-9">
-            <div><span class="text-teal-400 font-semibold">O que é:</span><p class="text-neutral-300 text-sm">Claude cria o PLAN.md, lê os achados do Codex e revisa o plano.</p></div>
-            <div><span class="text-teal-400 font-semibold">Por que aprender:</span><p class="text-neutral-300 text-sm">Você entende quem mantém a "verdade" do plano em cada momento.</p></div>
-            <div><span class="text-teal-400 font-semibold">Conceitos-chave:</span><p class="text-neutral-300 text-sm">Autoria do plano · integraçêo de findings · execuçêo final.</p></div>
-          </div></div>
-        </div>
-        <div class="topic-item">
-          <button onclick="toggleTopic(this)" class="w-full px-6 py-4 flex items-center space-x-3 hover:bg-dark-700/50 transition-colors text-left">
-            <span class="w-6 h-6 rounded-full bg-teal-500/20 text-teal-400 text-sm font-bold flex items-center justify-center flex-shrink-0">6</span>
-            <span class="text-lg">💡</span>
-            <div><span class="font-medium">A filosofia central</span><span class="text-neutral-500 text-sm ml-2">- prove que o plano aguenta</span></div>
-          </button>
-          <div class="topic-explanation px-6 pb-4"><div class="bg-dark-700/50 rounded-lg p-4 space-y-3 ml-9">
-            <div><span class="text-teal-400 font-semibold">O que é:</span><p class="text-neutral-300 text-sm">"Nêo construa em cima de plano fraco. Prove que ele aguenta antes."</p></div>
-            <div><span class="text-teal-400 font-semibold">Por que aprender:</span><p class="text-neutral-300 text-sm">A filosofia se aplica em IA, equipes e trabalho manual — nêo só código.</p></div>
-            <div><span class="text-teal-400 font-semibold">Conceitos-chave:</span><p class="text-neutral-300 text-sm">Pressêo antes da execuçêo · prova × esperança · hábito × ferramenta.</p></div>
-          </div></div>
-        </div>
-      </div>
-      <div class="p-4 bg-dark-700/30 flex justify-start space-x-3">
-        <button onclick="openModal('modal-1-2')" class="px-4 py-2 text-sm bg-dark-600 hover:bg-dark-500 rounded-lg transition-colors">Ver em Modal</button>
-        <a href="modulo-1-2.html" class="px-4 py-2 text-sm bg-teal-600 hover:bg-teal-500 text-white rounded-lg transition-colors">Ver Completo</a>
-      </div>
-    </div>
-
-    <!-- MODULO 1.3 -->
-    <div class="bg-dark-800 rounded-xl border border-dark-600 mb-6">
-      <div class="p-6 border-b border-dark-600">
-        <div class="flex items-center justify-between mb-2">
-          <span class="text-teal-400 font-bold">1.3</span>
-          <span class="text-xs text-neutral-500">~7 min</span>
-        </div>
-        <h3 class="text-2xl font-bold mb-2">🔄 O ciclo em 5 passos</h3>
-        <p class="text-neutral-400 text-sm">Rascunho → Avaliaçêo → Revisêo → Repetiçêo → Plano travado.</p>
-      </div>
-      <div class="divide-y divide-dark-600">
-        <div class="topic-item">
-          <button onclick="toggleTopic(this)" class="w-full px-6 py-4 flex items-center space-x-3 hover:bg-dark-700/50 transition-colors text-left">
-            <span class="w-6 h-6 rounded-full bg-teal-500/20 text-teal-400 text-sm font-bold flex items-center justify-center flex-shrink-0">1</span>
-            <span class="text-lg">📝</span>
-            <div><span class="font-medium">Rascunho — Claude escreve PLAN.md</span><span class="text-neutral-500 text-sm ml-2">- ponto de partida</span></div>
-          </button>
-          <div class="topic-explanation px-6 pb-4"><div class="bg-dark-700/50 rounded-lg p-4 space-y-3 ml-9">
-            <div><span class="text-teal-400 font-semibold">O que é:</span><p class="text-neutral-300 text-sm">A primeira versêo do plano, gerada pelo Claude com base no seu pedido.</p></div>
-            <div><span class="text-teal-400 font-semibold">Por que aprender:</span><p class="text-neutral-300 text-sm">É a versêo que será refinada — quanto melhor o pedido, melhor o ponto de partida.</p></div>
-            <div><span class="text-teal-400 font-semibold">Conceitos-chave:</span><p class="text-neutral-300 text-sm">PLAN.md · escopo · etapas · riscos iniciais.</p></div>
-          </div></div>
-        </div>
-        <div class="topic-item">
-          <button onclick="toggleTopic(this)" class="w-full px-6 py-4 flex items-center space-x-3 hover:bg-dark-700/50 transition-colors text-left">
-            <span class="w-6 h-6 rounded-full bg-teal-500/20 text-teal-400 text-sm font-bold flex items-center justify-center flex-shrink-0">2</span>
-            <span class="text-lg">🔬</span>
-            <div><span class="font-medium">Avaliaçêo — Codex critica</span><span class="text-neutral-500 text-sm ml-2">- olho adversarial</span></div>
-          </button>
-          <div class="topic-explanation px-6 pb-4"><div class="bg-dark-700/50 rounded-lg p-4 space-y-3 ml-9">
-            <div><span class="text-teal-400 font-semibold">O que é:</span><p class="text-neutral-300 text-sm">Codex lê o plano e gera uma lista de achados classificados por severidade.</p></div>
-            <div><span class="text-teal-400 font-semibold">Por que aprender:</span><p class="text-neutral-300 text-sm">É onde a pressêo real acontece — entender essa fase é entender o ciclo.</p></div>
-            <div><span class="text-teal-400 font-semibold">Conceitos-chave:</span><p class="text-neutral-300 text-sm">Achados · severidade alta/média/baixa · revisêo por persona.</p></div>
-          </div></div>
-        </div>
-        <div class="topic-item">
-          <button onclick="toggleTopic(this)" class="w-full px-6 py-4 flex items-center space-x-3 hover:bg-dark-700/50 transition-colors text-left">
-            <span class="w-6 h-6 rounded-full bg-teal-500/20 text-teal-400 text-sm font-bold flex items-center justify-center flex-shrink-0">3</span>
-            <span class="text-lg">🛠️</span>
-            <div><span class="font-medium">Revisêo — Claude integra achados</span><span class="text-neutral-500 text-sm ml-2">- plano evolui</span></div>
-          </button>
-          <div class="topic-explanation px-6 pb-4"><div class="bg-dark-700/50 rounded-lg p-4 space-y-3 ml-9">
-            <div><span class="text-teal-400 font-semibold">O que é:</span><p class="text-neutral-300 text-sm">Claude lê os achados e atualiza o PLAN.md com correções e novas etapas.</p></div>
-            <div><span class="text-teal-400 font-semibold">Por que aprender:</span><p class="text-neutral-300 text-sm">É a fase onde a qualidade aumenta — o plano vira mais forte aqui.</p></div>
-            <div><span class="text-teal-400 font-semibold">Conceitos-chave:</span><p class="text-neutral-300 text-sm">Integraçêo de achados · refinamento · adiçêo de rollback/métricas.</p></div>
-          </div></div>
-        </div>
-        <div class="topic-item">
-          <button onclick="toggleTopic(this)" class="w-full px-6 py-4 flex items-center space-x-3 hover:bg-dark-700/50 transition-colors text-left">
-            <span class="w-6 h-6 rounded-full bg-teal-500/20 text-teal-400 text-sm font-bold flex items-center justify-center flex-shrink-0">4</span>
-            <span class="text-lg">🔁</span>
-            <div><span class="font-medium">Repetiçêo — N rodadas</span><span class="text-neutral-500 text-sm ml-2">- mais ângulos, mais força</span></div>
-          </button>
-          <div class="topic-explanation px-6 pb-4"><div class="bg-dark-700/50 rounded-lg p-4 space-y-3 ml-9">
-            <div><span class="text-teal-400 font-semibold">O que é:</span><p class="text-neutral-300 text-sm">O ciclo se repete N vezes (padrêo 3), cada uma com persona diferente.</p></div>
-            <div><span class="text-teal-400 font-semibold">Por que aprender:</span><p class="text-neutral-300 text-sm">Cada rodada cobre tipos de problemas diferentes — nêo dá pra pular.</p></div>
-            <div><span class="text-teal-400 font-semibold">Conceitos-chave:</span><p class="text-neutral-300 text-sm">Personas rotativas · 3 rodadas padrêo · custo × benefício de mais rodadas.</p></div>
-          </div></div>
-        </div>
-        <div class="topic-item">
-          <button onclick="toggleTopic(this)" class="w-full px-6 py-4 flex items-center space-x-3 hover:bg-dark-700/50 transition-colors text-left">
-            <span class="w-6 h-6 rounded-full bg-teal-500/20 text-teal-400 text-sm font-bold flex items-center justify-center flex-shrink-0">5</span>
-            <span class="text-lg">🔒</span>
-            <div><span class="font-medium">Plano travado — pronto pra execuçêo</span><span class="text-neutral-500 text-sm ml-2">- só agora se constrói</span></div>
-          </button>
-          <div class="topic-explanation px-6 pb-4"><div class="bg-dark-700/50 rounded-lg p-4 space-y-3 ml-9">
-            <div><span class="text-teal-400 font-semibold">O que é:</span><p class="text-neutral-300 text-sm">Atingidas as rodadas, o plano é considerado pronto e a execuçêo libera.</p></div>
-            <div><span class="text-teal-400 font-semibold">Por que aprender:</span><p class="text-neutral-300 text-sm">Saber o critério de "pronto" evita encerrar cedo demais ou tarde demais.</p></div>
-            <div><span class="text-teal-400 font-semibold">Conceitos-chave:</span><p class="text-neutral-300 text-sm">Plano travado · execuçêo · sumarizaçêo final.</p></div>
-          </div></div>
-        </div>
-        <div class="topic-item">
-          <button onclick="toggleTopic(this)" class="w-full px-6 py-4 flex items-center space-x-3 hover:bg-dark-700/50 transition-colors text-left">
-            <span class="w-6 h-6 rounded-full bg-teal-500/20 text-teal-400 text-sm font-bold flex items-center justify-center flex-shrink-0">6</span>
-            <span class="text-lg">🖼️</span>
-            <div><span class="font-medium">Visualizando o ciclo completo</span><span class="text-neutral-500 text-sm ml-2">- o desenho mental</span></div>
-          </button>
-          <div class="topic-explanation px-6 pb-4"><div class="bg-dark-700/50 rounded-lg p-4 space-y-3 ml-9">
-            <div><span class="text-teal-400 font-semibold">O que é:</span><p class="text-neutral-300 text-sm">A imagem mental dos 5 passos numa única figura — Rascunho/Avaliar/Revisar/Pronto.</p></div>
-            <div><span class="text-teal-400 font-semibold">Por que aprender:</span><p class="text-neutral-300 text-sm">Ter a imagem na cabeça torna o ciclo intuitivo na prática.</p></div>
-            <div><span class="text-teal-400 font-semibold">Conceitos-chave:</span><p class="text-neutral-300 text-sm">Diagrama do ciclo · setas de iteraçêo · ponto de saída.</p></div>
-          </div></div>
-        </div>
-      </div>
-      <div class="p-4 bg-dark-700/30 flex justify-start space-x-3">
-        <button onclick="openModal('modal-1-3')" class="px-4 py-2 text-sm bg-dark-600 hover:bg-dark-500 rounded-lg transition-colors">Ver em Modal</button>
-        <a href="modulo-1-3.html" class="px-4 py-2 text-sm bg-teal-600 hover:bg-teal-500 text-white rounded-lg transition-colors">Ver Completo</a>
-      </div>
-    </div>
-
-    <!-- MODULO 1.4 -->
-    <div class="bg-dark-800 rounded-xl border border-dark-600 mb-6">
-      <div class="p-6 border-b border-dark-600">
-        <div class="flex items-center justify-between mb-2">
-          <span class="text-teal-400 font-bold">1.4</span>
-          <span class="text-xs text-neutral-500">~6 min</span>
-        </div>
-        <h3 class="text-2xl font-bold mb-2">⚖️ Por que Claude + Codex juntos</h3>
-        <p class="text-neutral-400 text-sm">Forças complementares, dinâmica adversarial e por que insights bastam.</p>
-      </div>
-      <div class="divide-y divide-dark-600">
-        <div class="topic-item">
-          <button onclick="toggleTopic(this)" class="w-full px-6 py-4 flex items-center space-x-3 hover:bg-dark-700/50 transition-colors text-left">
-            <span class="w-6 h-6 rounded-full bg-teal-500/20 text-teal-400 text-sm font-bold flex items-center justify-center flex-shrink-0">1</span>
-            <span class="text-lg">🟢</span>
-            <div><span class="font-medium">Forças do Claude</span><span class="text-neutral-500 text-sm ml-2">- planejar e estruturar</span></div>
-          </button>
-          <div class="topic-explanation px-6 pb-4"><div class="bg-dark-700/50 rounded-lg p-4 space-y-3 ml-9">
-            <div><span class="text-teal-400 font-semibold">O que é:</span><p class="text-neutral-300 text-sm">Claude é forte em organizar tarefas, escrever planos legíveis e propor implementaçêo.</p></div>
-            <div><span class="text-teal-400 font-semibold">Por que aprender:</span><p class="text-neutral-300 text-sm">Saber onde o Claude brilha ajuda a confiar no rascunho inicial.</p></div>
-            <div><span class="text-teal-400 font-semibold">Conceitos-chave:</span><p class="text-neutral-300 text-sm">Estruturaçêo · narrativa técnica · proposta de etapas.</p></div>
-          </div></div>
-        </div>
-        <div class="topic-item">
-          <button onclick="toggleTopic(this)" class="w-full px-6 py-4 flex items-center space-x-3 hover:bg-dark-700/50 transition-colors text-left">
-            <span class="w-6 h-6 rounded-full bg-teal-500/20 text-teal-400 text-sm font-bold flex items-center justify-center flex-shrink-0">2</span>
-            <span class="text-lg">🔴</span>
-            <div><span class="font-medium">Forças do Codex</span><span class="text-neutral-500 text-sm ml-2">- criticar e questionar</span></div>
-          </button>
-          <div class="topic-explanation px-6 pb-4"><div class="bg-dark-700/50 rounded-lg p-4 space-y-3 ml-9">
-            <div><span class="text-teal-400 font-semibold">O que é:</span><p class="text-neutral-300 text-sm">Codex é direto e cético — encontra falhas que o Claude tenderia a ignorar.</p></div>
-            <div><span class="text-teal-400 font-semibold">Por que aprender:</span><p class="text-neutral-300 text-sm">Você entende por que o Codex serve melhor como crítico do que como autor.</p></div>
-            <div><span class="text-teal-400 font-semibold">Conceitos-chave:</span><p class="text-neutral-300 text-sm">Ceticismo · busca de falhas · classificaçêo por severidade.</p></div>
-          </div></div>
-        </div>
-        <div class="topic-item">
-          <button onclick="toggleTopic(this)" class="w-full px-6 py-4 flex items-center space-x-3 hover:bg-dark-700/50 transition-colors text-left">
-            <span class="w-6 h-6 rounded-full bg-teal-500/20 text-teal-400 text-sm font-bold flex items-center justify-center flex-shrink-0">3</span>
-            <span class="text-lg">⚔️</span>
-            <div><span class="font-medium">A dinâmica adversarial</span><span class="text-neutral-500 text-sm ml-2">- tensêo produtiva</span></div>
-          </button>
-          <div class="topic-explanation px-6 pb-4"><div class="bg-dark-700/50 rounded-lg p-4 space-y-3 ml-9">
-            <div><span class="text-teal-400 font-semibold">O que é:</span><p class="text-neutral-300 text-sm">Um modelo defende, outro ataca. A pressêo gera melhorias que nenhum dos dois faz sozinho.</p></div>
-            <div><span class="text-teal-400 font-semibold">Por que aprender:</span><p class="text-neutral-300 text-sm">Entender a tensêo te ajuda a interpretar achados como oportunidade, nêo como crítica.</p></div>
-            <div><span class="text-teal-400 font-semibold">Conceitos-chave:</span><p class="text-neutral-300 text-sm">Defesa × ataque · pressêo produtiva · plano endurecido.</p></div>
-          </div></div>
-        </div>
-        <div class="topic-item">
-          <button onclick="toggleTopic(this)" class="w-full px-6 py-4 flex items-center space-x-3 hover:bg-dark-700/50 transition-colors text-left">
-            <span class="w-6 h-6 rounded-full bg-teal-500/20 text-teal-400 text-sm font-bold flex items-center justify-center flex-shrink-0">4</span>
-            <span class="text-lg">💬</span>
-            <div><span class="font-medium">Por que insights bastam</span><span class="text-neutral-500 text-sm ml-2">- Codex sem código</span></div>
-          </button>
-          <div class="topic-explanation px-6 pb-4"><div class="bg-dark-700/50 rounded-lg p-4 space-y-3 ml-9">
-            <div><span class="text-teal-400 font-semibold">O que é:</span><p class="text-neutral-300 text-sm">Codex só aponta — quem corrige é o Claude. Isso é proposital.</p></div>
-            <div><span class="text-teal-400 font-semibold">Por que aprender:</span><p class="text-neutral-300 text-sm">Manter a autoria com um único modelo evita conflitos e mantém o plano coerente.</p></div>
-            <div><span class="text-teal-400 font-semibold">Conceitos-chave:</span><p class="text-neutral-300 text-sm">Insight × implementaçêo · custo menor · coerência de autoria.</p></div>
-          </div></div>
-        </div>
-        <div class="topic-item">
-          <button onclick="toggleTopic(this)" class="w-full px-6 py-4 flex items-center space-x-3 hover:bg-dark-700/50 transition-colors text-left">
-            <span class="w-6 h-6 rounded-full bg-teal-500/20 text-teal-400 text-sm font-bold flex items-center justify-center flex-shrink-0">5</span>
-            <span class="text-lg">💰</span>
-            <div><span class="font-medium">Custo vs. valor</span><span class="text-neutral-500 text-sm ml-2">- vale o investimento?</span></div>
-          </button>
-          <div class="topic-explanation px-6 pb-4"><div class="bg-dark-700/50 rounded-lg p-4 space-y-3 ml-9">
-            <div><span class="text-teal-400 font-semibold">O que é:</span><p class="text-neutral-300 text-sm">Cada rodada custa tokens. O ganho é menos retrabalho na execuçêo.</p></div>
-            <div><span class="text-teal-400 font-semibold">Por que aprender:</span><p class="text-neutral-300 text-sm">Você decide quando o custo vale a pena pelo tipo de projeto.</p></div>
-            <div><span class="text-teal-400 font-semibold">Conceitos-chave:</span><p class="text-neutral-300 text-sm">Tokens × hora-engenheiro · ROI do planejamento · calibragem.</p></div>
-          </div></div>
-        </div>
-        <div class="topic-item">
-          <button onclick="toggleTopic(this)" class="w-full px-6 py-4 flex items-center space-x-3 hover:bg-dark-700/50 transition-colors text-left">
-            <span class="w-6 h-6 rounded-full bg-teal-500/20 text-teal-400 text-sm font-bold flex items-center justify-center flex-shrink-0">6</span>
-            <span class="text-lg">🏠</span>
-            <div><span class="font-medium">Analogia da planta da casa</span><span class="text-neutral-500 text-sm ml-2">- modelo mental simples</span></div>
-          </button>
-          <div class="topic-explanation px-6 pb-4"><div class="bg-dark-700/50 rounded-lg p-4 space-y-3 ml-9">
-            <div><span class="text-teal-400 font-semibold">O que é:</span><p class="text-neutral-300 text-sm">Antes de chamar pedreiros, engenheiros revisam a planta. Claudex é isso aplicado a software.</p></div>
-            <div><span class="text-teal-400 font-semibold">Por que aprender:</span><p class="text-neutral-300 text-sm">A analogia funciona pra explicar o Claudex pra qualquer público em 30 segundos.</p></div>
-            <div><span class="text-teal-400 font-semibold">Conceitos-chave:</span><p class="text-neutral-300 text-sm">Planta × código · engenheiro × Codex · pedreiro × execuçêo.</p></div>
-          </div></div>
-        </div>
-      </div>
-      <div class="p-4 bg-dark-700/30 flex justify-start space-x-3">
-        <button onclick="openModal('modal-1-4')" class="px-4 py-2 text-sm bg-dark-600 hover:bg-dark-500 rounded-lg transition-colors">Ver em Modal</button>
-        <a href="modulo-1-4.html" class="px-4 py-2 text-sm bg-teal-600 hover:bg-teal-500 text-white rounded-lg transition-colors">Ver Completo</a>
-      </div>
-    </div>
-
-    <!-- MODULO 1.5 -->
-    <div class="bg-dark-800 rounded-xl border border-dark-600 mb-6">
-      <div class="p-6 border-b border-dark-600">
-        <div class="flex items-center justify-between mb-2">
-          <span class="text-teal-400 font-bold">1.5</span>
-          <span class="text-xs text-neutral-500">~6 min</span>
-        </div>
-        <h3 class="text-2xl font-bold mb-2">🎯 Quando usar e quando nêo usar</h3>
-        <p class="text-neutral-400 text-sm">Calibrando o Claudex ao tamanho do problema.</p>
-      </div>
-      <div class="divide-y divide-dark-600">
-        <div class="topic-item">
-          <button onclick="toggleTopic(this)" class="w-full px-6 py-4 flex items-center space-x-3 hover:bg-dark-700/50 transition-colors text-left">
-            <span class="w-6 h-6 rounded-full bg-teal-500/20 text-teal-400 text-sm font-bold flex items-center justify-center flex-shrink-0">1</span>
-            <span class="text-lg">📡</span>
-            <div><span class="font-medium">Sinais de alta incerteza</span><span class="text-neutral-500 text-sm ml-2">- quando o Claudex brilha</span></div>
-          </button>
-          <div class="topic-explanation px-6 pb-4"><div class="bg-dark-700/50 rounded-lg p-4 space-y-3 ml-9">
-            <div><span class="text-teal-400 font-semibold">O que é:</span><p class="text-neutral-300 text-sm">Escopo vago, múltiplas dependências, risco de dados ou segurança.</p></div>
-            <div><span class="text-teal-400 font-semibold">Por que aprender:</span><p class="text-neutral-300 text-sm">Reconhecer esses sinais te diz quando o investimento se paga.</p></div>
-            <div><span class="text-teal-400 font-semibold">Conceitos-chave:</span><p class="text-neutral-300 text-sm">Incerteza técnica · risco em cascata · custo de falha alto.</p></div>
-          </div></div>
-        </div>
-        <div class="topic-item">
-          <button onclick="toggleTopic(this)" class="w-full px-6 py-4 flex items-center space-x-3 hover:bg-dark-700/50 transition-colors text-left">
-            <span class="w-6 h-6 rounded-full bg-teal-500/20 text-teal-400 text-sm font-bold flex items-center justify-center flex-shrink-0">2</span>
-            <span class="text-lg">✅</span>
-            <div><span class="font-medium">Tarefas que pedem Claudex</span><span class="text-neutral-500 text-sm ml-2">- onde sempre vale</span></div>
-          </button>
-          <div class="topic-explanation px-6 pb-4"><div class="bg-dark-700/50 rounded-lg p-4 space-y-3 ml-9">
-            <div><span class="text-teal-400 font-semibold">O que é:</span><p class="text-neutral-300 text-sm">Migraçêo de auth, mudanças em dados em produçêo, features multi-time.</p></div>
-            <div><span class="text-teal-400 font-semibold">Por que aprender:</span><p class="text-neutral-300 text-sm">Lista mental clara evita debater "será que vale?" toda hora.</p></div>
-            <div><span class="text-teal-400 font-semibold">Conceitos-chave:</span><p class="text-neutral-300 text-sm">Auth · migrações · features de risco · dependências cruzadas.</p></div>
-          </div></div>
-        </div>
-        <div class="topic-item">
-          <button onclick="toggleTopic(this)" class="w-full px-6 py-4 flex items-center space-x-3 hover:bg-dark-700/50 transition-colors text-left">
-            <span class="w-6 h-6 rounded-full bg-teal-500/20 text-teal-400 text-sm font-bold flex items-center justify-center flex-shrink-0">3</span>
-            <span class="text-lg">❌</span>
-            <div><span class="font-medium">Tarefas que dispensam</span><span class="text-neutral-500 text-sm ml-2">- onde Claudex é exagero</span></div>
-          </button>
-          <div class="topic-explanation px-6 pb-4"><div class="bg-dark-700/50 rounded-lg p-4 space-y-3 ml-9">
-            <div><span class="text-teal-400 font-semibold">O que é:</span><p class="text-neutral-300 text-sm">Typos, mudanças de cor, renomeações, texto. Claudex aqui é overhead.</p></div>
-            <div><span class="text-teal-400 font-semibold">Por que aprender:</span><p class="text-neutral-300 text-sm">Saber quando NêO usar evita gastos de tokens e fricçêo.</p></div>
-            <div><span class="text-teal-400 font-semibold">Conceitos-chave:</span><p class="text-neutral-300 text-sm">Mudança trivial · custo desproporcional · velocidade legítima.</p></div>
-          </div></div>
-        </div>
-        <div class="topic-item">
-          <button onclick="toggleTopic(this)" class="w-full px-6 py-4 flex items-center space-x-3 hover:bg-dark-700/50 transition-colors text-left">
-            <span class="w-6 h-6 rounded-full bg-teal-500/20 text-teal-400 text-sm font-bold flex items-center justify-center flex-shrink-0">4</span>
-            <span class="text-lg">🎚️</span>
-            <div><span class="font-medium">Calibrando rodadas</span><span class="text-neutral-500 text-sm ml-2">- 1, 3, 5 ou 10?</span></div>
-          </button>
-          <div class="topic-explanation px-6 pb-4"><div class="bg-dark-700/50 rounded-lg p-4 space-y-3 ml-9">
-            <div><span class="text-teal-400 font-semibold">O que é:</span><p class="text-neutral-300 text-sm">1 rodada (rápido), 3 (padrêo), 5 (complexo), 10 (geralmente exagero).</p></div>
-            <div><span class="text-teal-400 font-semibold">Por que aprender:</span><p class="text-neutral-300 text-sm">Calibrar bem é a diferença entre Claudex útil e Claudex caro.</p></div>
-            <div><span class="text-teal-400 font-semibold">Conceitos-chave:</span><p class="text-neutral-300 text-sm">Rodada × persona · retorno decrescente · escolha por risco.</p></div>
-          </div></div>
-        </div>
-        <div class="topic-item">
-          <button onclick="toggleTopic(this)" class="w-full px-6 py-4 flex items-center space-x-3 hover:bg-dark-700/50 transition-colors text-left">
-            <span class="w-6 h-6 rounded-full bg-teal-500/20 text-teal-400 text-sm font-bold flex items-center justify-center flex-shrink-0">5</span>
-            <span class="text-lg">📄</span>
-            <div><span class="font-medium">Aplicações além de código</span><span class="text-neutral-500 text-sm ml-2">- a filosofia generaliza</span></div>
-          </button>
-          <div class="topic-explanation px-6 pb-4"><div class="bg-dark-700/50 rounded-lg p-4 space-y-3 ml-9">
-            <div><span class="text-teal-400 font-semibold">O que é:</span><p class="text-neutral-300 text-sm">Apresentações, documentos estratégicos, propostas, especificações de produto.</p></div>
-            <div><span class="text-teal-400 font-semibold">Por que aprender:</span><p class="text-neutral-300 text-sm">Você expande o uso do Claudex para qualquer trabalho que pede plano sólido.</p></div>
-            <div><span class="text-teal-400 font-semibold">Conceitos-chave:</span><p class="text-neutral-300 text-sm">Filosofia generalista · plano × artefato · trabalho de conhecimento.</p></div>
-          </div></div>
-        </div>
-        <div class="topic-item">
-          <button onclick="toggleTopic(this)" class="w-full px-6 py-4 flex items-center space-x-3 hover:bg-dark-700/50 transition-colors text-left">
-            <span class="w-6 h-6 rounded-full bg-teal-500/20 text-teal-400 text-sm font-bold flex items-center justify-center flex-shrink-0">6</span>
-            <span class="text-lg">📏</span>
-            <div><span class="font-medium">Regra prática</span><span class="text-neutral-500 text-sm ml-2">- a heurística de bolso</span></div>
-          </button>
-          <div class="topic-explanation px-6 pb-4"><div class="bg-dark-700/50 rounded-lg p-4 space-y-3 ml-9">
-            <div><span class="text-teal-400 font-semibold">O que é:</span><p class="text-neutral-300 text-sm">"Quanto maior a incerteza, maior o valor do Claudex." Use isso pra decidir.</p></div>
-            <div><span class="text-teal-400 font-semibold">Por que aprender:</span><p class="text-neutral-300 text-sm">Uma regra simples evita debate longo a cada decisêo.</p></div>
-            <div><span class="text-teal-400 font-semibold">Conceitos-chave:</span><p class="text-neutral-300 text-sm">Heurística · incerteza × esforço · decisêo rápida.</p></div>
-          </div></div>
-        </div>
-      </div>
-      <div class="p-4 bg-dark-700/30 flex justify-start space-x-3">
-        <button onclick="openModal('modal-1-5')" class="px-4 py-2 text-sm bg-dark-600 hover:bg-dark-500 rounded-lg transition-colors">Ver em Modal</button>
-        <a href="modulo-1-5.html" class="px-4 py-2 text-sm bg-teal-600 hover:bg-teal-500 text-white rounded-lg transition-colors">Ver Completo</a>
-      </div>
-    </div>
-
-    <!-- NAVEGACAO ENTRE TRILHAS -->
-    <div class="flex flex-col sm:flex-row gap-4 mt-12">
-      <a href="../index.html" class="flex-1 text-center px-6 py-3 bg-dark-700 text-neutral-300 rounded-lg font-semibold hover:bg-dark-600 transition-colors">
-        ← Voltar à Landing
-      </a>
-      <a href="../trilha2-arquitetura/index.html" class="flex-1 text-center px-6 py-3 bg-blue-600 text-white rounded-lg font-semibold hover:bg-blue-500 transition-colors">
-        Próxima Trilha: Arquitetura →
-      </a>
-    </div>
-
-  </main>
-
-  <!-- MODAIS -->
-  <div id="modal-1-1" class="modal hidden fixed inset-0 z-50 flex items-center justify-center p-2 sm:p-4 bg-black/80" onclick="if(event.target === this) closeModal()">
-    <div class="bg-dark-800 rounded-xl w-full max-w-6xl h-[95vh] flex flex-col border border-dark-600">
-      <div class="p-4 border-b border-dark-600 flex justify-between items-center flex-shrink-0">
-        <div class="flex items-center space-x-3">
-          <span class="text-teal-400 font-bold">1.1</span>
-          <span class="font-semibold">🚫 O problema dos planos fracos</span>
-        </div>
-        <button onclick="closeModal()" class="text-neutral-400 hover:text-white text-2xl leading-none">&times;</button>
-      </div>
-      <iframe src="modulo-1-1.html" class="flex-1 w-full rounded-b-xl"></iframe>
-    </div>
-  </div>
-
-  <div id="modal-1-2" class="modal hidden fixed inset-0 z-50 flex items-center justify-center p-2 sm:p-4 bg-black/80" onclick="if(event.target === this) closeModal()">
-    <div class="bg-dark-800 rounded-xl w-full max-w-6xl h-[95vh] flex flex-col border border-dark-600">
-      <div class="p-4 border-b border-dark-600 flex justify-between items-center flex-shrink-0">
-        <div class="flex items-center space-x-3">
-          <span class="text-teal-400 font-bold">1.2</span>
-          <span class="font-semibold">🤖 O que é o Claudex</span>
-        </div>
-        <button onclick="closeModal()" class="text-neutral-400 hover:text-white text-2xl leading-none">&times;</button>
-      </div>
-      <iframe src="modulo-1-2.html" class="flex-1 w-full rounded-b-xl"></iframe>
-    </div>
-  </div>
-
-  <div id="modal-1-3" class="modal hidden fixed inset-0 z-50 flex items-center justify-center p-2 sm:p-4 bg-black/80" onclick="if(event.target === this) closeModal()">
-    <div class="bg-dark-800 rounded-xl w-full max-w-6xl h-[95vh] flex flex-col border border-dark-600">
-      <div class="p-4 border-b border-dark-600 flex justify-between items-center flex-shrink-0">
-        <div class="flex items-center space-x-3">
-          <span class="text-teal-400 font-bold">1.3</span>
-          <span class="font-semibold">🔄 O ciclo em 5 passos</span>
-        </div>
-        <button onclick="closeModal()" class="text-neutral-400 hover:text-white text-2xl leading-none">&times;</button>
-      </div>
-      <iframe src="modulo-1-3.html" class="flex-1 w-full rounded-b-xl"></iframe>
-    </div>
-  </div>
-
-  <div id="modal-1-4" class="modal hidden fixed inset-0 z-50 flex items-center justify-center p-2 sm:p-4 bg-black/80" onclick="if(event.target === this) closeModal()">
-    <div class="bg-dark-800 rounded-xl w-full max-w-6xl h-[95vh] flex flex-col border border-dark-600">
-      <div class="p-4 border-b border-dark-600 flex justify-between items-center flex-shrink-0">
-        <div class="flex items-center space-x-3">
-          <span class="text-teal-400 font-bold">1.4</span>
-          <span class="font-semibold">⚖️ Por que Claude + Codex juntos</span>
-        </div>
-        <button onclick="closeModal()" class="text-neutral-400 hover:text-white text-2xl leading-none">&times;</button>
-      </div>
-      <iframe src="modulo-1-4.html" class="flex-1 w-full rounded-b-xl"></iframe>
-    </div>
-  </div>
-
-  <div id="modal-1-5" class="modal hidden fixed inset-0 z-50 flex items-center justify-center p-2 sm:p-4 bg-black/80" onclick="if(event.target === this) closeModal()">
-    <div class="bg-dark-800 rounded-xl w-full max-w-6xl h-[95vh] flex flex-col border border-dark-600">
-      <div class="p-4 border-b border-dark-600 flex justify-between items-center flex-shrink-0">
-        <div class="flex items-center space-x-3">
-          <span class="text-teal-400 font-bold">1.5</span>
-          <span class="font-semibold">🎯 Quando usar e quando nêo usar</span>
-        </div>
-        <button onclick="closeModal()" class="text-neutral-400 hover:text-white text-2xl leading-none">&times;</button>
-      </div>
-      <iframe src="modulo-1-5.html" class="flex-1 w-full rounded-b-xl"></iframe>
-    </div>
-  </div>
-
-  <footer class="border-t border-dark-600 py-8 mt-16">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 text-center text-neutral-500 text-sm">
-      <p>iClaudex — 2026</p>
-    </div>
-  </footer>
-
-  <script>
-    function openModal(modalId) {
+    } </script> <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Atkinson+Hyperlegible&display=swap" rel="stylesheet"> <style>body{font-family:Inter,sans-serif}.dark body{background-color:#111827}.topic-explanation{display:none}.topic-explanation.active{display:block}html:not(.dark) body{background-color:#f8fafc}html:not(.dark) .bg-dark-900{background-color:#fff}html:not(.dark) .bg-dark-800{background-color:#f9fafb}html:not(.dark) .bg-dark-700{background-color:#f3f4f6}html:not(.dark) .bg-dark-600{background-color:#e5e7eb}html:not(.dark) .text-neutral-100{color:#111827}html:not(.dark) .text-neutral-300{color:#4b5563}html:not(.dark) .text-neutral-400{color:#6b7280}html:not(.dark) .text-neutral-500{color:#9ca3af}html:not(.dark) .border-dark-600{border-color:#d1d5db}html:not(.dark) .border-dark-700{border-color:#e5e7eb}html:not(.dark) .text-teal-400{color:#0d9488}html:not(.dark) .bg-teal-500\/20{background-color:rgba(13,148,136,.12)}html:not(.dark) .bg-teal-500\/10{background-color:rgba(13,148,136,.08)}html:not(.dark) .border-teal-500\/30{border-color:rgba(13,148,136,.25)}html:not(.dark) .hover\:bg-teal-500\/30:hover{background-color:rgba(13,148,136,.18)}html:not(.dark) .hover\:text-teal-400:hover{color:#0d9488}html:not(.dark) .hover\:bg-teal-500\/10:hover{background-color:rgba(13,148,136,.08)}html:not(.dark) .hover\:text-blue-400:hover{color:#2563eb}html:not(.dark) .hover\:bg-blue-500\/10:hover{background-color:rgba(37,99,235,.08)}html:not(.dark) .hover\:text-purple-400:hover{color:#7c3aed}html:not(.dark) .hover\:bg-purple-500\/10:hover{background-color:rgba(124,58,237,.08)}html:not(.dark) .hover\:text-amber-400:hover{color:#6c67bd}html:not(.dark) .hover\:bg-amber-500\/10:hover{background-color:rgba(217,119,6,.08)}html:not(.dark) [class*=bg-gradient-to]{background-image:none!important}html:not(.dark) .text-primary{color:#6c67bd}html:not(.dark) .bg-primary\/10{background-color:rgba(108,103,189,.12)}html:not(.dark) .border-primary\/40{border-color:rgba(108,103,189,.35)}html:not(.dark) .text-sky-400{color:#697b93}html:not(.dark) .text-yellow-400{color:#6c67bd}html:not(.dark) .hover\:text-sky-300:hover{color:#697b93}html:not(.dark) .hover\:text-yellow-300:hover{color:#6c67bd}html:not(.dark) .bg-dark-900\/95{background-color:rgba(255,255,255,.95)}@media (max-width:768px){body{font-size:15px}.container,.maxw,.wrap{padding:0 1rem}h1{font-size:1.8rem}h2{font-size:1.4rem}h3{font-size:1.2rem}.cols,.grid{grid-template-columns:1fr}.menu,.nav{flex-wrap:wrap}.btn,.cta{width:100%;text-align:center}.banner,.hero{padding:2rem 1rem}table{display:block;overflow-x:auto}pre{font-size:.8rem;overflow-x:auto}img,video{max-width:100%;height:auto}}@media (max-width:480px){body{font-size:14px}h1{font-size:1.5rem}h2{font-size:1.2rem}.cols,.grid{grid-template-columns:1fr}.btn,.cta{padding:.7rem 1rem}}@media (min-width:1200px){.container,.wrap{max-width:1100px;margin:0 auto}}/* arckhe-reading-controls */html[data-theme=papel] body{background:#F6F1E7;color:#2A2620}html[data-theme=sepia] body{background:#ECE0C9;color:#43331F}html[data-theme=escuro] body{background:#0E0D14;color:#ECE6D9}html[data-font=sans]{--serif:var(--sans)}html[data-font=hyperlegible]{--serif:"Atkinson Hyperlegible",system-ui,sans-serif;--sans:"Atkinson Hyperlegible",system-ui,sans-serif}html[data-fontscale="112"]{zoom:1.12}html[data-fontscale="125"]{zoom:1.25}html[data-fontscale="90"]{zoom:.9}html[data-font=serif] body{font-family:var(--serif,Georgia,"Times New Roman",serif)}html[data-font=sans] body{font-family:var(--sans,system-ui,Segoe UI,Roboto,sans-serif)}html[data-line-width="62"],html[data-line-width=estreito] main,html[data-line-width="62"] .wrap,html[data-line-width="62"] .container,html[data-line-width="62"] .content{max-width:54ch;margin-left:auto;margin-right:auto}html[data-line-width="70"],html[data-line-width=largo] main,html[data-line-width="70"] .wrap,html[data-line-width="70"] .container,html[data-line-width="70"] .content{max-width:78ch;margin-left:auto;margin-right:auto}.rc-panel{position:fixed;left:14px;bottom:14px;z-index:9998;display:flex;flex-wrap:wrap;gap:4px;max-width:min(560px,calc(100vw - 28px));padding:6px;border-radius:12px;background:color-mix(in srgb,var(--bg,#0E0D14) 85%,transparent);border:1px solid var(--line,#2A2637);backdrop-filter:blur(8px)}.rc-group{display:flex;overflow:hidden;border:1px solid var(--line,#2A2637);border-radius:8px}.rc-btn{background:transparent;border:0;border-right:1px solid var(--line,#2A2637);color:var(--muted,#948DA6);font:600 11px/1 var(--mono,ui-monospace,monospace);letter-spacing:.04em;padding:6px 9px;cursor:pointer}.rc-group .rc-btn:last-child{border-right:0}.rc-btn:hover{color:var(--ink,#ECE6D9);background:rgba(128,128,128,.14)}.rc-btn.is-active,.rc-btn[aria-pressed=true]{background:var(--accent,#6C67BD);color:var(--accent-ink,#FFFFFF)}@media(max-width:640px){.rc-panel{left:8px;right:8px;max-width:none}}</style> </head> <body class="bg-dark-900 text-neutral-100 min-h-screen"> <nav class="sticky top-0 z-50 bg-dark-900/95 backdrop-blur-sm border-b border-dark-600"> <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8"> <div class="flex justify-between items-center h-14"> <div class="flex items-center space-x-4"> <a href="../index.html" class="flex items-center space-x-2 text-yellow-400 hover:text-yellow-300"> <span class="text-2xl">🤖</span> <span class="font-bold text-lg hidden sm:inline">iClaudex</span> </a> <span class="text-neutral-600">|</span> <a href="https://linnoff88-dev.github.io/arckhe-ai/" target="_blank" class="text-sky-400 hover:text-sky-300 text-sm font-medium">Arckhé</a> </div> <div class="flex items-center space-x-1 sm:space-x-2"> <a href="index.html" class="px-2 py-1.5 rounded-lg text-sm font-semibold text-teal-400 bg-teal-500/10"> <span class="sm:hidden">T1</span> <span class="hidden sm:inline">Fundamentos</span> </a> <a href="../trilha2-arquitetura/index.html" class="px-2 py-1.5 rounded-lg text-sm font-semibold text-neutral-400 hover:text-blue-400 hover:bg-blue-500/10 transition-colors"> <span class="sm:hidden">T2</span> <span class="hidden sm:inline">Arquitetura</span> </a> <a href="../trilha3-uso/index.html" class="px-2 py-1.5 rounded-lg text-sm font-semibold text-neutral-400 hover:text-purple-400 hover:bg-purple-500/10 transition-colors"> <span class="sm:hidden">T3</span> <span class="hidden sm:inline">Uso</span> </a> <a href="../trilha4-avancado/index.html" class="px-2 py-1.5 rounded-lg text-sm font-semibold text-neutral-400 hover:text-amber-400 hover:bg-amber-500/10 transition-colors"> <span class="sm:hidden">T4</span> <span class="hidden sm:inline">Avançado</span> </a> <button id="theme-toggle" class="p-2 rounded-lg bg-dark-700 hover:bg-dark-600 transition-colors ml-2"> <svg id="theme-toggle-dark-icon" class="hidden w-5 h-5 text-neutral-300" fill="currentColor" viewBox="0 0 20 20"> <path d="M17.293 13.293A8 8 0 016.707 2.707a8.001 8.001 0 1010.586 10.586z"></path> </svg> <svg id="theme-toggle-light-icon" class="hidden w-5 h-5 text-neutral-300" fill="currentColor" viewBox="0 0 20 20"> <path d="M10 2a1 1 0 011 1v1a1 1 0 11-2 0V3a1 1 0 011-1zm4 8a4 4 0 11-8 0 4 4 0 018 0zm-.464 4.95l.707.707a1 1 0 001.414-1.414l-.707-.707a1 1 0 00-1.414 1.414zm2.12-10.607a1 1 0 010 1.414l-.706.707a1 1 0 11-1.414-1.414l.707-.707a1 1 0 011.414 0zM17 11a1 1 0 100-2h-1a1 1 0 100 2h1zm-7 4a1 1 0 011 1v1a1 1 0 11-2 0v-1a1 1 0 011-1zM5.05 6.464A1 1 0 106.465 5.05l-.708-.707a1 1 0 00-1.414 1.414l.707.707zm1.414 8.486l-.707.707a1 1 0 01-1.414-1.414l.707-.707a1 1 0 011.414 1.414zM4 11a1 1 0 100-2H3a1 1 0 000 2h1z" fill-rule="evenodd" clip-rule="evenodd"></path> </svg> </button> </div> </div> </div> </nav> <header class="bg-gradient-to-br from-teal-900/30 via-dark-800 to-dark-800 py-12 border-b border-dark-600"> <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8"> <span class="inline-block px-3 py-1 bg-teal-500/20 text-teal-400 text-xs font-semibold rounded-full mb-4"> TRILHA 1 — FUNDAMENTOS </span> <h1 class="text-3xl sm:text-4xl font-bold mb-4">🌱 Entendendo o Claudex do zero</h1> <p class="text-lg text-neutral-400 max-w-3xl"> Aprenda o que é o Claudex, por que ele existe e como ele transforma planos fracos em planos prontos para execução. Sem código, sem instalação — só conceito sólido. </p> <div class="grid grid-cols-4 gap-4 mt-8 max-w-2xl"> <div class="bg-dark-800/50 rounded-lg p-3 border border-dark-600"> <div class="text-xl font-bold text-teal-400">5</div> <div class="text-xs text-neutral-400">Módulos</div> </div> <div class="bg-dark-800/50 rounded-lg p-3 border border-dark-600"> <div class="text-xl font-bold text-teal-400">30</div> <div class="text-xs text-neutral-400">Tópicos</div> </div> <div class="bg-dark-800/50 rounded-lg p-3 border border-dark-600"> <div class="text-xl font-bold text-teal-400">~30 min</div> <div class="text-xs text-neutral-400">Duração</div> </div> <div class="bg-dark-800/50 rounded-lg p-3 border border-dark-600"> <div class="text-xl font-bold text-teal-400">Iniciante</div> <div class="text-xs text-neutral-400">Nível</div> </div> </div> </div> </header> <section class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 border-b border-dark-600"> <h2 class="text-xl font-bold mb-4">🚀 Navegação rápida</h2> <p class="text-neutral-400 text-sm mb-6">Vá direto ao módulo que te interessa.</p> <div class="grid grid-cols-2 md:grid-cols-5 gap-3"> <a href="modulo-1-1.html" class="group bg-dark-800 rounded-lg border border-dark-600 hover:border-teal-500/50 p-4 transition-all"> <div class="text-teal-400 font-bold text-sm mb-1">1.1</div> <div class="text-2xl mb-1">🚫</div> <div class="text-xs font-medium group-hover:text-teal-400 transition-colors leading-tight">Planos fracos</div> </a> <a href="modulo-1-2.html" class="group bg-dark-800 rounded-lg border border-dark-600 hover:border-teal-500/50 p-4 transition-all"> <div class="text-teal-400 font-bold text-sm mb-1">1.2</div> <div class="text-2xl mb-1">🤖</div> <div class="text-xs font-medium group-hover:text-teal-400 transition-colors leading-tight">O que é o Claudex</div> </a> <a href="modulo-1-3.html" class="group bg-dark-800 rounded-lg border border-dark-600 hover:border-teal-500/50 p-4 transition-all"> <div class="text-teal-400 font-bold text-sm mb-1">1.3</div> <div class="text-2xl mb-1">🔄</div> <div class="text-xs font-medium group-hover:text-teal-400 transition-colors leading-tight">Ciclo em 5 passos</div> </a> <a href="modulo-1-4.html" class="group bg-dark-800 rounded-lg border border-dark-600 hover:border-teal-500/50 p-4 transition-all"> <div class="text-teal-400 font-bold text-sm mb-1">1.4</div> <div class="text-2xl mb-1">⚖️</div> <div class="text-xs font-medium group-hover:text-teal-400 transition-colors leading-tight">Claude + Codex juntos</div> </a> <a href="modulo-1-5.html" class="group bg-dark-800 rounded-lg border border-dark-600 hover:border-teal-500/50 p-4 transition-all"> <div class="text-teal-400 font-bold text-sm mb-1">1.5</div> <div class="text-2xl mb-1">🎯</div> <div class="text-xs font-medium group-hover:text-teal-400 transition-colors leading-tight">Quando usar</div> </a> </div> </section> <main class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12"> <h2 class="text-2xl font-bold mb-8">📚 Conteúdo detalhado</h2> <div class="bg-dark-800 rounded-xl border border-dark-600 mb-6"> <div class="p-6 border-b border-dark-600"> <div class="flex items-center justify-between mb-2"> <span class="text-teal-400 font-bold">1.1</span> <span class="text-xs text-neutral-500">~6 min</span> </div> <h3 class="text-2xl font-bold mb-2">🚫 O problema dos planos fracos</h3> <p class="text-neutral-400 text-sm">Por que IA constrói rápido demais e por que isso custa caro.</p> </div> <div class="divide-y divide-dark-600"> <div class="topic-item"> <button onclick="toggleTopic(this)" class="w-full px-6 py-4 flex items-center space-x-3 hover:bg-dark-700/50 transition-colors text-left"> <span class="w-6 h-6 rounded-full bg-teal-500/20 text-teal-400 text-sm font-bold flex items-center justify-center flex-shrink-0">1</span> <span class="text-lg">⚡</span> <div><span class="font-medium">IA constrói rápido demais</span><span class="text-neutral-500 text-sm ml-2">- velocidade vira armadilha</span></div> </button> <div class="topic-explanation px-6 pb-4"><div class="bg-dark-700/50 rounded-lg p-4 space-y-3 ml-9"> <div><span class="text-teal-400 font-semibold">O que é:</span><p class="text-neutral-300 text-sm">A IA gera código tão rápido que o plano por trás não recebe escrutínio.</p></div> <div><span class="text-teal-400 font-semibold">Por que aprender:</span><p class="text-neutral-300 text-sm">Saber que velocidade não é sinal de qualidade evita decisões precipitadas.</p></div> <div><span class="text-teal-400 font-semibold">Conceitos-chave:</span><p class="text-neutral-300 text-sm">Velocidade × profundidade · ilusão de progresso · o custo de pular planejamento.</p></div> </div></div> </div> <div class="topic-item"> <button onclick="toggleTopic(this)" class="w-full px-6 py-4 flex items-center space-x-3 hover:bg-dark-700/50 transition-colors text-left"> <span class="w-6 h-6 rounded-full bg-teal-500/20 text-teal-400 text-sm font-bold flex items-center justify-center flex-shrink-0">2</span> <span class="text-lg">💸</span> <div><span class="font-medium">O custo do retrabalho</span><span class="text-neutral-500 text-sm ml-2">- consertar tarde sai caro</span></div> </button> <div class="topic-explanation px-6 pb-4"><div class="bg-dark-700/50 rounded-lg p-4 space-y-3 ml-9"> <div><span class="text-teal-400 font-semibold">O que é:</span><p class="text-neutral-300 text-sm">Toda decisão fraca no plano vira correção dispendiosa na implementação.</p></div> <div><span class="text-teal-400 font-semibold">Por que aprender:</span><p class="text-neutral-300 text-sm">Você passa a investir tempo cedo, onde corrigir custa pouco.</p></div> <div><span class="text-teal-400 font-semibold">Conceitos-chave:</span><p class="text-neutral-300 text-sm">Curva de custo de defeito · prevenção × correção · multiplicador de erro.</p></div> </div></div> </div> <div class="topic-item"> <button onclick="toggleTopic(this)" class="w-full px-6 py-4 flex items-center space-x-3 hover:bg-dark-700/50 transition-colors text-left"> <span class="w-6 h-6 rounded-full bg-teal-500/20 text-teal-400 text-sm font-bold flex items-center justify-center flex-shrink-0">3</span> <span class="text-lg">🪤</span> <div><span class="font-medium">Decisões frágeis e premissas quebradas</span><span class="text-neutral-500 text-sm ml-2">- a base que cede</span></div> </button> <div class="topic-explanation px-6 pb-4"><div class="bg-dark-700/50 rounded-lg p-4 space-y-3 ml-9"> <div><span class="text-teal-400 font-semibold">O que é:</span><p class="text-neutral-300 text-sm">Quando o plano assume coisas que não são verdade, todo o resto desaba.</p></div> <div><span class="text-teal-400 font-semibold">Por que aprender:</span><p class="text-neutral-300 text-sm">Identificar premissas frágeis cedo é a maior alavanca de qualidade.</p></div> <div><span class="text-teal-400 font-semibold">Conceitos-chave:</span><p class="text-neutral-300 text-sm">Premissa implícita · validação prévia · efeito cascata.</p></div> </div></div> </div> <div class="topic-item"> <button onclick="toggleTopic(this)" class="w-full px-6 py-4 flex items-center space-x-3 hover:bg-dark-700/50 transition-colors text-left"> <span class="w-6 h-6 rounded-full bg-teal-500/20 text-teal-400 text-sm font-bold flex items-center justify-center flex-shrink-0">4</span> <span class="text-lg">⚠️</span> <div><span class="font-medium">Riscos ignorados</span><span class="text-neutral-500 text-sm ml-2">- o que não se vê</span></div> </button> <div class="topic-explanation px-6 pb-4"><div class="bg-dark-700/50 rounded-lg p-4 space-y-3 ml-9"> <div><span class="text-teal-400 font-semibold">O que é:</span><p class="text-neutral-300 text-sm">Riscos de segurança, dados e operação que nem entram no plano inicial.</p></div> <div><span class="text-teal-400 font-semibold">Por que aprender:</span><p class="text-neutral-300 text-sm">Riscos não nomeados no plano viram incidentes em produção.</p></div> <div><span class="text-teal-400 font-semibold">Conceitos-chave:</span><p class="text-neutral-300 text-sm">Risco oculto × risco mapeado · superfície de ataque · perda silenciosa.</p></div> </div></div> </div> <div class="topic-item"> <button onclick="toggleTopic(this)" class="w-full px-6 py-4 flex items-center space-x-3 hover:bg-dark-700/50 transition-colors text-left"> <span class="w-6 h-6 rounded-full bg-teal-500/20 text-teal-400 text-sm font-bold flex items-center justify-center flex-shrink-0">5</span> <span class="text-lg">🏃</span> <div><span class="font-medium">O hábito de pular planejamento</span><span class="text-neutral-500 text-sm ml-2">- por que todo mundo cai nele</span></div> </button> <div class="topic-explanation px-6 pb-4"><div class="bg-dark-700/50 rounded-lg p-4 space-y-3 ml-9"> <div><span class="text-teal-400 font-semibold">O que é:</span><p class="text-neutral-300 text-sm">A tendência humana e organizacional de pular para a execução.</p></div> <div><span class="text-teal-400 font-semibold">Por que aprender:</span><p class="text-neutral-300 text-sm">Reconhecer o padrão é o primeiro passo para quebrá-lo.</p></div> <div><span class="text-teal-400 font-semibold">Conceitos-chave:</span><p class="text-neutral-300 text-sm">Viés de ação · pressão de prazo · falsa sensação de progresso.</p></div> </div></div> </div> <div class="topic-item"> <button onclick="toggleTopic(this)" class="w-full px-6 py-4 flex items-center space-x-3 hover:bg-dark-700/50 transition-colors text-left"> <span class="w-6 h-6 rounded-full bg-teal-500/20 text-teal-400 text-sm font-bold flex items-center justify-center flex-shrink-0">6</span> <span class="text-lg">🩺</span> <div><span class="font-medium">Sintomas de plano fraco</span><span class="text-neutral-500 text-sm ml-2">- como diagnosticar antes</span></div> </button> <div class="topic-explanation px-6 pb-4"><div class="bg-dark-700/50 rounded-lg p-4 space-y-3 ml-9"> <div><span class="text-teal-400 font-semibold">O que é:</span><p class="text-neutral-300 text-sm">Sinais visíveis que mostram quando um plano não vai aguentar.</p></div> <div><span class="text-teal-400 font-semibold">Por que aprender:</span><p class="text-neutral-300 text-sm">Você consegue rejeitar planos ruins antes de virarem código.</p></div> <div><span class="text-teal-400 font-semibold">Conceitos-chave:</span><p class="text-neutral-300 text-sm">Vagueza · ausência de rollback · falta de critério de sucesso.</p></div> </div></div> </div> </div> <div class="p-4 bg-dark-700/30 flex justify-start space-x-3"> <button onclick="openModal('modal-1-1')" class="px-4 py-2 text-sm bg-dark-600 hover:bg-dark-500 rounded-lg transition-colors">Ver em Modal</button> <a href="modulo-1-1.html" class="px-4 py-2 text-sm bg-teal-600 hover:bg-teal-500 text-white rounded-lg transition-colors">Ver Completo</a> </div> </div> <div class="bg-dark-800 rounded-xl border border-dark-600 mb-6"> <div class="p-6 border-b border-dark-600"> <div class="flex items-center justify-between mb-2"> <span class="text-teal-400 font-bold">1.2</span> <span class="text-xs text-neutral-500">~6 min</span> </div> <h3 class="text-2xl font-bold mb-2">🤖 O que é o Claudex</h3> <p class="text-neutral-400 text-sm">A definição em uma frase, a dupla Claude+Codex e a filosofia central.</p> </div> <div class="divide-y divide-dark-600"> <div class="topic-item"> <button onclick="toggleTopic(this)" class="w-full px-6 py-4 flex items-center space-x-3 hover:bg-dark-700/50 transition-colors text-left"> <span class="w-6 h-6 rounded-full bg-teal-500/20 text-teal-400 text-sm font-bold flex items-center justify-center flex-shrink-0">1</span> <span class="text-lg">🎯</span> <div><span class="font-medium">Definição em uma frase</span><span class="text-neutral-500 text-sm ml-2">- o que é, em curto</span></div> </button> <div class="topic-explanation px-6 pb-4"><div class="bg-dark-700/50 rounded-lg p-4 space-y-3 ml-9"> <div><span class="text-teal-400 font-semibold">O que é:</span><p class="text-neutral-300 text-sm">Claudex é um comando que coloca Claude e Codex em ciclo de revisão antes de executar.</p></div> <div><span class="text-teal-400 font-semibold">Por que aprender:</span><p class="text-neutral-300 text-sm">A frase central guia toda a expectativa sobre o que o Claudex entrega.</p></div> <div><span class="text-teal-400 font-semibold">Conceitos-chave:</span><p class="text-neutral-300 text-sm">Comando slash · ciclo de revisão · plano antes de execução.</p></div> </div></div> </div> <div class="topic-item"> <button onclick="toggleTopic(this)" class="w-full px-6 py-4 flex items-center space-x-3 hover:bg-dark-700/50 transition-colors text-left"> <span class="w-6 h-6 rounded-full bg-teal-500/20 text-teal-400 text-sm font-bold flex items-center justify-center flex-shrink-0">2</span> <span class="text-lg">👥</span> <div><span class="font-medium">A dupla Claude + Codex</span><span class="text-neutral-500 text-sm ml-2">- dois modelos, um time</span></div> </button> <div class="topic-explanation px-6 pb-4"><div class="bg-dark-700/50 rounded-lg p-4 space-y-3 ml-9"> <div><span class="text-teal-400 font-semibold">O que é:</span><p class="text-neutral-300 text-sm">Claude planeja, Codex critica. Cada um joga o papel onde brilha mais.</p></div> <div><span class="text-teal-400 font-semibold">Por que aprender:</span><p class="text-neutral-300 text-sm">Entender a divisão de papéis é a chave para confiar no resultado.</p></div> <div><span class="text-teal-400 font-semibold">Conceitos-chave:</span><p class="text-neutral-300 text-sm">Planejador × revisor · especialização · complementaridade.</p></div> </div></div> </div> <div class="topic-item"> <button onclick="toggleTopic(this)" class="w-full px-6 py-4 flex items-center space-x-3 hover:bg-dark-700/50 transition-colors text-left"> <span class="w-6 h-6 rounded-full bg-teal-500/20 text-teal-400 text-sm font-bold flex items-center justify-center flex-shrink-0">3</span> <span class="text-lg">🧠</span> <div><span class="font-medium">Por que dois modelos</span><span class="text-neutral-500 text-sm ml-2">- não bastaria um?</span></div> </button> <div class="topic-explanation px-6 pb-4"><div class="bg-dark-700/50 rounded-lg p-4 space-y-3 ml-9"> <div><span class="text-teal-400 font-semibold">O que é:</span><p class="text-neutral-300 text-sm">Um modelo só revisa o próprio trabalho com viés. Dois criam pressão real.</p></div> <div><span class="text-teal-400 font-semibold">Por que aprender:</span><p class="text-neutral-300 text-sm">Você entende por que o ciclo gera planos melhores do que prompts duplos.</p></div> <div><span class="text-teal-400 font-semibold">Conceitos-chave:</span><p class="text-neutral-300 text-sm">Revisão adversarial · viés do autor · perspectiva externa.</p></div> </div></div> </div> <div class="topic-item"> <button onclick="toggleTopic(this)" class="w-full px-6 py-4 flex items-center space-x-3 hover:bg-dark-700/50 transition-colors text-left"> <span class="w-6 h-6 rounded-full bg-teal-500/20 text-teal-400 text-sm font-bold flex items-center justify-center flex-shrink-0">4</span> <span class="text-lg">🔍</span> <div><span class="font-medium">O que o Codex faz</span><span class="text-neutral-500 text-sm ml-2">- só insights, sem código</span></div> </button> <div class="topic-explanation px-6 pb-4"><div class="bg-dark-700/50 rounded-lg p-4 space-y-3 ml-9"> <div><span class="text-teal-400 font-semibold">O que é:</span><p class="text-neutral-300 text-sm">Codex lê o plano, encontra problemas e aponta. Não escreve código.</p></div> <div><span class="text-teal-400 font-semibold">Por que aprender:</span><p class="text-neutral-300 text-sm">Saber o limite do Codex evita expectativas erradas e custo desnecessário.</p></div> <div><span class="text-teal-400 font-semibold">Conceitos-chave:</span><p class="text-neutral-300 text-sm">Findings · severidade · revisão sem implementação.</p></div> </div></div> </div> <div class="topic-item"> <button onclick="toggleTopic(this)" class="w-full px-6 py-4 flex items-center space-x-3 hover:bg-dark-700/50 transition-colors text-left"> <span class="w-6 h-6 rounded-full bg-teal-500/20 text-teal-400 text-sm font-bold flex items-center justify-center flex-shrink-0">5</span> <span class="text-lg">✏️</span> <div><span class="font-medium">O que o Claude faz</span><span class="text-neutral-500 text-sm ml-2">- escreve, integra, executa</span></div> </button> <div class="topic-explanation px-6 pb-4"><div class="bg-dark-700/50 rounded-lg p-4 space-y-3 ml-9"> <div><span class="text-teal-400 font-semibold">O que é:</span><p class="text-neutral-300 text-sm">Claude cria o PLAN.md, lê os achados do Codex e revisa o plano.</p></div> <div><span class="text-teal-400 font-semibold">Por que aprender:</span><p class="text-neutral-300 text-sm">Você entende quem mantém a "verdade" do plano em cada momento.</p></div> <div><span class="text-teal-400 font-semibold">Conceitos-chave:</span><p class="text-neutral-300 text-sm">Autoria do plano · integração de findings · execução final.</p></div> </div></div> </div> <div class="topic-item"> <button onclick="toggleTopic(this)" class="w-full px-6 py-4 flex items-center space-x-3 hover:bg-dark-700/50 transition-colors text-left"> <span class="w-6 h-6 rounded-full bg-teal-500/20 text-teal-400 text-sm font-bold flex items-center justify-center flex-shrink-0">6</span> <span class="text-lg">💡</span> <div><span class="font-medium">A filosofia central</span><span class="text-neutral-500 text-sm ml-2">- prove que o plano aguenta</span></div> </button> <div class="topic-explanation px-6 pb-4"><div class="bg-dark-700/50 rounded-lg p-4 space-y-3 ml-9"> <div><span class="text-teal-400 font-semibold">O que é:</span><p class="text-neutral-300 text-sm">"Não construa em cima de plano fraco. Prove que ele aguenta antes."</p></div> <div><span class="text-teal-400 font-semibold">Por que aprender:</span><p class="text-neutral-300 text-sm">A filosofia se aplica em IA, equipes e trabalho manual — não só código.</p></div> <div><span class="text-teal-400 font-semibold">Conceitos-chave:</span><p class="text-neutral-300 text-sm">Pressão antes da execução · prova × esperança · hábito × ferramenta.</p></div> </div></div> </div> </div> <div class="p-4 bg-dark-700/30 flex justify-start space-x-3"> <button onclick="openModal('modal-1-2')" class="px-4 py-2 text-sm bg-dark-600 hover:bg-dark-500 rounded-lg transition-colors">Ver em Modal</button> <a href="modulo-1-2.html" class="px-4 py-2 text-sm bg-teal-600 hover:bg-teal-500 text-white rounded-lg transition-colors">Ver Completo</a> </div> </div> <div class="bg-dark-800 rounded-xl border border-dark-600 mb-6"> <div class="p-6 border-b border-dark-600"> <div class="flex items-center justify-between mb-2"> <span class="text-teal-400 font-bold">1.3</span> <span class="text-xs text-neutral-500">~7 min</span> </div> <h3 class="text-2xl font-bold mb-2">🔄 O ciclo em 5 passos</h3> <p class="text-neutral-400 text-sm">Rascunho → Avaliação → Revisão → Repetição → Plano travado.</p> </div> <div class="divide-y divide-dark-600"> <div class="topic-item"> <button onclick="toggleTopic(this)" class="w-full px-6 py-4 flex items-center space-x-3 hover:bg-dark-700/50 transition-colors text-left"> <span class="w-6 h-6 rounded-full bg-teal-500/20 text-teal-400 text-sm font-bold flex items-center justify-center flex-shrink-0">1</span> <span class="text-lg">📝</span> <div><span class="font-medium">Rascunho — Claude escreve PLAN.md</span><span class="text-neutral-500 text-sm ml-2">- ponto de partida</span></div> </button> <div class="topic-explanation px-6 pb-4"><div class="bg-dark-700/50 rounded-lg p-4 space-y-3 ml-9"> <div><span class="text-teal-400 font-semibold">O que é:</span><p class="text-neutral-300 text-sm">A primeira versão do plano, gerada pelo Claude com base no seu pedido.</p></div> <div><span class="text-teal-400 font-semibold">Por que aprender:</span><p class="text-neutral-300 text-sm">É a versão que será refinada — quanto melhor o pedido, melhor o ponto de partida.</p></div> <div><span class="text-teal-400 font-semibold">Conceitos-chave:</span><p class="text-neutral-300 text-sm">PLAN.md · escopo · etapas · riscos iniciais.</p></div> </div></div> </div> <div class="topic-item"> <button onclick="toggleTopic(this)" class="w-full px-6 py-4 flex items-center space-x-3 hover:bg-dark-700/50 transition-colors text-left"> <span class="w-6 h-6 rounded-full bg-teal-500/20 text-teal-400 text-sm font-bold flex items-center justify-center flex-shrink-0">2</span> <span class="text-lg">🔬</span> <div><span class="font-medium">Avaliação — Codex critica</span><span class="text-neutral-500 text-sm ml-2">- olho adversarial</span></div> </button> <div class="topic-explanation px-6 pb-4"><div class="bg-dark-700/50 rounded-lg p-4 space-y-3 ml-9"> <div><span class="text-teal-400 font-semibold">O que é:</span><p class="text-neutral-300 text-sm">Codex lê o plano e gera uma lista de achados classificados por severidade.</p></div> <div><span class="text-teal-400 font-semibold">Por que aprender:</span><p class="text-neutral-300 text-sm">É onde a pressão real acontece — entender essa fase é entender o ciclo.</p></div> <div><span class="text-teal-400 font-semibold">Conceitos-chave:</span><p class="text-neutral-300 text-sm">Achados · severidade alta/média/baixa · revisão por persona.</p></div> </div></div> </div> <div class="topic-item"> <button onclick="toggleTopic(this)" class="w-full px-6 py-4 flex items-center space-x-3 hover:bg-dark-700/50 transition-colors text-left"> <span class="w-6 h-6 rounded-full bg-teal-500/20 text-teal-400 text-sm font-bold flex items-center justify-center flex-shrink-0">3</span> <span class="text-lg">🛠️</span> <div><span class="font-medium">Revisão — Claude integra achados</span><span class="text-neutral-500 text-sm ml-2">- plano evolui</span></div> </button> <div class="topic-explanation px-6 pb-4"><div class="bg-dark-700/50 rounded-lg p-4 space-y-3 ml-9"> <div><span class="text-teal-400 font-semibold">O que é:</span><p class="text-neutral-300 text-sm">Claude lê os achados e atualiza o PLAN.md com correções e novas etapas.</p></div> <div><span class="text-teal-400 font-semibold">Por que aprender:</span><p class="text-neutral-300 text-sm">É a fase onde a qualidade aumenta — o plano vira mais forte aqui.</p></div> <div><span class="text-teal-400 font-semibold">Conceitos-chave:</span><p class="text-neutral-300 text-sm">Integração de achados · refinamento · adição de rollback/métricas.</p></div> </div></div> </div> <div class="topic-item"> <button onclick="toggleTopic(this)" class="w-full px-6 py-4 flex items-center space-x-3 hover:bg-dark-700/50 transition-colors text-left"> <span class="w-6 h-6 rounded-full bg-teal-500/20 text-teal-400 text-sm font-bold flex items-center justify-center flex-shrink-0">4</span> <span class="text-lg">🔁</span> <div><span class="font-medium">Repetição — N rodadas</span><span class="text-neutral-500 text-sm ml-2">- mais ângulos, mais força</span></div> </button> <div class="topic-explanation px-6 pb-4"><div class="bg-dark-700/50 rounded-lg p-4 space-y-3 ml-9"> <div><span class="text-teal-400 font-semibold">O que é:</span><p class="text-neutral-300 text-sm">O ciclo se repete N vezes (padrão 3), cada uma com persona diferente.</p></div> <div><span class="text-teal-400 font-semibold">Por que aprender:</span><p class="text-neutral-300 text-sm">Cada rodada cobre tipos de problemas diferentes — não dá pra pular.</p></div> <div><span class="text-teal-400 font-semibold">Conceitos-chave:</span><p class="text-neutral-300 text-sm">Personas rotativas · 3 rodadas padrão · custo × benefício de mais rodadas.</p></div> </div></div> </div> <div class="topic-item"> <button onclick="toggleTopic(this)" class="w-full px-6 py-4 flex items-center space-x-3 hover:bg-dark-700/50 transition-colors text-left"> <span class="w-6 h-6 rounded-full bg-teal-500/20 text-teal-400 text-sm font-bold flex items-center justify-center flex-shrink-0">5</span> <span class="text-lg">🔒</span> <div><span class="font-medium">Plano travado — pronto pra execução</span><span class="text-neutral-500 text-sm ml-2">- só agora se constrói</span></div> </button> <div class="topic-explanation px-6 pb-4"><div class="bg-dark-700/50 rounded-lg p-4 space-y-3 ml-9"> <div><span class="text-teal-400 font-semibold">O que é:</span><p class="text-neutral-300 text-sm">Atingidas as rodadas, o plano é considerado pronto e a execução libera.</p></div> <div><span class="text-teal-400 font-semibold">Por que aprender:</span><p class="text-neutral-300 text-sm">Saber o critério de "pronto" evita encerrar cedo demais ou tarde demais.</p></div> <div><span class="text-teal-400 font-semibold">Conceitos-chave:</span><p class="text-neutral-300 text-sm">Plano travado · execução · sumarização final.</p></div> </div></div> </div> <div class="topic-item"> <button onclick="toggleTopic(this)" class="w-full px-6 py-4 flex items-center space-x-3 hover:bg-dark-700/50 transition-colors text-left"> <span class="w-6 h-6 rounded-full bg-teal-500/20 text-teal-400 text-sm font-bold flex items-center justify-center flex-shrink-0">6</span> <span class="text-lg">🖼️</span> <div><span class="font-medium">Visualizando o ciclo completo</span><span class="text-neutral-500 text-sm ml-2">- o desenho mental</span></div> </button> <div class="topic-explanation px-6 pb-4"><div class="bg-dark-700/50 rounded-lg p-4 space-y-3 ml-9"> <div><span class="text-teal-400 font-semibold">O que é:</span><p class="text-neutral-300 text-sm">A imagem mental dos 5 passos numa única figura — Rascunho/Avaliar/Revisar/Pronto.</p></div> <div><span class="text-teal-400 font-semibold">Por que aprender:</span><p class="text-neutral-300 text-sm">Ter a imagem na cabeça torna o ciclo intuitivo na prática.</p></div> <div><span class="text-teal-400 font-semibold">Conceitos-chave:</span><p class="text-neutral-300 text-sm">Diagrama do ciclo · setas de iteração · ponto de saída.</p></div> </div></div> </div> </div> <div class="p-4 bg-dark-700/30 flex justify-start space-x-3"> <button onclick="openModal('modal-1-3')" class="px-4 py-2 text-sm bg-dark-600 hover:bg-dark-500 rounded-lg transition-colors">Ver em Modal</button> <a href="modulo-1-3.html" class="px-4 py-2 text-sm bg-teal-600 hover:bg-teal-500 text-white rounded-lg transition-colors">Ver Completo</a> </div> </div> <div class="bg-dark-800 rounded-xl border border-dark-600 mb-6"> <div class="p-6 border-b border-dark-600"> <div class="flex items-center justify-between mb-2"> <span class="text-teal-400 font-bold">1.4</span> <span class="text-xs text-neutral-500">~6 min</span> </div> <h3 class="text-2xl font-bold mb-2">⚖️ Por que Claude + Codex juntos</h3> <p class="text-neutral-400 text-sm">Forças complementares, dinâmica adversarial e por que insights bastam.</p> </div> <div class="divide-y divide-dark-600"> <div class="topic-item"> <button onclick="toggleTopic(this)" class="w-full px-6 py-4 flex items-center space-x-3 hover:bg-dark-700/50 transition-colors text-left"> <span class="w-6 h-6 rounded-full bg-teal-500/20 text-teal-400 text-sm font-bold flex items-center justify-center flex-shrink-0">1</span> <span class="text-lg">🟢</span> <div><span class="font-medium">Forças do Claude</span><span class="text-neutral-500 text-sm ml-2">- planejar e estruturar</span></div> </button> <div class="topic-explanation px-6 pb-4"><div class="bg-dark-700/50 rounded-lg p-4 space-y-3 ml-9"> <div><span class="text-teal-400 font-semibold">O que é:</span><p class="text-neutral-300 text-sm">Claude é forte em organizar tarefas, escrever planos legíveis e propor implementação.</p></div> <div><span class="text-teal-400 font-semibold">Por que aprender:</span><p class="text-neutral-300 text-sm">Saber onde o Claude brilha ajuda a confiar no rascunho inicial.</p></div> <div><span class="text-teal-400 font-semibold">Conceitos-chave:</span><p class="text-neutral-300 text-sm">Estruturação · narrativa técnica · proposta de etapas.</p></div> </div></div> </div> <div class="topic-item"> <button onclick="toggleTopic(this)" class="w-full px-6 py-4 flex items-center space-x-3 hover:bg-dark-700/50 transition-colors text-left"> <span class="w-6 h-6 rounded-full bg-teal-500/20 text-teal-400 text-sm font-bold flex items-center justify-center flex-shrink-0">2</span> <span class="text-lg">🔴</span> <div><span class="font-medium">Forças do Codex</span><span class="text-neutral-500 text-sm ml-2">- criticar e questionar</span></div> </button> <div class="topic-explanation px-6 pb-4"><div class="bg-dark-700/50 rounded-lg p-4 space-y-3 ml-9"> <div><span class="text-teal-400 font-semibold">O que é:</span><p class="text-neutral-300 text-sm">Codex é direto e cético — encontra falhas que o Claude tenderia a ignorar.</p></div> <div><span class="text-teal-400 font-semibold">Por que aprender:</span><p class="text-neutral-300 text-sm">Você entende por que o Codex serve melhor como crítico do que como autor.</p></div> <div><span class="text-teal-400 font-semibold">Conceitos-chave:</span><p class="text-neutral-300 text-sm">Ceticismo · busca de falhas · classificação por severidade.</p></div> </div></div> </div> <div class="topic-item"> <button onclick="toggleTopic(this)" class="w-full px-6 py-4 flex items-center space-x-3 hover:bg-dark-700/50 transition-colors text-left"> <span class="w-6 h-6 rounded-full bg-teal-500/20 text-teal-400 text-sm font-bold flex items-center justify-center flex-shrink-0">3</span> <span class="text-lg">⚔️</span> <div><span class="font-medium">A dinâmica adversarial</span><span class="text-neutral-500 text-sm ml-2">- tensão produtiva</span></div> </button> <div class="topic-explanation px-6 pb-4"><div class="bg-dark-700/50 rounded-lg p-4 space-y-3 ml-9"> <div><span class="text-teal-400 font-semibold">O que é:</span><p class="text-neutral-300 text-sm">Um modelo defende, outro ataca. A pressão gera melhorias que nenhum dos dois faz sozinho.</p></div> <div><span class="text-teal-400 font-semibold">Por que aprender:</span><p class="text-neutral-300 text-sm">Entender a tensão te ajuda a interpretar achados como oportunidade, não como crítica.</p></div> <div><span class="text-teal-400 font-semibold">Conceitos-chave:</span><p class="text-neutral-300 text-sm">Defesa × ataque · pressão produtiva · plano endurecido.</p></div> </div></div> </div> <div class="topic-item"> <button onclick="toggleTopic(this)" class="w-full px-6 py-4 flex items-center space-x-3 hover:bg-dark-700/50 transition-colors text-left"> <span class="w-6 h-6 rounded-full bg-teal-500/20 text-teal-400 text-sm font-bold flex items-center justify-center flex-shrink-0">4</span> <span class="text-lg">💬</span> <div><span class="font-medium">Por que insights bastam</span><span class="text-neutral-500 text-sm ml-2">- Codex sem código</span></div> </button> <div class="topic-explanation px-6 pb-4"><div class="bg-dark-700/50 rounded-lg p-4 space-y-3 ml-9"> <div><span class="text-teal-400 font-semibold">O que é:</span><p class="text-neutral-300 text-sm">Codex só aponta — quem corrige é o Claude. Isso é proposital.</p></div> <div><span class="text-teal-400 font-semibold">Por que aprender:</span><p class="text-neutral-300 text-sm">Manter a autoria com um único modelo evita conflitos e mantém o plano coerente.</p></div> <div><span class="text-teal-400 font-semibold">Conceitos-chave:</span><p class="text-neutral-300 text-sm">Insight × implementação · custo menor · coerência de autoria.</p></div> </div></div> </div> <div class="topic-item"> <button onclick="toggleTopic(this)" class="w-full px-6 py-4 flex items-center space-x-3 hover:bg-dark-700/50 transition-colors text-left"> <span class="w-6 h-6 rounded-full bg-teal-500/20 text-teal-400 text-sm font-bold flex items-center justify-center flex-shrink-0">5</span> <span class="text-lg">💰</span> <div><span class="font-medium">Custo vs. valor</span><span class="text-neutral-500 text-sm ml-2">- vale o investimento?</span></div> </button> <div class="topic-explanation px-6 pb-4"><div class="bg-dark-700/50 rounded-lg p-4 space-y-3 ml-9"> <div><span class="text-teal-400 font-semibold">O que é:</span><p class="text-neutral-300 text-sm">Cada rodada custa tokens. O ganho é menos retrabalho na execução.</p></div> <div><span class="text-teal-400 font-semibold">Por que aprender:</span><p class="text-neutral-300 text-sm">Você decide quando o custo vale a pena pelo tipo de projeto.</p></div> <div><span class="text-teal-400 font-semibold">Conceitos-chave:</span><p class="text-neutral-300 text-sm">Tokens × hora-engenheiro · ROI do planejamento · calibragem.</p></div> </div></div> </div> <div class="topic-item"> <button onclick="toggleTopic(this)" class="w-full px-6 py-4 flex items-center space-x-3 hover:bg-dark-700/50 transition-colors text-left"> <span class="w-6 h-6 rounded-full bg-teal-500/20 text-teal-400 text-sm font-bold flex items-center justify-center flex-shrink-0">6</span> <span class="text-lg">🏠</span> <div><span class="font-medium">Analogia da planta da casa</span><span class="text-neutral-500 text-sm ml-2">- modelo mental simples</span></div> </button> <div class="topic-explanation px-6 pb-4"><div class="bg-dark-700/50 rounded-lg p-4 space-y-3 ml-9"> <div><span class="text-teal-400 font-semibold">O que é:</span><p class="text-neutral-300 text-sm">Antes de chamar pedreiros, engenheiros revisam a planta. Claudex é isso aplicado a software.</p></div> <div><span class="text-teal-400 font-semibold">Por que aprender:</span><p class="text-neutral-300 text-sm">A analogia funciona pra explicar o Claudex pra qualquer público em 30 segundos.</p></div> <div><span class="text-teal-400 font-semibold">Conceitos-chave:</span><p class="text-neutral-300 text-sm">Planta × código · engenheiro × Codex · pedreiro × execução.</p></div> </div></div> </div> </div> <div class="p-4 bg-dark-700/30 flex justify-start space-x-3"> <button onclick="openModal('modal-1-4')" class="px-4 py-2 text-sm bg-dark-600 hover:bg-dark-500 rounded-lg transition-colors">Ver em Modal</button> <a href="modulo-1-4.html" class="px-4 py-2 text-sm bg-teal-600 hover:bg-teal-500 text-white rounded-lg transition-colors">Ver Completo</a> </div> </div> <div class="bg-dark-800 rounded-xl border border-dark-600 mb-6"> <div class="p-6 border-b border-dark-600"> <div class="flex items-center justify-between mb-2"> <span class="text-teal-400 font-bold">1.5</span> <span class="text-xs text-neutral-500">~6 min</span> </div> <h3 class="text-2xl font-bold mb-2">🎯 Quando usar e quando não usar</h3> <p class="text-neutral-400 text-sm">Calibrando o Claudex ao tamanho do problema.</p> </div> <div class="divide-y divide-dark-600"> <div class="topic-item"> <button onclick="toggleTopic(this)" class="w-full px-6 py-4 flex items-center space-x-3 hover:bg-dark-700/50 transition-colors text-left"> <span class="w-6 h-6 rounded-full bg-teal-500/20 text-teal-400 text-sm font-bold flex items-center justify-center flex-shrink-0">1</span> <span class="text-lg">📡</span> <div><span class="font-medium">Sinais de alta incerteza</span><span class="text-neutral-500 text-sm ml-2">- quando o Claudex brilha</span></div> </button> <div class="topic-explanation px-6 pb-4"><div class="bg-dark-700/50 rounded-lg p-4 space-y-3 ml-9"> <div><span class="text-teal-400 font-semibold">O que é:</span><p class="text-neutral-300 text-sm">Escopo vago, múltiplas dependências, risco de dados ou segurança.</p></div> <div><span class="text-teal-400 font-semibold">Por que aprender:</span><p class="text-neutral-300 text-sm">Reconhecer esses sinais te diz quando o investimento se paga.</p></div> <div><span class="text-teal-400 font-semibold">Conceitos-chave:</span><p class="text-neutral-300 text-sm">Incerteza técnica · risco em cascata · custo de falha alto.</p></div> </div></div> </div> <div class="topic-item"> <button onclick="toggleTopic(this)" class="w-full px-6 py-4 flex items-center space-x-3 hover:bg-dark-700/50 transition-colors text-left"> <span class="w-6 h-6 rounded-full bg-teal-500/20 text-teal-400 text-sm font-bold flex items-center justify-center flex-shrink-0">2</span> <span class="text-lg">✅</span> <div><span class="font-medium">Tarefas que pedem Claudex</span><span class="text-neutral-500 text-sm ml-2">- onde sempre vale</span></div> </button> <div class="topic-explanation px-6 pb-4"><div class="bg-dark-700/50 rounded-lg p-4 space-y-3 ml-9"> <div><span class="text-teal-400 font-semibold">O que é:</span><p class="text-neutral-300 text-sm">Migração de auth, mudanças em dados em produção, features multi-time.</p></div> <div><span class="text-teal-400 font-semibold">Por que aprender:</span><p class="text-neutral-300 text-sm">Lista mental clara evita debater "será que vale?" toda hora.</p></div> <div><span class="text-teal-400 font-semibold">Conceitos-chave:</span><p class="text-neutral-300 text-sm">Auth · migrações · features de risco · dependências cruzadas.</p></div> </div></div> </div> <div class="topic-item"> <button onclick="toggleTopic(this)" class="w-full px-6 py-4 flex items-center space-x-3 hover:bg-dark-700/50 transition-colors text-left"> <span class="w-6 h-6 rounded-full bg-teal-500/20 text-teal-400 text-sm font-bold flex items-center justify-center flex-shrink-0">3</span> <span class="text-lg">❌</span> <div><span class="font-medium">Tarefas que dispensam</span><span class="text-neutral-500 text-sm ml-2">- onde Claudex é exagero</span></div> </button> <div class="topic-explanation px-6 pb-4"><div class="bg-dark-700/50 rounded-lg p-4 space-y-3 ml-9"> <div><span class="text-teal-400 font-semibold">O que é:</span><p class="text-neutral-300 text-sm">Typos, mudanças de cor, renomeações, texto. Claudex aqui é overhead.</p></div> <div><span class="text-teal-400 font-semibold">Por que aprender:</span><p class="text-neutral-300 text-sm">Saber quando Não usar evita gastos de tokens e fricção.</p></div> <div><span class="text-teal-400 font-semibold">Conceitos-chave:</span><p class="text-neutral-300 text-sm">Mudança trivial · custo desproporcional · velocidade legítima.</p></div> </div></div> </div> <div class="topic-item"> <button onclick="toggleTopic(this)" class="w-full px-6 py-4 flex items-center space-x-3 hover:bg-dark-700/50 transition-colors text-left"> <span class="w-6 h-6 rounded-full bg-teal-500/20 text-teal-400 text-sm font-bold flex items-center justify-center flex-shrink-0">4</span> <span class="text-lg">🎚️</span> <div><span class="font-medium">Calibrando rodadas</span><span class="text-neutral-500 text-sm ml-2">- 1, 3, 5 ou 10?</span></div> </button> <div class="topic-explanation px-6 pb-4"><div class="bg-dark-700/50 rounded-lg p-4 space-y-3 ml-9"> <div><span class="text-teal-400 font-semibold">O que é:</span><p class="text-neutral-300 text-sm">1 rodada (rápido), 3 (padrão), 5 (complexo), 10 (geralmente exagero).</p></div> <div><span class="text-teal-400 font-semibold">Por que aprender:</span><p class="text-neutral-300 text-sm">Calibrar bem é a diferença entre Claudex útil e Claudex caro.</p></div> <div><span class="text-teal-400 font-semibold">Conceitos-chave:</span><p class="text-neutral-300 text-sm">Rodada × persona · retorno decrescente · escolha por risco.</p></div> </div></div> </div> <div class="topic-item"> <button onclick="toggleTopic(this)" class="w-full px-6 py-4 flex items-center space-x-3 hover:bg-dark-700/50 transition-colors text-left"> <span class="w-6 h-6 rounded-full bg-teal-500/20 text-teal-400 text-sm font-bold flex items-center justify-center flex-shrink-0">5</span> <span class="text-lg">📄</span> <div><span class="font-medium">Aplicações além de código</span><span class="text-neutral-500 text-sm ml-2">- a filosofia generaliza</span></div> </button> <div class="topic-explanation px-6 pb-4"><div class="bg-dark-700/50 rounded-lg p-4 space-y-3 ml-9"> <div><span class="text-teal-400 font-semibold">O que é:</span><p class="text-neutral-300 text-sm">Apresentações, documentos estratégicos, propostas, especificações de produto.</p></div> <div><span class="text-teal-400 font-semibold">Por que aprender:</span><p class="text-neutral-300 text-sm">Você expande o uso do Claudex para qualquer trabalho que pede plano sólido.</p></div> <div><span class="text-teal-400 font-semibold">Conceitos-chave:</span><p class="text-neutral-300 text-sm">Filosofia generalista · plano × artefato · trabalho de conhecimento.</p></div> </div></div> </div> <div class="topic-item"> <button onclick="toggleTopic(this)" class="w-full px-6 py-4 flex items-center space-x-3 hover:bg-dark-700/50 transition-colors text-left"> <span class="w-6 h-6 rounded-full bg-teal-500/20 text-teal-400 text-sm font-bold flex items-center justify-center flex-shrink-0">6</span> <span class="text-lg">📏</span> <div><span class="font-medium">Regra prática</span><span class="text-neutral-500 text-sm ml-2">- a heurística de bolso</span></div> </button> <div class="topic-explanation px-6 pb-4"><div class="bg-dark-700/50 rounded-lg p-4 space-y-3 ml-9"> <div><span class="text-teal-400 font-semibold">O que é:</span><p class="text-neutral-300 text-sm">"Quanto maior a incerteza, maior o valor do Claudex." Use isso pra decidir.</p></div> <div><span class="text-teal-400 font-semibold">Por que aprender:</span><p class="text-neutral-300 text-sm">Uma regra simples evita debate longo a cada decisão.</p></div> <div><span class="text-teal-400 font-semibold">Conceitos-chave:</span><p class="text-neutral-300 text-sm">Heurística · incerteza × esforço · decisão rápida.</p></div> </div></div> </div> </div> <div class="p-4 bg-dark-700/30 flex justify-start space-x-3"> <button onclick="openModal('modal-1-5')" class="px-4 py-2 text-sm bg-dark-600 hover:bg-dark-500 rounded-lg transition-colors">Ver em Modal</button> <a href="modulo-1-5.html" class="px-4 py-2 text-sm bg-teal-600 hover:bg-teal-500 text-white rounded-lg transition-colors">Ver Completo</a> </div> </div> <div class="flex flex-col sm:flex-row gap-4 mt-12"> <a href="../index.html" class="flex-1 text-center px-6 py-3 bg-dark-700 text-neutral-300 rounded-lg font-semibold hover:bg-dark-600 transition-colors"> ← Voltar à Landing </a> <a href="../trilha2-arquitetura/index.html" class="flex-1 text-center px-6 py-3 bg-blue-600 text-white rounded-lg font-semibold hover:bg-blue-500 transition-colors"> Próxima Trilha: Arquitetura → </a> </div> </main> <div id="modal-1-1" class="modal hidden fixed inset-0 z-50 flex items-center justify-center p-2 sm:p-4 bg-black/80" onclick="if(event.target === this) closeModal()"> <div class="bg-dark-800 rounded-xl w-full max-w-6xl h-[95vh] flex flex-col border border-dark-600"> <div class="p-4 border-b border-dark-600 flex justify-between items-center flex-shrink-0"> <div class="flex items-center space-x-3"> <span class="text-teal-400 font-bold">1.1</span> <span class="font-semibold">🚫 O problema dos planos fracos</span> </div> <button onclick="closeModal()" class="text-neutral-400 hover:text-white text-2xl leading-none">&times;</button> </div> <iframe src="modulo-1-1.html" class="flex-1 w-full rounded-b-xl"></iframe> </div> </div> <div id="modal-1-2" class="modal hidden fixed inset-0 z-50 flex items-center justify-center p-2 sm:p-4 bg-black/80" onclick="if(event.target === this) closeModal()"> <div class="bg-dark-800 rounded-xl w-full max-w-6xl h-[95vh] flex flex-col border border-dark-600"> <div class="p-4 border-b border-dark-600 flex justify-between items-center flex-shrink-0"> <div class="flex items-center space-x-3"> <span class="text-teal-400 font-bold">1.2</span> <span class="font-semibold">🤖 O que é o Claudex</span> </div> <button onclick="closeModal()" class="text-neutral-400 hover:text-white text-2xl leading-none">&times;</button> </div> <iframe src="modulo-1-2.html" class="flex-1 w-full rounded-b-xl"></iframe> </div> </div> <div id="modal-1-3" class="modal hidden fixed inset-0 z-50 flex items-center justify-center p-2 sm:p-4 bg-black/80" onclick="if(event.target === this) closeModal()"> <div class="bg-dark-800 rounded-xl w-full max-w-6xl h-[95vh] flex flex-col border border-dark-600"> <div class="p-4 border-b border-dark-600 flex justify-between items-center flex-shrink-0"> <div class="flex items-center space-x-3"> <span class="text-teal-400 font-bold">1.3</span> <span class="font-semibold">🔄 O ciclo em 5 passos</span> </div> <button onclick="closeModal()" class="text-neutral-400 hover:text-white text-2xl leading-none">&times;</button> </div> <iframe src="modulo-1-3.html" class="flex-1 w-full rounded-b-xl"></iframe> </div> </div> <div id="modal-1-4" class="modal hidden fixed inset-0 z-50 flex items-center justify-center p-2 sm:p-4 bg-black/80" onclick="if(event.target === this) closeModal()"> <div class="bg-dark-800 rounded-xl w-full max-w-6xl h-[95vh] flex flex-col border border-dark-600"> <div class="p-4 border-b border-dark-600 flex justify-between items-center flex-shrink-0"> <div class="flex items-center space-x-3"> <span class="text-teal-400 font-bold">1.4</span> <span class="font-semibold">⚖️ Por que Claude + Codex juntos</span> </div> <button onclick="closeModal()" class="text-neutral-400 hover:text-white text-2xl leading-none">&times;</button> </div> <iframe src="modulo-1-4.html" class="flex-1 w-full rounded-b-xl"></iframe> </div> </div> <div id="modal-1-5" class="modal hidden fixed inset-0 z-50 flex items-center justify-center p-2 sm:p-4 bg-black/80" onclick="if(event.target === this) closeModal()"> <div class="bg-dark-800 rounded-xl w-full max-w-6xl h-[95vh] flex flex-col border border-dark-600"> <div class="p-4 border-b border-dark-600 flex justify-between items-center flex-shrink-0"> <div class="flex items-center space-x-3"> <span class="text-teal-400 font-bold">1.5</span> <span class="font-semibold">🎯 Quando usar e quando não usar</span> </div> <button onclick="closeModal()" class="text-neutral-400 hover:text-white text-2xl leading-none">&times;</button> </div> <iframe src="modulo-1-5.html" class="flex-1 w-full rounded-b-xl"></iframe> </div> </div> <footer class="border-t border-dark-600 py-8 mt-16"> <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 text-center text-neutral-500 text-sm"> <p>iClaudex — 2026</p> </div> </footer> <script> function openModal(modalId) {
       const modal = document.getElementById(modalId);
       if (modal) { modal.classList.remove('hidden'); document.body.style.overflow = 'hidden'; }
     }
@@ -789,7 +76,45 @@
       themeToggleLightIcon.classList.toggle('hidden');
       html.classList.toggle('dark');
       localStorage.setItem('theme', html.classList.contains('dark') ? 'dark' : 'light');
+    }); </script> <script> (function () {
+  try {
+    var DEF = { theme: 'papel', font: 'serif', fontScale: 100, lineWidth: 66 };
+    var p = {};
+    try { var raw = localStorage.getItem('arckhe.prefs');
+      if (raw) { var j = JSON.parse(raw); if (j && typeof j === 'object') p = j; } } catch (e) {}
+    var html = document.documentElement;
+    function set(k, v) { p[k] = v; try { localStorage.setItem('arckhe.prefs', JSON.stringify(p)); } catch (e) {} apply(); }
+    function apply() {
+      var t = p.theme || DEF.theme; if (t === 'dark') t = 'escuro';
+      var f = p.font || DEF.font; var s = p.fontScale || DEF.fontScale; var w = p.lineWidth || DEF.lineWidth;
+      html.setAttribute('data-theme', t);
+      try { html.style.colorScheme = (t === 'escuro') ? 'dark' : 'light'; } catch (e) {}
+      html.setAttribute('data-font', f);
+      html.setAttribute('data-fontscale', String(s));
+      html.setAttribute('data-line-width', String(w));
+      var sel = '[data-arckhe-set-theme],[data-arckhe-set-font],[data-arckhe-set-fontscale],[data-arckhe-set-linewidth]';
+      document.querySelectorAll(sel).forEach(function (b) {
+        var key, val;
+        if (b.hasAttribute('data-arckhe-set-theme')) { key = 'theme'; val = b.getAttribute('data-arckhe-set-theme'); }
+        else if (b.hasAttribute('data-arckhe-set-font')) { key = 'font'; val = b.getAttribute('data-arckhe-set-font'); }
+        else if (b.hasAttribute('data-arckhe-set-fontscale')) { key = 'fontScale'; val = b.getAttribute('data-arckhe-set-fontscale'); }
+        else { key = 'lineWidth'; val = b.getAttribute('data-arckhe-set-linewidth'); }
+        var cur = p[key] != null ? String(p[key]) : String(DEF[key]);
+        if (key === 'theme' && cur === 'dark') cur = 'escuro';
+        var on = cur === String(val);
+        b.setAttribute('aria-pressed', on ? 'true' : 'false');
+        b.classList.toggle('is-active', on);
+      });
+    }
+    document.addEventListener('click', function (e) {
+      var b = e.target.closest('[data-arckhe-set-theme],[data-arckhe-set-font],[data-arckhe-set-fontscale],[data-arckhe-set-linewidth]');
+      if (!b) return;
+      if (b.hasAttribute('data-arckhe-set-theme')) set('theme', b.getAttribute('data-arckhe-set-theme'));
+      else if (b.hasAttribute('data-arckhe-set-font')) set('font', b.getAttribute('data-arckhe-set-font'));
+      else if (b.hasAttribute('data-arckhe-set-fontscale')) set('fontScale', +b.getAttribute('data-arckhe-set-fontscale'));
+      else set('lineWidth', +b.getAttribute('data-arckhe-set-linewidth'));
     });
-  </script>
-</body>
-</html>
+    apply();
+  } catch (err) {}
+})(); </script>
+</body> </html> 
